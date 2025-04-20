@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.DisplacementMap;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -17,7 +18,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MarkingManager _markingManager = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
-    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private DisplacementMapSystem _displacement = default!;
 
     public override void Initialize()
     {
@@ -450,17 +451,19 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             // Okay so if the marking prototype is modified but we load old marking data this may no longer be valid
             // and we need to check the index is correct.
             // So if that happens just default to white?
-            // FLOOF ADD =3
-            _sprite.LayerSetColor((uid, sprite), layerId, colorDict.TryGetValue(rsi.RsiState, out var color) ? color : Color.White);
+            if (colors != null && j < colors.Count)
+            {
+                sprite.LayerSetColor(layerId, colors[j]);
+            }
+            else
+            {
+                sprite.LayerSetColor(layerId, Color.White);
+            }
 
-            // FLOOF CHANGE
-            // if (colors != null && j < colors.Count)
-            // {
-            //     sprite.LayerSetColor(layerId, colors[j]);
-            // }
-            // else
-            // {
-            //     sprite.LayerSetColor(layerId, Color.White);            // }
+            if (humanoid.MarkingsDisplacement.TryGetValue(markingPrototype.BodyPart, out var displacementData) && markingPrototype.CanBeDisplaced)
+            {
+                _displacement.TryAddDisplacement(displacementData, sprite, targetLayer + j + 1, layerId, out _);
+            }
         }
     }
 

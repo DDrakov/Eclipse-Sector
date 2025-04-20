@@ -39,7 +39,6 @@
 
 - type: markingPoints
   id: MobVoxMarkingLimits
-  onlyWhitelisted: true
   points:
     Hair:
       points: 1
@@ -47,9 +46,11 @@
     FacialHair:
       points: 1
       required: false
+      onlyWhitelisted: true
     Head:
       points: 8 # Triad - Increased to 8.
       required: true
+      onlyWhitelisted: true
     Snout:
       points: 2 # Triad - Increased to 2
       required: true
@@ -65,19 +66,23 @@
     UndergarmentTop:
       points: 8 # Triad - Increased to 8.
       required: false
+      onlyWhitelisted: true
     UndergarmentBottom:
       points: 8 # Triad - Increased to 8.
       required: false
+      onlyWhitelisted: true
     Chest:
       points: 8 # Triad - Increased to 8.
       required: false
     Overlay: # imp
       points: 4
       required: false
+      onlyWhitelisted: true
     Tail:
       points: 1
       required: true
       defaultMarkings: [ VoxTail ]
+      onlyWhitelisted: true
 
 - type: humanoidBaseSprite
   id: MobVoxEyes
