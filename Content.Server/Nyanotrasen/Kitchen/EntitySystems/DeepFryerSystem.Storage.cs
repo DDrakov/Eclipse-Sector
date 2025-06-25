@@ -84,10 +84,9 @@ public sealed partial class DeepFryerSystem
 
         if (user == null ||
             !TryComp<HandsComponent>(user, out var handsComponent) ||
-            handsComponent.ActiveHandEntity == null)
+            !_handsSystem.TryGetActiveItem((user, handsComponent), out var activeItem))
             return;
 
-        if (handsComponent.ActiveHandEntity != null)
-            TryInsertItem(uid, component, user, handsComponent.ActiveHandEntity.Value);
+        TryInsertItem(uid, component, user, activeItem.Value);
     }
 }

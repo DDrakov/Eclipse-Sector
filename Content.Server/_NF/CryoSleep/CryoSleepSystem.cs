@@ -325,9 +325,9 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
         //Check hands (Thank you Alkheemist for the original form of this code)
         if (TryComp<HandsComponent>(entity, out var handsComp))
         {
-            foreach (var (handId, hand) in handsComp.Hands)
+            foreach (var handId in handsComp.Hands.Keys)
             {
-                if (hand.HeldEntity is not { } heldEntity)
+                if (!_hands.TryGetHeldItem((entity, handsComp), handId, out var heldItem) || heldItem is not { } heldEntity)
                     continue;
 
                 if (ShouldItemWarnOnCryo(heldEntity))

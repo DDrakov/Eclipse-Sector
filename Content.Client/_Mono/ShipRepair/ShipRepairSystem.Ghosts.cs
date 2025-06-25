@@ -45,8 +45,8 @@ public sealed partial class ShipRepairSystem : SharedShipRepairSystem
         }
 
         float maxRange = 0f;
-        foreach (var hand in _hands.EnumerateHands(player.Value))
-            if (_toolQuery.TryComp(hand.HeldEntity, out var tool) && tool.GhostRenderRadius > maxRange)
+        foreach (var held in _hands.EnumerateHeld(player.Value))
+            if (_toolQuery.TryComp(held, out var tool) && tool.GhostRenderRadius > maxRange)
                 maxRange = tool.GhostRenderRadius;
 
         if (maxRange <= 0f)

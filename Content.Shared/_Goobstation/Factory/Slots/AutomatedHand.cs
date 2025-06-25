@@ -40,21 +40,22 @@ public sealed partial class AutomatedHand : AutomationSlot
 
     public override bool Insert(EntityUid item)
     {
-        return Hand is { } hand
+        return Hand != null
             && base.Insert(item)
-            && _hands.TryPickup(Owner, item, hand);
+            && _hands.TryPickup(Owner, item, HandName);
     }
 
     public override bool CanInsert(EntityUid item)
     {
-        return Hand is { } hand
+        return Hand != null
             && base.CanInsert(item)
-            && _hands.CanPickupToHand(Owner, item, hand);
+            && _hands.CanPickupToHand(Owner, item, HandName);
     }
 
     public override EntityUid? GetItem(EntityUid? filter)
     {
-        if (Hand?.HeldEntity is not { } item
+        if (Hand == null
+            || _hands.GetHeldItem(Owner, HandName) is not { } item
             || _filter.IsBlocked(filter, item))
             return null;
 

@@ -9,6 +9,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Effects;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -29,6 +30,7 @@ namespace Content.Server.Weapons.Melee;
 public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageExamineSystem _damageExamine = default!;
@@ -116,10 +118,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         EntityUid? inTargetHand = null;
 
-        if (targetHandsComponent?.ActiveHand is { IsEmpty: false })
-        {
-            inTargetHand = targetHandsComponent.ActiveHand.HeldEntity!.Value;
-        }
+        if (targetHandsComponent != null)
+            inTargetHand = _handsSystem.GetActiveItem((target, targetHandsComponent));
 
         Interaction.DoContactInteraction(user, target);
 

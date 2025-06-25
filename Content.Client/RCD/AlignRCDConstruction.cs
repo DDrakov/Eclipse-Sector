@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Content.Client.Gameplay;
 using Robust.Client.GameObjects;
+using Content.Client.Hands.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
@@ -26,6 +27,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private ITileDefinitionManager _tileDefs = default!;
     private readonly SharedMapSystem _mapSystem;
+    private readonly HandsSystem _handsSystem;
     private readonly RCDSystem _rcdSystem;
     private readonly SpriteSystem _sprite;
     private readonly SharedTransformSystem _transformSystem;
@@ -45,6 +47,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     {
         IoCManager.InjectDependencies(this);
         _mapSystem = _entityManager.System<SharedMapSystem>();
+        _handsSystem = _entityManager.System<HandsSystem>();
         _rcdSystem = _entityManager.System<RCDSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
         _transformSystem = _entityManager.System<SharedTransformSystem>();
@@ -89,7 +92,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     {
         var player = _playerManager.LocalSession?.AttachedEntity;
         if (!_entityManager.TryGetComponent<HandsComponent>(player, out var hands) ||
-            hands.ActiveHand?.HeldEntity is not { } held ||
+            _handsSystem.GetActiveItem((player.Value, hands)) is not { } held ||
             !_entityManager.TryGetComponent<RCDComponent>(held, out var rcd))
         {
             _lastRcdTilePreviewId = null;
@@ -145,10 +148,8 @@ public sealed partial class AlignRCDConstruction : PlacementMode
         }
 
         // Determine if player is carrying an RCD in their active hand
-        if (!_entityManager.TryGetComponent<HandsComponent>(player, out var hands))
+        if (!_handsSystem.TryGetActiveItem(player.Value, out var heldEntity))
             return false;
-
-        var heldEntity = hands.ActiveHand?.HeldEntity;
 
         if (!_entityManager.TryGetComponent<RCDComponent>(heldEntity, out var rcd))
             return false;

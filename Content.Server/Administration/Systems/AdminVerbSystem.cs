@@ -672,19 +672,16 @@ namespace Content.Server.Administration.Systems
             if (TryComp<HandsComponent>(source, out var sourceHands) &&
                 TryComp<HandsComponent>(target, out var targetHands))
             {
-                foreach (var hand in sourceHands.Hands.Values)
+                foreach (var held in _handsSystem.EnumerateHeld((source, sourceHands)))
                 {
-                    if (hand.HeldEntity == null)
-                        continue;
-
-                    var prototypeId = MetaData(hand.HeldEntity.Value).EntityPrototype?.ID;
+                    var prototypeId = MetaData(held).EntityPrototype?.ID;
                     if (string.IsNullOrEmpty(prototypeId))
                         continue;
                     var cloneItem = Spawn(prototypeId, Transform(target).Coordinates);
 
                     if (_handsSystem.TryPickupAnyHand(target, cloneItem, checkActionBlocker: false, handsComp: targetHands))
                     {
-                        CopyContainedItems(hand.HeldEntity.Value, cloneItem);
+                        CopyContainedItems(held, cloneItem);
                     }
                 }
             }

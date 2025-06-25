@@ -12,6 +12,7 @@ using Content.Shared.Examine;
 using Content.Shared.Gravity;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item;
 using Content.Shared.Mech.Components; // Delta-V: Felinids in duffelbags can't shoot.
 using Content.Shared.Popups;
@@ -55,6 +56,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] protected ISharedAdminLogManager Logs = default!;
     [Dependency] protected DamageableSystem Damageable = default!;
     [Dependency] protected ExamineSystemShared Examine = default!;
+    [Dependency] private   SharedHandsSystem _hands = default!;
     [Dependency] private   ItemSlotsSystem _slots = default!;
     [Dependency] private   RechargeBasicEntityAmmoSystem _recharge = default!;
     [Dependency] protected SharedActionsSystem Actions = default!;
@@ -259,8 +261,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             return true;
         }
 
-        if (EntityManager.TryGetComponent(entity, out HandsComponent? hands) &&
-            hands.ActiveHandEntity is { } held &&
+        if (_hands.GetActiveItem(entity) is { } held &&
             TryComp(held, out GunComponent? gun))
         {
             gunEntity = held;

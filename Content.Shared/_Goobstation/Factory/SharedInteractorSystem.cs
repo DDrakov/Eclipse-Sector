@@ -4,6 +4,7 @@ using Content.Shared.DeviceLinking;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Throwing;
 using Robust.Shared.Containers;
@@ -17,6 +18,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
     [Dependency] private AutomationFilterSystem _filter = default!;
     [Dependency] private CollisionWakeSystem _wake = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] protected StartableMachineSystem Machine = default!;
 
@@ -124,7 +126,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
 
     protected bool InteractWith(Entity<InteractorComponent> ent, EntityUid target)
     {
-        if (_handsQuery.CompOrNull(ent)?.ActiveHandEntity is not {} tool)
+        if (_hands.GetActiveItem(ent.Owner) is not {} tool)
             return _interaction.InteractHand(ent, target);
 
         var coords = Transform(target).Coordinates;
@@ -162,7 +164,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
 
     private void UpdateToolAppearance(EntityUid uid)
     {
-        var state = _handsQuery.CompOrNull(uid)?.ActiveHand?.IsEmpty == false
+        var state = _hands.GetActiveItem(uid) != null
             ? InteractorState.Inactive
             : InteractorState.Empty;
         UpdateAppearance(uid, state);

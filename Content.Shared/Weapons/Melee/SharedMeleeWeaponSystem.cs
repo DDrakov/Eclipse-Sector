@@ -11,6 +11,7 @@ using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
@@ -42,6 +43,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] protected SharedPopupSystem        PopupSystem     = default!;
     [Dependency] protected IGameTiming              Timing          = default!;
     [Dependency] protected SharedTransformSystem    TransformSystem = default!;
+    [Dependency] private   SharedHandsSystem       _hands           = default!;
     [Dependency] private   InventorySystem         _inventory       = default!;
     [Dependency] private   MeleeSoundSystem        _meleeSound      = default!;
     [Dependency] private   SharedPhysicsSystem     _physics         = default!;
@@ -307,15 +309,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         }
 
         // Use inhands entity if we got one.
-        if (EntityManager.TryGetComponent(entity, out HandsComponent? hands) &&
-            hands.ActiveHandEntity is { } held)
+        if (_hands.TryGetActiveItem(entity, out var held))
         {
             // Make sure the entity is a weapon AND it doesn't need
             // to be equipped to be used (E.g boxing gloves).
             if (EntityManager.TryGetComponent(held, out melee) &&
                 !melee.MustBeEquippedToUse)
             {
-                weaponUid = held;
+                weaponUid = held.Value;
                 return true;
             }
 

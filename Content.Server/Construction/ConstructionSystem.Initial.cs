@@ -538,7 +538,7 @@ namespace Content.Server.Construction
             }
             else if (hands != null)
             {
-                entWith = hands.ActiveHandEntity;
+                entWith = _handsSystem.GetActiveItem((user, hands));
             }
 
             if (!_actionBlocker.CanInteract(user, null)
@@ -574,6 +574,7 @@ namespace Content.Server.Construction
                     Cleanup();
                     return false;
                 }
+
                 // No support for conditions here!
 
                 foreach (var step in edge.Steps)

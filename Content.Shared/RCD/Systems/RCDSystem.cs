@@ -375,16 +375,13 @@ public partial class RCDSystem : EntitySystem
         var uid = GetEntity(ev.NetEntity);
 
         // Determine if player that send the message is carrying the specified RCD in their active hand
-        if (session.SenderSession.AttachedEntity == null)
+        if (session.SenderSession.AttachedEntity is not { } player)
             return;
 
         // Triad: any hand, not the active one. The client sends this the moment its predicted hand swap makes the
         // tool active, which can land in the same server tick as the swap input and ahead of it; the active-hand
         // test then dropped the rotation silently and the ghost disagreed with the tool until the next rotate.
-        // if (!TryComp<HandsComponent>(session.SenderSession.AttachedEntity, out var hands) ||
-        //     uid != hands.ActiveHand?.HeldEntity)
-        //     return;
-        if (!_hands.IsHolding(session.SenderSession.AttachedEntity.Value, uid))
+        if (!_hands.IsHolding(player, uid))
             return;
         // End Triad
 

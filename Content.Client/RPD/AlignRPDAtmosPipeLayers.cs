@@ -8,6 +8,7 @@ using Content.Client.Gameplay;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
@@ -129,7 +130,7 @@ public sealed partial class AlignRPDAtmosPipeLayers : PlacementMode
             _entityManager.TryGetComponent<TransformComponent>(player, out var xform) &&
             _transformSystem.InRange(xform.Coordinates, MouseCoords, SharedInteractionSystem.InteractionRange) &&
             _entityManager.TryGetComponent<HandsComponent>(player, out var hands) &&
-            hands.ActiveHand?.HeldEntity is { } heldEntity &&
+            _entityManager.System<SharedHandsSystem>().GetActiveItem((player, hands)) is { } heldEntity &&
             _entityManager.TryGetComponent<RCDComponent>(heldEntity, out _))
         {
             if (newLayer != _currentLayer)
@@ -209,7 +210,7 @@ public sealed partial class AlignRPDAtmosPipeLayers : PlacementMode
         if (!_entityManager.TryGetComponent<HandsComponent>(player, out var hands))
             return false;
 
-        var heldEntity = hands.ActiveHand?.HeldEntity;
+        var heldEntity = _entityManager.System<SharedHandsSystem>().GetActiveItem((player, hands));
         if (!_entityManager.TryGetComponent<RCDComponent>(heldEntity, out var rcd))
             return false;
 

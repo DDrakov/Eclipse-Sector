@@ -39,7 +39,7 @@ public abstract partial class SharedClawsSystem
 
         foreach (var hand in hands)
         {
-            DeclawDrop(uid, hand, hand.HeldEntity);
+            DeclawDrop(uid, hand, _hands.GetHeldItem(uid, hand));
         }
 
         claws.DeclawItemHoldTimer = TimeSpan.Zero;
@@ -65,7 +65,7 @@ public abstract partial class SharedClawsSystem
         Dirty(uid, claws);
     }
 
-    private void DeclawDrop(EntityUid uid, Hand hand, EntityUid? item)
+    private void DeclawDrop(EntityUid uid, string hand, EntityUid? item)
     {
         _hands.SetActiveHand(uid, hand);
         if (item == null)

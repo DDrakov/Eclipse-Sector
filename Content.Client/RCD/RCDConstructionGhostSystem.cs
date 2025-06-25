@@ -2,6 +2,7 @@ using Content.Client.Construction;
 using Content.Client.RPD;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
+using Content.Client.Hands.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
@@ -42,6 +43,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAtmosPipeLayersSystem _pipeLayers = default!;
+    [Dependency] private HandsSystem _hands = default!;
 
     private string _placementMode = typeof(AlignRCDConstruction).Name;
     // Triad: RPD port from funky-station — pipe-layer-aware ghost for RPDs + mirror-prototype flip toggle.
@@ -137,12 +139,11 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             return;
 
         // Determine if player is carrying an RCD in their active hand
-        var player = _playerManager.LocalSession?.AttachedEntity;
-
-        if (!TryComp<HandsComponent>(player, out var hands))
+        if (_playerManager.LocalSession?.AttachedEntity is not { } player)
             return;
 
-        var heldEntity = hands.ActiveHand?.HeldEntity;
+        if (!_hands.TryGetActiveItem(player, out var heldEntity))
+            return;
 
         if (!TryComp<RCDComponent>(heldEntity, out var rcd))
         {
@@ -265,7 +266,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
         var player = _playerManager.LocalSession?.AttachedEntity;
 
         if (!TryComp<HandsComponent>(player, out var hands) ||
-            hands.ActiveHand?.HeldEntity is not { } heldEntity ||
+            _hands.GetActiveItem((player.Value, hands)) is not { } heldEntity ||
             !TryComp<RCDComponent>(heldEntity, out var rcd) ||
             !_protoManager.TryIndex(rcd.ProtoId, out var prototype))
         {

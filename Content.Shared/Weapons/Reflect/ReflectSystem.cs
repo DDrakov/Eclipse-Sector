@@ -74,12 +74,8 @@ public sealed partial class ReflectSystem : EntitySystem
         if (TryComp<HandsComponent>(uid, out var handsComp))
         {
             // Check items in hands
-            foreach (var hand in handsComp.Hands.Values)
+            foreach (var ent in _handsSystem.EnumerateHeld((uid, handsComp)))
             {
-                if (hand.HeldEntity == null)
-                    continue;
-
-                var ent = hand.HeldEntity.Value;
                 if (TryComp<ReflectComponent>(ent, out var reflectComp) &&
                     _toggle.IsActivated((ent, null)) &&
                     (reflectComp.Reflects & args.Reflective) != 0x0)
@@ -137,12 +133,8 @@ public sealed partial class ReflectSystem : EntitySystem
         if (TryComp<HandsComponent>(uid, out var handsComp))
         {
             // Check items in hands
-            foreach (var hand in handsComp.Hands.Values)
+            foreach (var ent in _handsSystem.EnumerateHeld((uid, handsComp)))
             {
-                if (hand.HeldEntity == null)
-                    continue;
-
-                var ent = hand.HeldEntity.Value;
                 if (TryComp<ReflectComponent>(ent, out var reflectComp) &&
                     _toggle.IsActivated((ent, null)) &&
                     (reflectComp.Reflects & reflective.Reflective) != 0x0)
@@ -361,12 +353,8 @@ public sealed partial class ReflectSystem : EntitySystem
         if (TryComp<HandsComponent>(user, out var handsComp))
         {
             // Check items in hands
-            foreach (var hand in handsComp.Hands.Values)
+            foreach (var ent in _handsSystem.EnumerateHeld((user, handsComp)))
             {
-                if (hand.HeldEntity == null)
-                    continue;
-
-                var ent = hand.HeldEntity.Value;
                 if (HasComp<ReflectComponent>(ent) && _toggle.IsActivated((ent, null)))
                 {
                     hasReflectItem = true;

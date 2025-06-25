@@ -64,9 +64,9 @@ public sealed partial class DamageOnInteractSystem : EntitySystem
         // Shitmed Change Start
         TargetBodyPart? targetPart = null;
         var hands = CompOrNull<HandsComponent>(args.User);
-        if (hands is { ActiveHand: not null })
+        if (hands is { ActiveHandId: { } activeHandId } && hands.Hands.TryGetValue(activeHandId, out var activeHand))
         {
-            targetPart = hands.ActiveHand.Location switch
+            targetPart = activeHand.Location switch
             {
                 HandLocation.Left => TargetBodyPart.LeftHand,
                 HandLocation.Right => TargetBodyPart.RightHand,

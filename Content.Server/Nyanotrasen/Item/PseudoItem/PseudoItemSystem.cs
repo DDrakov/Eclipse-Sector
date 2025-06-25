@@ -1,4 +1,5 @@
-﻿using Content.Server.Carrying;
+﻿using Content.Shared.Hands.EntitySystems;
+using Content.Server.Carrying;
 using Content.Server.DoAfter;
 using Content.Server.Item;
 using Content.Server.Popups;
@@ -18,6 +19,7 @@ namespace Content.Server.Nyanotrasen.Item.PseudoItem;
 public sealed partial class PseudoItemSystem : SharedPseudoItemSystem
 {
     [Dependency] private StorageSystem _storage = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private ItemSystem _item = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
     [Dependency] private CarryingSystem _carrying = default!;
@@ -44,14 +46,14 @@ public sealed partial class PseudoItemSystem : SharedPseudoItemSystem
         if (!CheckItemFits((uid, component), (args.Using.Value, targetStorage)))
             return;
 
-        if (args.Hands?.ActiveHandEntity == null)
+        if (args.Hands == null || _hands.GetActiveItem((args.User, args.Hands)) is not { } activeItem)
             return;
 
         AlternativeVerb verb = new()
         {
             Act = () =>
             {
-                StartInsertDoAfter(args.User, uid, args.Hands.ActiveHandEntity.Value, component);
+                StartInsertDoAfter(args.User, uid, activeItem, component);
             },
             Text = Loc.GetString("action-name-insert-other", ("target", Identity.Entity(args.Target, EntityManager))),
             Priority = 2

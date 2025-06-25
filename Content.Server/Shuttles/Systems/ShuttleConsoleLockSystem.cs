@@ -541,16 +541,12 @@ public sealed partial class ShuttleConsoleLockSystem : SharedShuttleConsoleLockS
         var results = new List<EntityUid>();
 
         // Check hands
-        var hands = _handsSystem.EnumerateHands(user);
-        foreach (var hand in hands)
+        foreach (var held in _handsSystem.EnumerateHeld(user))
         {
-            if (hand.HeldEntity == null)
-                continue;
+            if (TryComp<IdCardComponent>(held, out _))
+                results.Add(held);
 
-            if (TryComp<IdCardComponent>(hand.HeldEntity, out _))
-                results.Add(hand.HeldEntity.Value);
-
-            if (TryComp<PdaComponent>(hand.HeldEntity, out var pdaComponent) && pdaComponent.ContainedId is not null)
+            if (TryComp<PdaComponent>(held, out var pdaComponent) && pdaComponent.ContainedId is not null)
                 results.Add(pdaComponent.ContainedId.Value);
         }
 
@@ -565,14 +561,10 @@ public sealed partial class ShuttleConsoleLockSystem : SharedShuttleConsoleLockS
         var results = new List<EntityUid>();
 
         // Check hands
-        var hands = _handsSystem.EnumerateHands(user);
-        foreach (var hand in hands)
+        foreach (var held in _handsSystem.EnumerateHeld(user))
         {
-            if (hand.HeldEntity == null)
-                continue;
-
-            if (TryComp<ShipyardVoucherComponent>(hand.HeldEntity, out _))
-                results.Add(hand.HeldEntity.Value);
+            if (TryComp<ShipyardVoucherComponent>(held, out _))
+                results.Add(held);
         }
 
         return results;

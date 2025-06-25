@@ -27,12 +27,12 @@ public sealed class RPDStreamTest : InteractionTest
 
         await Server.WaitPost(() =>
         {
-            var active = Hands.ActiveHand;
-            HandSys.AddHand(SPlayer, "offhand", HandLocation.Left, Hands);
+            var active = Hands.ActiveHandId;
+            HandSys.AddHand((SPlayer, Hands), "offhand", HandLocation.Left);
             held = SEntMan.SpawnEntity("RPD", SEntMan.GetCoordinates(PlayerCoords));
             floor = SEntMan.SpawnEntity("RPD", SEntMan.GetCoordinates(PlayerCoords));
             Assert.That(HandSys.TryPickup(SPlayer, held, "offhand", checkActionBlocker: false, handsComp: Hands), Is.True);
-            HandSys.SetActiveHand(SPlayer, active, Hands);
+            HandSys.SetActiveHand((SPlayer, Hands), active);
         });
 
         await RunTicks(5);
@@ -41,7 +41,7 @@ public sealed class RPDStreamTest : InteractionTest
         Assert.Multiple(() =>
         {
             Assert.That(HandSys.IsHolding(SPlayer, held), Is.True);
-            Assert.That(Hands.ActiveHandEntity, Is.Not.EqualTo(held));
+            Assert.That(HandSys.GetActiveItem((SPlayer, Hands)), Is.Not.EqualTo(held));
             Assert.That(HandSys.IsHolding(SPlayer, floor), Is.False);
         });
 

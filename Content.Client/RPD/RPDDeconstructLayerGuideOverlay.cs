@@ -5,6 +5,7 @@
 
 using System.Numerics;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.RCD;
 using Content.Shared.RCD.Components;
@@ -59,7 +60,7 @@ public sealed class RPDDeconstructLayerGuideOverlay : Overlay
 
         // Only while holding an RPD whose current recipe is a layer-capable deconstruct.
         if (!_entMan.TryGetComponent<HandsComponent>(player, out var hands) ||
-            hands.ActiveHand?.HeldEntity is not { } held)
+            _entMan.System<SharedHandsSystem>().GetActiveItem((player, hands)) is not { } held)
             return;
 
         if (!_entMan.HasComponent<RPDComponent>(held) ||

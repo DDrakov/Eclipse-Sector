@@ -26,7 +26,7 @@ public abstract partial class SharedMultiHandedItemSystem : EntitySystem
 
     private void OnAttemptPickup(EntityUid uid, MultiHandedItemComponent component, GettingPickedUpAttemptEvent args)
     {
-        if (TryComp<HandsComponent>(args.User, out var hands) && hands.CountFreeHands() >= component.HandsNeeded)
+        if (TryComp<HandsComponent>(args.User, out var hands) && _hands.CountFreeHands((args.User, hands)) >= component.HandsNeeded)
             return;
 
         args.Cancel();

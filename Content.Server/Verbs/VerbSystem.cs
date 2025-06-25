@@ -1,10 +1,10 @@
 using System.Linq;
 using Content.Server.Administration.Managers;
+using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared.Hands.Components;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Verbs;
 
@@ -13,6 +13,7 @@ namespace Content.Server.Verbs
     public sealed partial class VerbSystem : SharedVerbSystem
     {
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private HandsSystem _hands = default!;
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private IAdminManager _adminMgr = default!;
 
@@ -90,8 +91,7 @@ namespace Content.Server.Verbs
         {
             // first get the held item. again.
             EntityUid? holding = null;
-            if (TryComp(user, out HandsComponent? hands) &&
-                hands.ActiveHandEntity is EntityUid heldEntity)
+            if (_hands.GetActiveItem(user) is { } heldEntity)
             {
                 holding = heldEntity;
             }

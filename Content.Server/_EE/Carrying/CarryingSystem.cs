@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Threading;
+using Content.Shared.Hands.EntitySystems;
 using Content.Server.DoAfter;
 using Content.Server.Resist;
 using Content.Server.Popups;
@@ -38,6 +39,7 @@ namespace Content.Server.Carrying
     public sealed partial class CarryingSystem : EntitySystem
     {
         [Dependency] private VirtualItemSystem _virtualItemSystem = default!;
+        [Dependency] private SharedHandsSystem _handsSystem = default!;
         [Dependency] private CarryingSlowdownSystem _slowdown = default!;
         [Dependency] private DoAfterSystem _doAfterSystem = default!;
         [Dependency] private StandingStateSystem _standingState = default!;
@@ -352,7 +354,7 @@ namespace Content.Server.Carrying
                 || HasComp<BeingCarriedComponent>(carrier)
                 || HasComp<BeingCarriedComponent>(carried)
                 || !TryComp<HandsComponent>(carrier, out var hands)
-                || hands.CountFreeHands() < carriedComp.FreeHandsRequired)
+                || _handsSystem.CountFreeHands((carrier, hands)) < carriedComp.FreeHandsRequired)
                 return false;
 
             return true;
