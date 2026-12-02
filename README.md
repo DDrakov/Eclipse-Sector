@@ -1,27 +1,29 @@
-<p align="center"> <img alt="Triad Sector" width="880" height="400" src="Resources/Textures/_Triad/Logo/logo.png" /></p>
+<p align="center"><img alt="Eclipse Sector" width="880" src="Resources/Textures/_Eclipse/Logo/banner.png" /></p>
 
 
-Triad is a fork of [Monolith](https://github.com/Monolith-Station/Monolith) that runs on the [Robust Toolbox](https://github.com/space-wizards/RobustToolbox) engine written in C#.
+Eclipse Sector is a fork of [Triad Sector](https://github.com/Triad-Sector/Triad_Sector), which is itself a fork of [Monolith](https://github.com/Monolith-Station/Monolith). It runs on the [Robust Toolbox](https://github.com/space-wizards/RobustToolbox) engine written in C#.
 
-This is the primary repo for Triad.
+This is the primary repo for Eclipse Sector.
 
-If you want to host or create content for Triad, this is the repo you need. It contains both RobustToolbox and the content pack for development of new content packs.
+If you want to host or create content for Eclipse Sector, this is the repo you need. It contains both RobustToolbox and the content pack for development of new content packs.
 
 ## Links
 
-[Discord](https://discord.gg/J9Rn76nKbz) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/)
+[Triad Sector (upstream)](https://github.com/Triad-Sector/Triad_Sector) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/)
 
 ## Contributing
 
-We are happy to accept contributions from anybody. Get in Discord if you want to help. Don't be afraid to ask for help either!
+We are happy to accept contributions from anybody. Don't be afraid to ask for help!
 
-Read [Attributing Your Changes](https://github.com/Triad-Sector/Triad_Sector/wiki/Attributing-Your-Changes) before opening a PR; it covers how to license and mark your work.
+Read Triad's [Attributing Your Changes](https://github.com/Triad-Sector/Triad_Sector/wiki/Attributing-Your-Changes) guide before opening a PR; it covers how to license and mark your work, and applies here too.
+
+Changes that are not specific to Eclipse are better sent upstream to [Triad Sector](https://github.com/Triad-Sector/Triad_Sector), so every fork benefits.
 
 We are not currently accepting translations of the game on our main repository. If you would like to translate the game into another language consider creating a fork or contributing to a fork.
 
 ## Building
 
-Refer to [the Space Wizards' guide](https://docs.spacestation14.com/en/general-development/setup/setting-up-a-development-environment.html) on setting up a development environment for general information, but keep in mind that Triad is not vanilla Space Station 14 and many things may not apply.
+Refer to [the Space Wizards' guide](https://docs.spacestation14.com/en/general-development/setup/setting-up-a-development-environment.html) on setting up a development environment for general information, but keep in mind that Eclipse Sector is not vanilla Space Station 14 and many things may not apply.
 We provide some scripts shown below to make the job easier.
 
 ### Build dependencies

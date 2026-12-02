@@ -1,3 +1,4 @@
-- type: lobbyBackground
-  id: TriadFactionsLobbyScreens
-  background: /Textures/_Triad/LobbyScreens/triad_factions.webp
+# Eclipse: removed, replaced by EclipseLobbyScreen in Resources/Prototypes/_Eclipse/lobbyscreens.yml
+# - type: lobbyBackground
+#   id: TriadFactionsLobbyScreens
+#   background: /Textures/_Triad/LobbyScreens/triad_factions.webp
