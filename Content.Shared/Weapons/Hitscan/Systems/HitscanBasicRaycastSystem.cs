@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Eclipse.NPC; // Eclipse
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
 using Content.Shared.Database;
@@ -17,6 +18,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ISharedAdminLogManager _log = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private FactionIFFSystem _iff = default!; // Eclipse
 
     public override void Initialize()
     {
@@ -37,6 +39,9 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         // Otherwise:
         //  1.) Hit the first entity that you targeted.
         //  2.) Hit the first entity that doesn't require you to aim at it specifically to be hit.
+        // Eclipse: faction IFF, shots pass through the shooter's faction friends
+        rayCastResults = rayCastResults.Where(hit => !_iff.ShouldPassThrough(shooter, hit.HitEntity));
+        // End Eclipse
         var result = _container.IsEntityOrParentInContainer(shooter)
             ? rayCastResults.FirstOrNull()
             : rayCastResults.FirstOrNull(hit => hit.HitEntity == target

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.Destructible; // Mono
 using Content.Server.NPC.Components;
+using Content.Shared._Eclipse.NPC; // Eclipse
 using Content.Shared._Goobstation.Weapons.SmartGun;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage.Components;
@@ -22,6 +23,7 @@ public sealed partial class NPCCombatSystem
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedLaserPointerSystem _pointer = default!; // Goobstation
     [Dependency] private DestructibleSystem _destructible = default!;
+    [Dependency] private FactionIFFSystem _iff = default!; // Eclipse
 
     private EntityQuery<CombatModeComponent> _combatQuery;
     private EntityQuery<NPCSteeringComponent> _steeringQuery;
@@ -283,6 +285,11 @@ public sealed partial class NPCCombatSystem
         // For consistency with NPC steering.                                                  // Mono
         return _interaction.InRangeUnobstructed(source, target, distance + 0.1f, obstructedMask,
             predicate: (EntityUid uid) => {
+                // Eclipse: with faction IFF our shots pass through friendlies, so they don't block the line of fire
+                if (_iff.ShouldPassThrough(source, uid))
+                    return true;
+                // End Eclipse
+
                 if (_physicsQuery.TryGetComponent(uid, out var physics)
                     && (physics.CollisionLayer & (int)bulletMask) == 0
                 ) // this will collide with the bullet
