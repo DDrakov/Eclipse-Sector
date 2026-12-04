@@ -127,6 +127,12 @@ namespace Content.Client.Lobby
 
         public override void FrameUpdate(FrameEventArgs e)
         {
+            // Eclipse: game mode in the shift information panel.
+            Lobby!.GameMode.Text = Loc.GetString("ui-lobby-game-mode",
+                ("mode", string.IsNullOrEmpty(_gameTicker.GameModeTitle)
+                    ? Loc.GetString("ui-lobby-game-mode-unknown")
+                    : _gameTicker.GameModeTitle));
+
             if (_gameTicker.IsGameStarted)
             {
                 Lobby!.StartTime.Text = string.Empty;

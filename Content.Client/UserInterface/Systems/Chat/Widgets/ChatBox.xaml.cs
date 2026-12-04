@@ -63,6 +63,16 @@ public partial class ChatBox : UIWidget
         // WD EDIT END
     }
 
+    // Eclipse: the chat box uses the retro console look in game too (the top menu bar is a separate widget and
+    // keeps the stock style). Set on entering the tree: the lobby builds its chat before stylesheets exist.
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
+        if (Stylesheet == null && IoCManager.Resolve<Content.Client.Stylesheets.IStylesheetManager>().SheetNano is { } nano)
+            Stylesheet = Content.Client._Eclipse.Stylesheets.EclipseStylesheet.Create(nano);
+    }
+
     private void UpdateCoalescence(bool value) { _coalescence = value; Repopulate(); } // WD EDIT
 
     private void OnTextEntered(LineEditEventArgs args)

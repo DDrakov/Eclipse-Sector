@@ -291,19 +291,8 @@ public sealed partial class ChatUIController : UIController
         if (panel is null)
             return;
 
-        Color color;
-        if (panel.PanelOverride is StyleBoxFlat styleBoxFlat)
-            color = styleBoxFlat.BackgroundColor;
-        else if (panel.TryGetStyleProperty<StyleBox>(PanelContainer.StylePropertyPanel, out var style)
-                 && style is StyleBoxFlat propStyleBoxFlat)
-            color = propStyleBoxFlat.BackgroundColor;
-        else
-            color = StyleNano.ChatBackgroundColor;
-
-        panel.PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = color.WithAlpha(opacity)
-        };
+        // Eclipse: Hull background with a Phosphor outline at the chosen opacity (was the Nano grey).
+        panel.PanelOverride = Content.Client._Eclipse.Stylesheets.EclipseStylesheet.ChatPanelBox(opacity);
     }
 
     public void SetMainChat(bool setting)

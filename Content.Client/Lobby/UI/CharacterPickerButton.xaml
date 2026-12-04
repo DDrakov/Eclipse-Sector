@@ -10,15 +10,21 @@
                     OverrideDirection="South"
                     Name="View"
                     SetSize="64 64"/>
-        <Label Name="DescriptionLabel"
-               ClipText="True"
-               HorizontalExpand="True"/>
+        <!-- Eclipse: name / job / balance on separate lines, coloured by EclipseStylesheet. -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+            <Label Name="NameLabel" ClipText="True" StyleClasses="EclipseCardTitle" />
+            <Label Name="JobLabel" ClipText="True" StyleClasses="EclipseCardSubtitle" Visible="False" />
+            <Label Name="BalanceLabel" ClipText="True" StyleClasses="EclipseCardValue" Visible="False" />
+        </BoxContainer>
         <Button Name="DeleteButton"
+                StyleClasses="Caution"
+                VerticalAlignment="Center"
                 Text="{Loc 'character-setup-gui-character-picker-button-delete-button'}"/>
         <Button Name="ConfirmDeleteButton"
                 Text="{Loc 'character-setup-gui-character-picker-button-confirm-delete-button'}"
                 Visible="False"
-                ModulateSelfOverride="{x:Static style:StyleNano.ButtonColorCautionDefault}"/>
+                VerticalAlignment="Center"
+                StyleClasses="Caution"/>
 
     </BoxContainer>
 </ContainerButton>

@@ -1,44 +1,32 @@
+<!-- Eclipse: loadout row in the retro console palette: price tag, item button (Phosphor when selected), sprite well. -->
 <BoxContainer Name="Container" xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+         xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
          Orientation="Horizontal"
          HorizontalExpand="True"
          MouseFilter="Ignore"
-         Margin="0 0 0 5">
-    <PanelContainer MinSize="70 8" VerticalExpand="True" HorizontalExpand="False">
+         SeparationOverride="6"
+         Margin="0 0 0 6">
+    <!-- Price -->
+    <PanelContainer MinSize="76 8" VerticalExpand="True" HorizontalExpand="False">
         <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#202020" BackgroundColor="#101010"/>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                   BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}"
+                                   BorderThickness="1" />
         </PanelContainer.PanelOverride>
-        <PanelContainer>
-        <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#404040" BackgroundColor="#000000"/>
-        </PanelContainer.PanelOverride>
-            <controls:StripeBack>
-    <Label Name="Price" MinSize="70 8" VerticalExpand="True" HorizontalAlignment="Center" VerticalAlignment="Center" Align="Center"/>
-    </controls:StripeBack>
+        <Label Name="Price" VerticalExpand="True" HorizontalAlignment="Center" VerticalAlignment="Center" Align="Center"
+               FontColorOverride="{x:Static eclipse:EclipsePalette.SafeOnDark}" />
     </PanelContainer>
-    </PanelContainer>
-    <PanelContainer HorizontalExpand="True">
-        <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#202020" BackgroundColor="#101010"/>
-        </PanelContainer.PanelOverride>
-        <PanelContainer>
-            <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#404040" BackgroundColor="#101010"/>
-            </PanelContainer.PanelOverride>
-    <Button Name="SelectButton" ToggleMode="True" Margin="2 2 2 2" HorizontalExpand="True" StyleClasses="ButtonSquare" />
-        </PanelContainer>
-    </PanelContainer>
+    <!-- Item -->
+    <Button Name="SelectButton" ToggleMode="True" HorizontalExpand="True" VerticalExpand="True" />
+    <!-- Sprite -->
     <PanelContainer SetSize="64 64" HorizontalAlignment="Right">
         <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#202020" BackgroundColor="#252525"/>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull800}"
+                                   BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}"
+                                   BorderThickness="1" />
         </PanelContainer.PanelOverride>
-        <PanelContainer>
-            <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="5" BorderColor="#303030" BackgroundColor="#101010"/>
-            </PanelContainer.PanelOverride>
-        <SpriteView Name="Sprite" Scale="4 4" MouseFilter="Stop"/>
-        </PanelContainer>
+        <SpriteView Name="Sprite" Scale="4 4" MouseFilter="Stop" />
     </PanelContainer>
 </BoxContainer>

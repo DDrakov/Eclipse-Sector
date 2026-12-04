@@ -39,6 +39,8 @@ using Direction = Robust.Shared.Maths.Direction;
 using Content.Shared._DV.Traits; // DV - Traits
 using Content.Client._Mono.Company;
 using Content.Client._Triad.Lobby; // Triad: admin-gated jobs
+using Content.Client._Eclipse.Stylesheets; // Eclipse
+using Content.Client._Eclipse.UserInterface; // Eclipse
 
 namespace Content.Client.Lobby.UI
 {
@@ -372,10 +374,12 @@ namespace Content.Client.Lobby.UI
 
             #region Height
 
+            // Eclipse: while dragging only rescale the existing preview; rebuild it once on release.
             HeightSlider.OnValueChanged += args =>
             {
-                SetHeight((float)args.Value);
+                SetHeight((float)args.Value, reloadPreview: false);
             };
+            HeightSlider.OnReleased += _ => ReloadPreview();
 
             HeightResetButton.OnPressed += _ =>
             {
@@ -386,10 +390,12 @@ namespace Content.Client.Lobby.UI
 
             #region Width
 
+            // Eclipse: while dragging only rescale the existing preview; rebuild it once on release.
             WidthSlider.OnValueChanged += args =>
             {
-                SetWidth((float)args.Value);
+                SetWidth((float)args.Value, reloadPreview: false);
             };
+            WidthSlider.OnReleased += _ => ReloadPreview();
 
             WidthResetButton.OnPressed += _ =>
             {
@@ -518,7 +524,7 @@ namespace Content.Client.Lobby.UI
 
             #region Markings
 
-            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-markings-tab"));
+            // Eclipse: markings live in the Details tab, below the description.
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -555,8 +561,44 @@ namespace Content.Client.Lobby.UI
 
             UpdateSpeciesGuidebookIcon();
             UpdateCompanyControls();
+            BuildNavigation(); // Eclipse
             IsDirty = false;
         }
+
+        // Eclipse: tab row replacing the stock tab bar.
+        /// <summary>
+        /// Creates one <see cref="EclipseNavButton"/> per tab. The order here is the order on screen;
+        /// the index is the tab's position inside <c>TabContainer</c>.
+        /// </summary>
+        private void BuildNavigation()
+        {
+            NavList.RemoveAllChildren();
+            var group = new ButtonGroup();
+
+            (string Loc, int Tab)[] entries =
+            {
+                ("humanoid-profile-editor-appearance-tab", 0),
+                ("eclipse-character-editor-details-tab", 4),
+                ("humanoid-profile-editor-traits-tab", 2),
+                ("humanoid-profile-editor-jobs-tab", 1),
+                ("eclipse-character-editor-factions-tab", 3),
+            };
+
+            foreach (var (locId, tab) in entries)
+            {
+                var button = new EclipseNavButton
+                {
+                    Text = Loc.GetString(locId),
+                    Group = group,
+                };
+                button.OnPressed += _ => TabContainer.CurrentTab = tab;
+                NavList.AddChild(button);
+
+                if (TabContainer.CurrentTab == tab)
+                    button.Pressed = true;
+            }
+        }
+        // End Eclipse
 
         // Begin DeltaV - Traits Integration
         /// <summary>
@@ -621,9 +663,11 @@ namespace Content.Client.Lobby.UI
                     return;
 
                 _flavorText = new FlavorText.FlavorText();
-                TabContainer.AddChild(_flavorText);
-                TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-flavortext-tab"));
+                // Eclipse: description sits at the top of the Details tab.
+                FlavorTextContainer.AddChild(_flavorText);
+                DescriptionSection.Visible = true;
                 _flavorTextEdit = _flavorText.CFlavorTextInput;
+                _flavorTextEdit.Margin = new Thickness(0); // Eclipse: the section panel already pads it.
 
                 _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
             }
@@ -632,7 +676,8 @@ namespace Content.Client.Lobby.UI
                 if (_flavorText == null)
                     return;
 
-                TabContainer.RemoveChild(_flavorText);
+                FlavorTextContainer.RemoveChild(_flavorText); // Eclipse
+                DescriptionSection.Visible = false; // Eclipse
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
                 _flavorText.Dispose();
                 _flavorTextEdit?.Dispose();
@@ -1049,42 +1094,52 @@ namespace Content.Client.Lobby.UI
 
                 if (!_jobCategories.TryGetValue(department.ID, out var category))
                 {
+                    // Eclipse: each department is a bordered group with a Phosphor header bar.
                     category = new BoxContainer
                     {
                         Orientation = LayoutOrientation.Vertical,
                         Name = department.ID,
-                        ToolTip = Loc.GetString("humanoid-profile-editor-jobs-amount-in-department-tooltip",
-                            ("departmentName", departmentName))
+                        Margin = new Thickness(0, 0, 0, 6),
                     };
-
-                    if (firstCategory)
-                    {
-                        firstCategory = false;
-                    }
-                    else
-                    {
-                        category.AddChild(new Control
-                        {
-                            MinSize = new Vector2(0, 23),
-                        });
-                    }
 
                     category.AddChild(new PanelContainer
                     {
-                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#363636") },
+                        PanelOverride = new StyleBoxFlat
+                        {
+                            BackgroundColor = EclipsePalette.Hull600,
+                            BorderColor = EclipsePalette.PhosphorTrace,
+                            BorderThickness = new Thickness(0, 0, 0, 1),
+                        },
                         Children =
                         {
                             new Label
                             {
                                 Text = Loc.GetString("humanoid-profile-editor-department-jobs-label",
                                     ("departmentName", departmentName)),
-                                Margin = new Thickness(5f, 0, 0, 0)
+                                FontColorOverride = EclipsePalette.PhosphorHot,
+                                Margin = new Thickness(8, 2, 0, 2),
                             }
                         }
                     });
 
+                    var group = new PanelContainer
+                    {
+                        Margin = new Thickness(0, firstCategory ? 0 : 6, 0, 0),
+                        ToolTip = Loc.GetString("humanoid-profile-editor-jobs-amount-in-department-tooltip",
+                            ("departmentName", departmentName)),
+                        PanelOverride = new StyleBoxFlat
+                        {
+                            BackgroundColor = EclipsePalette.Hull800,
+                            BorderColor = EclipsePalette.PhosphorTrace,
+                            BorderThickness = new Thickness(1),
+                        },
+                    };
+                    firstCategory = false;
+                    group.AddChild(category);
+
                     _jobCategories[department.ID] = category;
-                    JobList.AddChild(category);
+                    JobList.AddChild(group);
+                    // End Eclipse
                 }
 
                 var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
@@ -1492,11 +1547,16 @@ namespace Content.Client.Lobby.UI
             SetDirty();
         }
 
-        private void SetHeight(float newHeight)
+        private void SetHeight(float newHeight, bool reloadPreview = true)
         {
             Profile = Profile?.WithCharacterAppearance(Profile.Appearance.WithHeight(newHeight));
             SetDirty();
-            ReloadPreview();
+
+            // Eclipse: a full reload respawns and re-dresses the dummy, far too slow to run per slider tick.
+            if (reloadPreview)
+                ReloadPreview();
+            else
+                ApplyPreviewScale();
         }
 
         private void ResetHeight()
@@ -1505,12 +1565,38 @@ namespace Content.Client.Lobby.UI
             UpdateHeightControls();
         }
 
-        private void SetWidth(float newWidth)
+        private void SetWidth(float newWidth, bool reloadPreview = true)
         {
             Profile = Profile?.WithCharacterAppearance(Profile.Appearance.WithWidth(newWidth));
             SetDirty();
-            ReloadPreview();
+
+            // Eclipse: a full reload respawns and re-dresses the dummy, far too slow to run per slider tick.
+            if (reloadPreview)
+                ReloadPreview();
+            else
+                ApplyPreviewScale();
         }
+
+        // Eclipse
+        /// <summary>
+        /// Cheap live update for the height/width sliders: rescales the existing preview sprite the same way
+        /// <c>HumanoidAppearanceSystem.LoadProfile</c> does, without respawning the dummy.
+        /// </summary>
+        private void ApplyPreviewScale()
+        {
+            if (Profile == null
+                || !_entManager.HasComponent<HumanoidAppearanceComponent>(PreviewDummy)
+                || !_entManager.TryGetComponent<SpriteComponent>(PreviewDummy, out var sprite))
+            {
+                return;
+            }
+
+            // Same guard as LoadProfile, for old profiles with a zero scale.
+            var width = Profile.Appearance.Width <= 0.005f ? 1.0f : Profile.Appearance.Width;
+            var height = Profile.Appearance.Height <= 0.005f ? 1.0f : Profile.Appearance.Height;
+            _entManager.System<SpriteSystem>().SetScale((PreviewDummy, sprite), new Vector2(width, height));
+        }
+        // End Eclipse
 
         private void ResetWidth()
         {

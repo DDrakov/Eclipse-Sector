@@ -39,9 +39,10 @@ public sealed partial class CharacterPickerButton : ContainerButton
         RobustXamlLoader.Load(this);
         _entManager = entityManager;
         AddStyleClass(StyleClassButton);
+        AddStyleClass(Content.Client._Eclipse.Stylesheets.EclipseStylesheet.ClassCard); // Eclipse
         ToggleMode = true;
         Group = group;
-        var description = profile.Name;
+        NameLabel.Text = profile.Name; // Eclipse: separate labels instead of one multi-line description
 
         if (profile is not HumanoidCharacterProfile humanoid)
         {
@@ -55,17 +56,17 @@ public sealed partial class CharacterPickerButton : ContainerButton
             var highPriorityJob = humanoid.JobPriorities.SingleOrDefault(p => p.Value == JobPriority.High).Key;
             if (highPriorityJob != default)
             {
-                var jobName = prototypeManager.Index(highPriorityJob).LocalizedName;
-                description = $"{description}\n{jobName}";
+                JobLabel.Text = prototypeManager.Index(highPriorityJob).LocalizedName;
+                JobLabel.Visible = true;
             }
-            description += $"\n{humanoid.BankBalanceText}"; // Frontier
+            BalanceLabel.Text = humanoid.BankBalanceText; // Frontier
+            BalanceLabel.Visible = true;
         }
 
         Pressed = isSelected;
         DeleteButton.Visible = !isSelected;
 
         View.SetEntity(_previewDummy);
-        DescriptionLabel.Text = description;
 
         ConfirmDeleteButton.OnPressed += _ =>
         {

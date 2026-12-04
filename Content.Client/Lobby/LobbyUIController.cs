@@ -18,12 +18,14 @@ using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Traits;
+using Robust.Client.GameObjects; // Eclipse
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
+using Robust.Shared.Enums; // Eclipse
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -48,6 +50,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     [UISystemDependency] private readonly StationSpawningSystem _spawn = default!;
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
     [UISystemDependency] private readonly MonoCoinsSystem _monoCoins = default!;
+    [UISystemDependency] private readonly SpriteSystem _sprite = default!; // Eclipse
 
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
@@ -226,7 +229,8 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         if (character is not HumanoidCharacterProfile humanoid)
         {
             PreviewPanel.SetSprite(EntityUid.Invalid);
-            PreviewPanel.SetSummaryText(string.Empty);
+            PreviewPanel.SetDetails(string.Empty, string.Empty, string.Empty); // Eclipse
+            PreviewPanel.SetJob(null, string.Empty); // Eclipse
             PreviewPanel.SetBankBalanceText(string.Empty); // Frontier
             PreviewPanel.SetCompanyText(string.Empty); // Player Faction Display
             PreviewPanel.SetMonoCoinsText("MonoCoins: -1"); // MonoCoins Display
@@ -250,18 +254,18 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         var dummy = LoadProfileEntity(humanoid, null, true);
         PreviewPanel.SetSprite(dummy);
-        PreviewPanel.SetSummaryText(humanoid.Summary);
+        UpdatePreviewDetails(humanoid); // Eclipse
         PreviewPanel.SetBankBalanceText(humanoid.BankBalanceText); // Frontier
 
         // Player Faction Display
         var companyId = humanoid.Company;
         if (_prototypeManager.TryIndex<CompanyPrototype>(companyId, out var company))
         {
-            PreviewPanel.SetCompanyText($"[color=white]Player Faction:[/color] [color={company.Color.ToHex()}]{company.Name}[/color]");
+            PreviewPanel.SetCompanyText($"[color={company.Color.ToHex()}]{FormattedMessage.EscapeText(company.Name)}[/color]"); // Eclipse
         }
         else
         {
-            PreviewPanel.SetCompanyText($"[color=white]Player Faction:[/color] [color=yellow]{companyId}[/color]");
+            PreviewPanel.SetCompanyText($"[color=yellow]{FormattedMessage.EscapeText(companyId)}[/color]"); // Eclipse
         }
 
         // MonoCoins Display - Request balance from server and update display
@@ -269,6 +273,48 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _monoCoins?.RequestBalance();
         UpdateMonoCoinsDisplay();
     }
+
+    // Eclipse: fills the details half of the lobby character preview.
+    private void UpdatePreviewDetails(HumanoidCharacterProfile humanoid)
+    {
+        if (PreviewPanel == null)
+            return;
+
+        var pronouns = humanoid.Gender switch
+        {
+            Gender.Male => Loc.GetString("humanoid-profile-editor-pronouns-male-text"),
+            Gender.Female => Loc.GetString("humanoid-profile-editor-pronouns-female-text"),
+            Gender.Neuter => Loc.GetString("humanoid-profile-editor-pronouns-neuter-text"),
+            _ => Loc.GetString("humanoid-profile-editor-pronouns-epicene-text"),
+        };
+
+        PreviewPanel.SetDetails(humanoid.Name, pronouns, humanoid.Age.ToString());
+
+        // Highest-priority job the character has selected.
+        JobPrototype? selectedJob = null;
+        var bestPriority = JobPriority.Never;
+        foreach (var (jobId, priority) in humanoid.JobPriorities)
+        {
+            if (priority <= bestPriority || !_prototypeManager.TryIndex(jobId, out var job))
+                continue;
+
+            selectedJob = job;
+            bestPriority = priority;
+        }
+
+        if (selectedJob == null)
+        {
+            PreviewPanel.SetJob(null, Loc.GetString("lobby-character-preview-panel-job-none"));
+            return;
+        }
+
+        Robust.Client.Graphics.Texture? icon = null;
+        if (_prototypeManager.TryIndex(selectedJob.Icon, out var jobIcon))
+            icon = _sprite.Frame0(jobIcon.Icon);
+
+        PreviewPanel.SetJob(icon, selectedJob.LocalizedName);
+    }
+    // End Eclipse
 
     private void RefreshProfileEditor()
     {

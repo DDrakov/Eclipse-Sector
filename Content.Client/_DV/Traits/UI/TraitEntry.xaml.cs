@@ -75,7 +75,7 @@ public sealed partial class TraitEntry : PanelContainer
             < 0 => $"+{System.Math.Abs(trait.Cost)}",
             _ => "0"
         };
-        var costColor = trait.Cost > 0 ? "#6bff6b" : trait.Cost < 0 ? "#ff6b6b" : "#888888";
+        var costColor = trait.Cost > 0 ? "#7CF29A" : trait.Cost < 0 ? "#FF5B3D" : "#5F6870"; // Eclipse: SafeOnDark / DangerOnDark / Aluminium600
         TraitCostLabel.Text = costText;
         TraitCostLabel.ModulateSelfOverride = Color.FromHex(costColor);
 

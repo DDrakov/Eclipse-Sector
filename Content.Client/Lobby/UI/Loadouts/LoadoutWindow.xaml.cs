@@ -1,4 +1,6 @@
 using System.Numerics;
+using Content.Client._Eclipse.Stylesheets; // Eclipse
+using Content.Client.Stylesheets; // Eclipse
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Dataset;
 using Content.Shared.Preferences;
@@ -29,6 +31,9 @@ public sealed partial class LoadoutWindow : FancyWindow
     {
         RobustXamlLoader.Load(this);
         Profile = profile;
+
+        // Eclipse: windows are their own UI roots, so give this one the Eclipse look explicitly.
+        Stylesheet = EclipseStylesheet.Create(collection.Resolve<IStylesheetManager>().SheetNano);
         var protoManager = collection.Resolve<IPrototypeManager>();
         RoleNameEdit.IsValid = text => text.Length <= HumanoidCharacterProfile.MaxLoadoutNameLength;
 

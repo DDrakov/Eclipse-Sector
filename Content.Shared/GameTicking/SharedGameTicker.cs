@@ -117,9 +117,13 @@ namespace Content.Shared.GameTicking
     {
         public string TextBlob { get; }
 
-        public TickerLobbyInfoEvent(string textBlob)
+        // Eclipse: game mode title for the lobby shift information panel.
+        public string GameModeTitle { get; }
+
+        public TickerLobbyInfoEvent(string textBlob, string gameModeTitle = "")
         {
             TextBlob = textBlob;
+            GameModeTitle = gameModeTitle; // Eclipse
         }
     }
 
