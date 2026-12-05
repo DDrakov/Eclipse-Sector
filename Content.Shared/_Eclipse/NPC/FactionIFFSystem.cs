@@ -5,16 +5,7 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Eclipse.NPC;
 
-/// <summary>
-/// Lets shots from a <see cref="FactionIFFComponent"/> shooter pass through the shooter's faction friends.
-/// </summary>
-/// <remarks>
-/// <see cref="SharedProjectileSystem"/> already owns the projectile side of <see cref="PreventCollideEvent"/>,
-/// and the event bus allows one handler per component and event. The engine raises the event on both
-/// bodies, so this system listens on the struck entity's <see cref="NpcFactionMemberComponent"/> instead.
-/// That also covers Mono's fast-projectile raycast path, which raises the event on the hit entity.
-/// Hitscan and NPC fire checks call <see cref="ShouldPassThrough"/> directly.
-/// </remarks>
+// Faction IFF: friendly bullets pass through allies.
 public sealed class FactionIFFSystem : EntitySystem
 {
     [Dependency] private NpcFactionSystem _faction = default!;
@@ -31,6 +22,7 @@ public sealed class FactionIFFSystem : EntitySystem
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();
         _projectileQuery = GetEntityQuery<ProjectileComponent>();
 
+        // Listens on the struck entity, the projectile side is already taken by SharedProjectileSystem.
         SubscribeLocalEvent<NpcFactionMemberComponent, PreventCollideEvent>(OnFactionMemberPreventCollide);
     }
 
@@ -43,24 +35,31 @@ public sealed class FactionIFFSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    /// <summary>
-    /// True when <paramref name="shooter"/> has IFF enabled and <paramref name="other"/> is friendly to it,
-    /// so a shot from the shooter should not hit <paramref name="other"/>.
-    /// </summary>
     public bool ShouldPassThrough(EntityUid? shooter, EntityUid other)
     {
-        if (shooter is not { } shooterUid || shooterUid == other)
-            return false;
+        return TryGetIFFShooter(shooter, out var shooterEnt) && IsFriendlyTo(shooterEnt, other);
+    }
 
-        if (!_iffQuery.TryComp(shooterUid, out var iff) || !iff.Enabled)
-            return false;
+    // Resolve the shooter once, then call IsFriendlyTo per entity.
+    public bool TryGetIFFShooter(EntityUid? shooter, out Entity<NpcFactionMemberComponent> shooterEnt)
+    {
+        shooterEnt = default;
 
-        if (!_factionQuery.TryComp(shooterUid, out var shooterFaction) ||
-            !_factionQuery.TryComp(other, out var otherFaction))
+        if (shooter is not { } shooterUid ||
+            !_iffQuery.TryComp(shooterUid, out var iff) || !iff.Enabled ||
+            !_factionQuery.TryComp(shooterUid, out var shooterFaction))
         {
             return false;
         }
 
-        return _faction.IsEntityFriendly((shooterUid, shooterFaction), (other, otherFaction));
+        shooterEnt = (shooterUid, shooterFaction);
+        return true;
+    }
+
+    public bool IsFriendlyTo(Entity<NpcFactionMemberComponent> shooter, EntityUid other)
+    {
+        return other != shooter.Owner &&
+               _factionQuery.TryComp(other, out var otherFaction) &&
+               _faction.IsEntityFriendly((shooter.Owner, shooter.Comp), (other, otherFaction));
     }
 }

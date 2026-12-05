@@ -39,8 +39,9 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         // Otherwise:
         //  1.) Hit the first entity that you targeted.
         //  2.) Hit the first entity that doesn't require you to aim at it specifically to be hit.
-        // Eclipse: faction IFF, shots pass through the shooter's faction friends
-        rayCastResults = rayCastResults.Where(hit => !_iff.ShouldPassThrough(shooter, hit.HitEntity));
+        // Eclipse: Faction IFF, skip allies
+        if (_iff.TryGetIFFShooter(shooter, out var iffShooter))
+            rayCastResults = rayCastResults.Where(hit => !_iff.IsFriendlyTo(iffShooter, hit.HitEntity));
         // End Eclipse
         var result = _container.IsEntityOrParentInContainer(shooter)
             ? rayCastResults.FirstOrNull()

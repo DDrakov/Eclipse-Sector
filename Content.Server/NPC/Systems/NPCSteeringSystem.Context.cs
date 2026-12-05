@@ -659,7 +659,7 @@ public sealed partial class NPCSteeringSystem
     {
         var objectRadius = 0.25f;
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
-        // Eclipse: per-NPC spacing, wider radius than the vanilla near-touching check
+        // Eclipse: NPC spacing radius
         _spacingQuery.TryComp(uid, out var spacing);
         if (spacing != null)
             detectionRadius = MathF.Max(detectionRadius, spacing.Radius);
@@ -680,7 +680,7 @@ public sealed partial class NPCSteeringSystem
                 !_factionQuery.TryGetComponent(ent, out var otherFaction) ||
                 !_npcFaction.IsEntityFriendly((uid, ourFaction), (ent, otherFaction)) ||
                 // Use <= 0 so we ignore stationary friends in case.
-                // Eclipse: NPCSpacing can keep stationary friends, so groups stop piling onto an ally who stopped to shoot
+                // Eclipse: Also space from standing allies
                 // Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
                 spacing is not { IncludeStationary: true } && Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
                 // End Eclipse
@@ -721,7 +721,7 @@ public sealed partial class NPCSteeringSystem
             var norm = obstacleDirection.Normalized();
             weight *= 0.25f;
 
-            // Eclipse: with NPCSpacing, closer friends push harder, scaled by the component's weight
+            // Eclipse: Closer allies push harder
             if (spacing != null)
                 weight = spacing.Weight * (distance == 0f ? 1f : 1f - distance / detectionRadius);
             // End Eclipse

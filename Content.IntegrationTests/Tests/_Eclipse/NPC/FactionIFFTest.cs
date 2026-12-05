@@ -106,7 +106,7 @@ public sealed class FactionIFFTest
 
         await server.WaitPost(() =>
         {
-            // Off the test grid, in a straight line along +x: shooter, ally two tiles out, enemy four tiles out.
+            // Shooter, ally at 2 tiles, enemy at 4 tiles.
             var origin = map.MapCoords.Position + new Vector2(0f, 10f);
             MapCoordinates At(float x) => new(origin + new Vector2(x, 0f), map.MapId);
 

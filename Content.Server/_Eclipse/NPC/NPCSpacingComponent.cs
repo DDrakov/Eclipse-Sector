@@ -1,20 +1,9 @@
 namespace Content.Server._Eclipse.NPC;
 
-/// <summary>
-/// Gives a steering NPC more personal space from friendly NPCs, so groups stop piling onto one tile.
-/// Read by NPC steering separation. Without this component the vanilla values apply: about 0.6 tiles,
-/// a weak push, and allies standing still are ignored.
-/// </summary>
-/// <remarks>
-/// Separation only acts while the NPC is steering toward something. It spreads a group out on the move;
-/// picking separate firing spots is a later phase.
-/// </remarks>
+// Keeps NPCs of the same faction spread out.
 [RegisterComponent]
 public sealed partial class NPCSpacingComponent : Component
 {
-    /// <summary>
-    /// Distance in tiles within which friendly NPCs push this one away.
-    /// </summary>
     [DataField]
     public float Radius = 1.5f;
 
