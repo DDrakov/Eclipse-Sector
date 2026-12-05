@@ -1,7 +1,6 @@
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
-using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared.NPC;
 using Content.Shared.Chat;
@@ -37,10 +36,6 @@ public sealed class NPCAbilitySystem : EntitySystem
 
     private EntityQuery<NpcFactionMemberComponent> _factionQuery;
     private EntityQuery<NPCAbilitiesComponent> _abilitiesQuery;
-    private EntityQuery<HTNComponent> _htnQuery;
-    private EntityQuery<ActiveNPCComponent> _activeQuery;
-    private EntityQuery<NPCRangedCombatComponent> _rangedQuery;
-    private EntityQuery<NPCMeleeCombatComponent> _meleeQuery;
     private readonly HashSet<Entity<NpcFactionMemberComponent>> _allySet = new();
 
     private static readonly TimeSpan Never = TimeSpan.MaxValue;
@@ -54,10 +49,6 @@ public sealed class NPCAbilitySystem : EntitySystem
         base.Initialize();
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();
         _abilitiesQuery = GetEntityQuery<NPCAbilitiesComponent>();
-        _htnQuery = GetEntityQuery<HTNComponent>();
-        _activeQuery = GetEntityQuery<ActiveNPCComponent>();
-        _rangedQuery = GetEntityQuery<NPCRangedCombatComponent>();
-        _meleeQuery = GetEntityQuery<NPCMeleeCombatComponent>();
 
         SubscribeLocalEvent<NPCAbilitiesComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<NPCAbilitiesComponent, MobStateChangedEvent>(OnMobStateChanged);
@@ -92,37 +83,20 @@ public sealed class NPCAbilitySystem : EntitySystem
 
         var curTime = _timing.CurTime;
 
-        // NPCs in a fight.
-        var ranged = EntityQueryEnumerator<NPCRangedCombatComponent>();
-        while (ranged.MoveNext(out var uid, out _))
+        // Awake means a living, non-ghost player is in range.
+        var query = EntityQueryEnumerator<NPCAbilitiesComponent, ActiveNPCComponent, HTNComponent>();
+        while (query.MoveNext(out var uid, out var comp, out _, out var htn))
         {
-            CheckNpc(uid, curTime);
-        }
+            if (comp.Incapacitated || curTime < comp.NextCheck)
+                continue;
 
-        var melee = EntityQueryEnumerator<NPCMeleeCombatComponent>();
-        while (melee.MoveNext(out var uid, out _))
-        {
-            if (!_rangedQuery.HasComp(uid))
-                CheckNpc(uid, curTime);
-        }
-
-        // Melee NPCs only get a combat component once adjacent, so also check moving NPCs.
-        // Idle NPCs standing still are still skipped.
-        var moving = EntityQueryEnumerator<NPCSteeringComponent>();
-        while (moving.MoveNext(out var uid, out _))
-        {
-            if (!_rangedQuery.HasComp(uid) && !_meleeQuery.HasComp(uid))
-                CheckNpc(uid, curTime);
+            CheckNpc((uid, comp), htn, curTime);
         }
     }
 
-    private void CheckNpc(EntityUid uid, TimeSpan curTime)
+    private void CheckNpc(Entity<NPCAbilitiesComponent> ent, HTNComponent htn, TimeSpan curTime)
     {
-        if (!_abilitiesQuery.TryComp(uid, out var comp) || comp.Incapacitated || curTime < comp.NextCheck)
-            return;
-
-        if (!_activeQuery.HasComp(uid) || !_htnQuery.TryComp(uid, out var htn))
-            return;
+        var (uid, comp) = ent;
 
         if (comp.PendingAbility is { } pending)
         {
@@ -144,7 +118,7 @@ public sealed class NPCAbilitySystem : EntitySystem
             return;
         }
 
-        comp.NextCheck = TryStartAbility((uid, comp), htn, curTime);
+        comp.NextCheck = TryStartAbility(ent, htn, curTime);
     }
 
     // Values shared by every ability on the same target in one check.

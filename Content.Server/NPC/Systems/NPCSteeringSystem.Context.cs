@@ -659,8 +659,15 @@ public sealed partial class NPCSteeringSystem
     {
         var objectRadius = 0.25f;
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
-        // Eclipse: NPC spacing radius
+        // Eclipse: NPC spacing radius, only while it has a target
         _spacingQuery.TryComp(uid, out var spacing);
+        if (spacing != null &&
+            (!_htnQuery.TryComp(uid, out var htn) ||
+             !htn.Blackboard.TryGetValue<EntityUid>(spacing.TargetKey, out _, EntityManager)))
+        {
+            spacing = null;
+        }
+
         if (spacing != null)
             detectionRadius = MathF.Max(detectionRadius, spacing.Radius);
         // End Eclipse

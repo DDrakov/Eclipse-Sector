@@ -19,4 +19,8 @@ public sealed partial class NPCSpacingComponent : Component
     /// </summary>
     [DataField]
     public bool IncludeStationary = true;
+
+    // Spacing only applies while this blackboard key holds a target.
+    [DataField]
+    public string TargetKey = "Target";
 }
