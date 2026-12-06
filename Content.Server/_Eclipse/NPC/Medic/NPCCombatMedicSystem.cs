@@ -1,18 +1,27 @@
+using Content.Server._Shitmed.DelayedDeath;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.NPC.HTN;
+using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
+using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Silicons.Bots;
 using Content.Shared.StatusEffect;
+using Content.Shared.Traits.Assorted;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Eclipse.NPC.Medic;
@@ -31,14 +40,21 @@ public sealed class NPCCombatMedicSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private FlammableSystem _flammable = default!;
     [Dependency] private NPCDebugSystem _debug = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedRottingSystem _rotting = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     private EntityQuery<DamageableComponent> _damageQuery;
     private EntityQuery<BloodstreamComponent> _bloodQuery;
     private EntityQuery<FlammableComponent> _fireQuery;
     private EntityQuery<NPCBeingTreatedComponent> _claimQuery;
     private EntityQuery<NpcFactionMemberComponent> _factionQuery;
+    private EntityQuery<MindContainerComponent> _mindQuery;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
+    private readonly List<ProtoId<DamageTypePrototype>> _damagedTypes = new();
 
     public override void Initialize()
     {
@@ -48,6 +64,7 @@ public sealed class NPCCombatMedicSystem : EntitySystem
         _fireQuery = GetEntityQuery<FlammableComponent>();
         _claimQuery = GetEntityQuery<NPCBeingTreatedComponent>();
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();
+        _mindQuery = GetEntityQuery<MindContainerComponent>();
 
         SubscribeLocalEvent<NPCCombatMedicComponent, ComponentShutdown>(OnMedicShutdown);
     }
@@ -107,6 +124,68 @@ public sealed class NPCCombatMedicSystem : EntitySystem
         comp.NextSearch = _timing.CurTime + TimeSpan.FromSeconds(comp.SearchInterval);
     }
 
+    // Friendly dead in range that can be brought back, closest first.
+    public void GetDeadAllies(EntityUid medic, NPCCombatMedicComponent comp, List<(EntityUid Patient, float Score)> bodies)
+    {
+        bodies.Clear();
+
+        var curTime = _timing.CurTime;
+        if (!comp.CanRevive ||
+            comp.ReviveCharges <= 0 ||
+            curTime < comp.NextReviveSearch ||
+            !_factionQuery.TryComp(medic, out var medicFaction))
+        {
+            return;
+        }
+
+        var medicPos = _transform.GetMapCoordinates(medic);
+        _mobs.Clear();
+        _lookup.GetEntitiesInRange(medicPos, comp.SearchRange, _mobs);
+
+        foreach (var mob in _mobs)
+        {
+            var uid = mob.Owner;
+            if (uid == medic ||
+                !_mobState.IsDead(uid, mob.Comp) ||
+                uid == comp.FailedBody && curTime < comp.FailedBodyUntil ||
+                _claimQuery.TryComp(uid, out var claim) && claim.Medic != medic ||
+                !_factionQuery.TryComp(uid, out var faction) ||
+                !_faction.IsEntityFriendly((medic, medicFaction), (uid, faction)) ||
+                !CanBeRevived(uid))
+            {
+                continue;
+            }
+
+            var distance = (_transform.GetMapCoordinates(uid).Position - medicPos.Position).Length();
+            bodies.Add((uid, -distance));
+        }
+
+        if (bodies.Count == 0)
+            DelayReviveSearch(comp);
+
+        bodies.Sort((a, b) => b.Score.CompareTo(a.Score));
+    }
+
+    public void DelayReviveSearch(NPCCombatMedicComponent comp)
+    {
+        comp.NextReviveSearch = _timing.CurTime + TimeSpan.FromSeconds(comp.SearchInterval);
+    }
+
+    // Same rules as a defib, plus no player bodies: players get revived by players.
+    private bool CanBeRevived(EntityUid body)
+    {
+        if (HasComp<UnrevivableComponent>(body) ||
+            HasComp<DebrainedComponent>(body) ||
+            HasComp<DelayedDeathComponent>(body) ||
+            _rotting.IsRotten(body) ||
+            _mindQuery.TryComp(body, out var mind) && mind.HasMind)
+        {
+            return false;
+        }
+
+        return _damageQuery.HasComp(body) && _thresholds.TryGetThresholdForState(body, MobState.Dead, out _);
+    }
+
     // Crit first, then most damage, then bleeding, then closest.
     private float Score(EntityUid patient, MobStateComponent mobState, float distance)
     {
@@ -132,9 +211,12 @@ public sealed class NPCCombatMedicSystem : EntitySystem
                _medibot.CheckInjectable((medic, bot), patient);
     }
 
-    // Bleeding, low on blood, a listed debuff, or on fire.
+    // Crit, bleeding, low on blood, a listed debuff, or on fire.
     public bool NeedsDirectTreatment(EntityUid patient, NPCCombatMedicComponent comp, float minBleed = 0f)
     {
+        if (comp.CritHealPerTick > 0f && _mobState.IsCritical(patient))
+            return true;
+
         if (_bloodQuery.TryComp(patient, out var blood) &&
             (blood.BleedAmount > MathF.Max(minBleed, 0f) || LowOnBlood((patient, blood), comp)))
         {
@@ -172,7 +254,7 @@ public sealed class NPCCombatMedicSystem : EntitySystem
     public HTNOperatorStatus UpdateTreatment(Entity<NPCCombatMedicComponent> medic, float frameTime)
     {
         var comp = medic.Comp;
-        if (comp.Patient is not { } patient)
+        if (comp.Patient is not { } patient || comp.Reviving)
             return HTNOperatorStatus.Failed;
 
         comp.TickAccumulator += frameTime;
@@ -183,7 +265,7 @@ public sealed class NPCCombatMedicSystem : EntitySystem
 
         comp.TickAccumulator = 0f;
 
-        if (!ChecksPass(medic, patient))
+        if (!ChecksPass(medic, patient, false))
             return HTNOperatorStatus.Failed;
 
         // Nothing left to do, e.g. only damage and the chems are already in.
@@ -195,6 +277,100 @@ public sealed class NPCCombatMedicSystem : EntitySystem
         return NeedsDirectTreatment(patient, comp) && comp.ChannelTime < comp.MaxChannelTime
             ? HTNOperatorStatus.Continuing
             : HTNOperatorStatus.Finished;
+    }
+
+    public void StartRevive(Entity<NPCCombatMedicComponent> medic, EntityUid body)
+    {
+        StopTreatment(medic);
+
+        medic.Comp.Patient = body;
+        medic.Comp.Reviving = true;
+        medic.Comp.TickAccumulator = 0f;
+        medic.Comp.ChannelTime = 0f;
+        medic.Comp.LastOwnDamage = OwnDamage(medic);
+        EnsureComp<NPCBeingTreatedComponent>(body).Medic = medic;
+        if (_debug.Enabled)
+            _debug.Report(medic, $"reviving {Name(body)}");
+    }
+
+    // Heals the body each tick; once it's under the dead threshold it goes crit and the normal treatment takes over.
+    public HTNOperatorStatus UpdateRevive(Entity<NPCCombatMedicComponent> medic, float frameTime)
+    {
+        var comp = medic.Comp;
+        if (comp.Patient is not { } body || !comp.Reviving)
+            return HTNOperatorStatus.Failed;
+
+        comp.TickAccumulator += frameTime;
+        comp.ChannelTime += frameTime;
+
+        if (comp.TickAccumulator < MathF.Max(comp.TickInterval, NPCCombatMedicComponent.MinTickInterval))
+            return HTNOperatorStatus.Continuing;
+
+        comp.TickAccumulator = 0f;
+
+        // Someone else got them up.
+        if (!TerminatingOrDeleted(body) && !_mobState.IsDead(body))
+            return HTNOperatorStatus.Finished;
+
+        if (!ChecksPass(medic, body, true))
+            return HTNOperatorStatus.Failed;
+
+        if (comp.ChannelTime >= comp.MaxReviveTime || !CanBeRevived(body))
+        {
+            comp.FailedBody = body;
+            comp.FailedBodyUntil = _timing.CurTime + TimeSpan.FromSeconds(comp.ReviveFailDelay);
+            if (_debug.Enabled)
+                _debug.Report(medic, $"gave up reviving {Name(body)}");
+
+            return HTNOperatorStatus.Failed;
+        }
+
+        ReviveTick(medic, body);
+
+        return TryFinishRevive(medic, body) ? HTNOperatorStatus.Finished : HTNOperatorStatus.Continuing;
+    }
+
+    private void ReviveTick(Entity<NPCCombatMedicComponent> medic, EntityUid body)
+    {
+        var comp = medic.Comp;
+
+        HealGroups(medic, body, comp.ReviveHealPerTick);
+
+        // Bleeding and blood loss would just kill them again.
+        if (_bloodQuery.TryComp(body, out var blood))
+        {
+            if (blood.BleedAmount > 0f)
+                _bloodstream.TryModifyBleedAmount((body, blood), -comp.BleedReductionPerTick);
+
+            if (LowOnBlood((body, blood), comp))
+                _bloodstream.TryModifyBloodLevel((body, blood), comp.BloodRestorePerTick);
+        }
+
+        if (comp.Extinguish && _fireQuery.TryComp(body, out var fire) && fire.OnFire)
+            _flammable.Extinguish(body, fire);
+    }
+
+    // Same as a defib zap: under the dead threshold means crit.
+    private bool TryFinishRevive(Entity<NPCCombatMedicComponent> medic, EntityUid body)
+    {
+        var comp = medic.Comp;
+        if (!_thresholds.TryGetThresholdForState(body, MobState.Dead, out var threshold) ||
+            !_damageQuery.TryComp(body, out var damage) ||
+            damage.TotalDamage >= threshold.Value - comp.ReviveMargin)
+        {
+            return false;
+        }
+
+        _mobState.ChangeMobState(body, MobState.Critical, origin: medic);
+        _audio.PlayPvs(comp.ReviveSound, body);
+
+        if (comp.ReviveCharges is { } charges)
+            comp.ReviveCharges = charges - 1;
+
+        if (_debug.Enabled)
+            _debug.Report(medic, $"revived {Name(body)} ({comp.ReviveCharges?.ToString() ?? "unlimited"} revives left)");
+
+        return true;
     }
 
     public void StopTreatment(Entity<NPCCombatMedicComponent> medic)
@@ -216,15 +392,17 @@ public sealed class NPCCombatMedicSystem : EntitySystem
         }
 
         medic.Comp.Patient = null;
+        medic.Comp.Reviving = false;
     }
 
     // Cheapest first; any failure ends the channel.
-    private bool ChecksPass(Entity<NPCCombatMedicComponent> medic, EntityUid patient)
+    // Dead: the patient must be dead (revive), else alive or crit.
+    private bool ChecksPass(Entity<NPCCombatMedicComponent> medic, EntityUid patient, bool dead)
     {
         if (TerminatingOrDeleted(patient) ||
             !_actionBlocker.CanInteract(medic, patient) ||
             _mobState.IsIncapacitated(medic) ||
-            _mobState.IsDead(patient) ||
+            _mobState.IsDead(patient) != dead ||
             !_faction.IsEntityFriendly(medic.Owner, patient) ||
             !_interaction.InRangeUnobstructed(medic.Owner, patient, medic.Comp.HealRange))
         {
@@ -242,6 +420,10 @@ public sealed class NPCCombatMedicSystem : EntitySystem
     private void Tick(Entity<NPCCombatMedicComponent> medic, EntityUid patient)
     {
         var comp = medic.Comp;
+
+        // Out of crit happens on its own once damage drops under the threshold.
+        if (comp.CritHealPerTick > 0f && _mobState.IsCritical(patient))
+            HealGroups(medic, patient, comp.CritHealPerTick);
 
         if (_bloodQuery.TryComp(patient, out var blood))
         {
@@ -262,6 +444,39 @@ public sealed class NPCCombatMedicSystem : EntitySystem
 
         // Re-injects once the medibot's per-patient cooldown is over.
         TryInject(medic, patient);
+    }
+
+    // Each group's amount goes only to its damaged types, so one damage type heals at the full rate.
+    private void HealGroups(Entity<NPCCombatMedicComponent> medic, EntityUid target, float perGroup)
+    {
+        if (!_damageQuery.TryComp(target, out var damageable))
+            return;
+
+        var heal = new DamageSpecifier();
+        foreach (var id in medic.Comp.HealGroups)
+        {
+            if (!_proto.TryIndex(id, out var group))
+                continue;
+
+            _damagedTypes.Clear();
+            foreach (var type in group.DamageTypes)
+            {
+                if (damageable.Damage.DamageDict.TryGetValue(type, out var amount) && amount > 0)
+                    _damagedTypes.Add(type);
+            }
+
+            if (_damagedTypes.Count == 0)
+                continue;
+
+            var share = FixedPoint2.New(perGroup / _damagedTypes.Count);
+            foreach (var type in _damagedTypes)
+            {
+                heal.DamageDict[type] = -FixedPoint2.Min(share, damageable.Damage.DamageDict[type]);
+            }
+        }
+
+        if (!heal.Empty)
+            _damageable.TryChangeDamage(target, heal, ignoreResistances: true, interruptsDoAfters: false, origin: medic);
     }
 
     private bool LowOnBlood(Entity<BloodstreamComponent> patient, NPCCombatMedicComponent comp)

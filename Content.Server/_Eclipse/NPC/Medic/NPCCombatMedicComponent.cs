@@ -1,4 +1,7 @@
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Eclipse.NPC.Medic;
 
@@ -65,6 +68,53 @@ public sealed partial class NPCCombatMedicComponent : Component
     // Stop when the medic got hit since the last tick.
     [DataField]
     public bool InterruptOnDamage = true;
+
+    // Revive: heal a dead friendly until it's under the dead threshold, then it goes crit.
+    [DataField]
+    public bool CanRevive = true;
+
+    // Healed per damage group each tick while reviving.
+    [DataField]
+    public float ReviveHealPerTick = 15f;
+
+    // Stop this far under the dead threshold, so one more hit doesn't kill again.
+    [DataField]
+    public float ReviveMargin = 5f;
+
+    [DataField]
+    public float MaxReviveTime = 20f;
+
+    // Revives left; null is unlimited.
+    [DataField]
+    public int? ReviveCharges = 3;
+
+    // Skip a body the revive timed out on for this long.
+    [DataField]
+    public float ReviveFailDelay = 30f;
+
+    // Healed per damage group each tick while the patient is crit. The medibot's one Epinephrine dose
+    // (1 Brute/s, then no re-inject for a minute) can't get a badly hurt patient out of crit on its own.
+    [DataField]
+    public float CritHealPerTick = 6f;
+
+    // Groups healed by the crit and revive ticks.
+    [DataField]
+    public List<ProtoId<DamageGroupPrototype>> HealGroups = new() { "Brute", "Burn", "Toxin", "Airloss" };
+
+    [DataField]
+    public SoundSpecifier ReviveSound = new SoundPathSpecifier("/Audio/Items/Defib/defib_success.ogg");
+
+    [ViewVariables]
+    public TimeSpan NextReviveSearch;
+
+    [ViewVariables]
+    public bool Reviving;
+
+    [ViewVariables]
+    public EntityUid? FailedBody;
+
+    [ViewVariables]
+    public TimeSpan FailedBodyUntil;
 
     [ViewVariables]
     public EntityUid? Patient;

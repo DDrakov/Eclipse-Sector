@@ -158,9 +158,17 @@ public sealed partial class NPCSteeringSystem
 
                 if (obstacleEnts.Count == 0)
                     return SteeringObstacleStatus.Completed;
+
+                // Eclipse: Report the failed climb, then try smashing below
+                if (_eclipseDebug.Enabled && (component.Flags & PathFlags.Smashing) != 0x0)
+                    _eclipseDebug.Report(uid, $"can't climb {Name(obstacleEnts[0])}, smashing it");
+                // End Eclipse
             }
             // Try smashing obstacles.
-            else if ((component.Flags & PathFlags.Smashing) != 0x0)
+            // Eclipse: A climb that can't start (e.g. a railing) used to fail the path, so the NPC re-pathed into it forever
+            // else if ((component.Flags & PathFlags.Smashing) != 0x0)
+            if ((component.Flags & PathFlags.Smashing) != 0x0)
+            // End Eclipse
             {
                 // Eclipse: Gunners shoot breakable obstacles, melee waits for its next swing
                 if (obstacleEnts.Count == 0)

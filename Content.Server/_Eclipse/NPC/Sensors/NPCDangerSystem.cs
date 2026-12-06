@@ -23,8 +23,8 @@ public sealed class NPCDangerSystem : EntitySystem
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private NPCDebugSystem _debug = default!;
 
-    // Extra tiles on top of the blast radius.
-    private const float Margin = 1f;
+    // Extra tiles on top of the blast radius; the total is rounded (4.4 + 2 = 6).
+    private const float Margin = 2f;
 
     private readonly HashSet<Entity<ActiveTimerTriggerComponent>> _grenades = new();
 
@@ -172,12 +172,12 @@ public sealed class NPCDangerSystem : EntitySystem
 
         if (_explosiveQuery.TryComp(grenade, out var explosive))
         {
-            return _explosion.IntensityToRadius(explosive.TotalIntensity, explosive.IntensitySlope,
-                explosive.MaxIntensity) + Margin;
+            return MathF.Round(_explosion.IntensityToRadius(explosive.TotalIntensity, explosive.IntensitySlope,
+                explosive.MaxIntensity) + Margin);
         }
 
         if (_flashQuery.TryComp(grenade, out var flash))
-            return flash.Range;
+            return MathF.Round(flash.Range + Margin);
 
         return 0f;
     }
