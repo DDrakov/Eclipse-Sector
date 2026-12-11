@@ -1,62 +1,48 @@
+<!-- Eclipse: wider than tall, and resizable: the radar on each tab scales with the window. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
+                      xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
                       xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       Title="{Loc 'shuttle-console-window-title'}"
-                      SetSize="1000 980"
-                      MinSize="1000 980">
-    <BoxContainer Orientation="Vertical">
-        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 8 0 2">
+                      SetSize="1240 860"
+                      MinSize="960 640">
+    <BoxContainer Orientation="Vertical" Margin="12 10 12 12" SeparationOverride="10">
+        <!-- Mode tabs -->
+        <PanelContainer HorizontalExpand="True">
             <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="7" BorderColor="#252525" BackgroundColor="#3d474d"/>
+                <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}"
+                                       BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}" BorderThickness="1"
+                                       ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
+                                       ContentMarginTopOverride="4" ContentMarginBottomOverride="4"/>
             </PanelContainer.PanelOverride>
-            <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-                </PanelContainer.PanelOverride>
-        <BoxContainer Orientation="Vertical" HorizontalAlignment="Center">
-        <!-- Top row mode buttons -->
-        <PanelContainer VerticalExpand="False" HorizontalExpand="True" SetWidth="970">
-            <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#121212"/>
-            </PanelContainer.PanelOverride>
-        <BoxContainer Name="ModeButtons"
-                       Orientation="Horizontal"
-                       HorizontalAlignment="Stretch"
-                       HorizontalExpand="True"
-                       MinSize="52 52"
-                       Margin="5">
-            <Button Name="NavModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="NAV"
-                    StyleClasses="ButtonSquare"/>
-            <Button Name="MapModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="MAP"
-                    StyleClasses="ButtonSquare"/>
-            <Button Name="DockModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="DOCK"
-                    StyleClasses="ButtonSquare"/>
-        </BoxContainer>
+            <BoxContainer Name="ModeButtons"
+                          Orientation="Horizontal"
+                          HorizontalExpand="True"
+                          SeparationOverride="4"
+                          MinHeight="36">
+                <Button Name="NavModeButton"
+                        ToggleMode="True"
+                        HorizontalExpand="True"
+                        Text="NAV"/>
+                <Button Name="MapModeButton"
+                        ToggleMode="True"
+                        HorizontalExpand="True"
+                        Text="MAP"/>
+                <Button Name="DockModeButton"
+                        ToggleMode="True"
+                        HorizontalExpand="True"
+                        Text="DOCK"/>
+            </BoxContainer>
         </PanelContainer>
-        <!-- Contents box -->
+        <!-- Contents -->
         <BoxContainer Name="Contents"
-                      HorizontalAlignment="Stretch"
-                      VerticalExpand="True"
-                      Margin="5">
+                      HorizontalExpand="True"
+                      VerticalExpand="True">
             <ui:NavScreen Name="NavContainer" Visible="False"/>
             <ui:MapScreen Name="MapContainer" Visible="False"/>
             <ui:DockingScreen Name="DockContainer" Visible="False"/>
         </BoxContainer>
-        </BoxContainer>
-            </PanelContainer>
-        </PanelContainer>
     </BoxContainer>
 </controls:FancyWindow>

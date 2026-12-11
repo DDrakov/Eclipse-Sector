@@ -1,3 +1,5 @@
+using Content.Client._Eclipse.Stylesheets; // Eclipse: lock indicator colours
+using Content.Client._Eclipse.UserInterface; // Eclipse
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -43,6 +45,9 @@ public sealed partial class DockingScreen : BoxContainer
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _shuttles = _entManager.System<SharedShuttleSystem>();
+
+        // Eclipse: the radar scales to fit its frame, so the window can be resized.
+        EclipseRadarFit.Attach(RadarBox, DockingControl);
 
         DockingControl.OnViewDock += OnView;
         DockingControl.DockRequest += (entity, netEntity) =>
@@ -159,7 +164,7 @@ public sealed partial class DockingScreen : BoxContainer
 
             // Use the pressed button state to update indicators
             lockIndicator.Text = enabled ? "LOCKED" : "UNLOCKED";
-            lockIndicator.FontColorOverride = enabled ? Color.Red : Color.Green;
+            lockIndicator.FontColorOverride = enabled ? EclipsePalette.DangerOnDark : EclipsePalette.SafeOnDark;
         }
     }
 
@@ -339,7 +344,7 @@ public sealed partial class DockingScreen : BoxContainer
 
             // Update the lock indicator
             lockIndicator.Text = isLocked ? "LOCKED" : "UNLOCKED";
-            lockIndicator.FontColorOverride = isLocked ? Color.Red : Color.Green;
+            lockIndicator.FontColorOverride = isLocked ? EclipsePalette.DangerOnDark : EclipsePalette.SafeOnDark;
         }
     }
 
@@ -393,6 +398,7 @@ public sealed partial class DockingScreen : BoxContainer
             {
                 Text = dockText.ToString(),
                 HorizontalExpand = true,
+                ClipText = true, // Eclipse: long dock names clip instead of running under the lock tag
                 Margin = new Thickness(4f, 0f),
             };
             buttonContainer.AddChild(textLabel);
@@ -418,7 +424,7 @@ public sealed partial class DockingScreen : BoxContainer
                     HorizontalAlignment = Control.HAlignment.Right,
                     VerticalAlignment = Control.VAlignment.Center,
                     Margin = new Thickness(2f, 0f),
-                    FontColorOverride = isLocked ? Color.Red : Color.Green,
+                    FontColorOverride = isLocked ? EclipsePalette.DangerOnDark : EclipsePalette.SafeOnDark,
                     MinWidth = 70
                 };
                 buttonContainer.AddChild(lockIndicator);
@@ -433,6 +439,7 @@ public sealed partial class DockingScreen : BoxContainer
             };
 
             // Add the container with text and lock indicator to the button
+            button.Label.Visible = false; // Eclipse: the row draws its own labels
             button.AddChild(buttonContainer);
 
             button.OnMouseEntered += args =>

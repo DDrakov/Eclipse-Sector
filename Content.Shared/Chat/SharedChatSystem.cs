@@ -94,13 +94,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Eclipse: the font a speaker's words are drawn in. In order of priority:
-    ///     <list type="number">
-    ///     <item>the language's own font (e.g. a script-like alien language),</item>
-    ///     <item>the speaker's <see cref="SpeechComponent.FontId"/> (organic vs synth voice),</item>
-    ///     <item>the speech verb's font. When a suffix verb ("asks", "exclaims") replaced the speaker's usual verb and only
-    ///     carries the default font, the usual verb's font is kept, so a Robotic speaker stays Robotic on "?".</item>
-    ///     </list>
+    ///     Eclipse: picks the font for a speaker's words: language font, then speaker font, then verb font.
     /// </summary>
     public string GetSpeechFontId(EntityUid source, SpeechVerbPrototype verb, string? languageFontId = null, SpeechComponent? speech = null)
     {
@@ -123,7 +117,7 @@ public abstract partial class SharedChatSystem : EntitySystem
         return verb.FontId;
     }
 
-    /// <summary>Eclipse: the font ID speech verbs use when they don't set one (see <see cref="SpeechVerbPrototype.FontId"/>).</summary>
+    /// <summary>Eclipse: the default speech verb font.</summary>
     public const string DefaultSpeechVerbFontId = "Default";
 
     /// <summary>

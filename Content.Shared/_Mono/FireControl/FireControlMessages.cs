@@ -100,36 +100,22 @@ public struct FireControllableEntry
     /// </summary>
     public bool HasManualReload;
 
-    /// <summary>
-    /// Eclipse: the gun's type, sent from the server so the console can build its category filters
-    /// even when the gun itself is outside the client's view (out of PVS).
-    /// </summary>
+    /// <summary>Eclipse: the gun's type, for the category buttons.</summary>
     public ShipGunType? GunType;
 
-    /// <summary>
-    /// Eclipse: the gun (or its ammo loader) never runs out. Its <see cref="AmmoCount"/> then only counts
-    /// physically loaded rounds, usually 0, so the console shows "∞" instead.
-    /// </summary>
+    /// <summary>Eclipse: the gun never runs out of ammo.</summary>
     public bool InfiniteAmmo;
 
-    /// <summary>
-    /// Eclipse: how many shots the gun holds when full (battery guns: shots per full charge). Null if unknown.
-    /// </summary>
+    /// <summary>Eclipse: shots when full, if known.</summary>
     public int? MaxAmmo;
 
-    /// <summary>
-    /// Eclipse: battery charge, 0 to 1, for guns with an internal battery. Null if the gun has none.
-    /// </summary>
+    /// <summary>Eclipse: battery charge (0 to 1), or null if no battery.</summary>
     public float? Charge;
 
-    /// <summary>
-    /// Eclipse: what the gun's battery is doing right now.
-    /// </summary>
+    /// <summary>Eclipse: what the battery is doing.</summary>
     public GunChargeState ChargeState;
 
-    /// <summary>
-    /// Eclipse: the gun has no power, so it can't fire (FireControlSystem.CanFire checks the same thing).
-    /// </summary>
+    /// <summary>Eclipse: the gun has no power and can't fire.</summary>
     public bool Unpowered;
 
     public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name, int? ammoCount = null, bool hasManualReload = false)
@@ -142,9 +128,7 @@ public struct FireControllableEntry
     }
 }
 
-/// <summary>
-/// Eclipse: state of a ship gun's internal battery, shown on the gunnery console.
-/// </summary>
+/// <summary>Eclipse: a gun battery's state.</summary>
 [Serializable, NetSerializable]
 public enum GunChargeState : byte
 {

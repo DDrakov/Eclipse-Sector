@@ -75,9 +75,7 @@ public sealed partial class FireControlWindow : FancyWindow
         UpdateAllWeaponRows();
     }
 
-    /// <summary>
-    /// Eclipse: selects only the guns of one type (replaces the five hard-coded category handlers).
-    /// </summary>
+    /// <summary>Eclipse: selects only the guns of one type.</summary>
     private void SelectWeaponsOfType(ShipGunType type)
     {
         foreach (var (netEntity, button) in WeaponsList)
@@ -89,10 +87,7 @@ public sealed partial class FireControlWindow : FancyWindow
         UpdateAllWeaponRows();
     }
 
-    /// <summary>
-    /// Eclipse: one category button per gun type present on the grid, in enum order.
-    /// Only rebuilt when the set of types changes.
-    /// </summary>
+    /// <summary>Eclipse: one category button per gun type on the grid.</summary>
     private void RebuildCategories()
     {
         var present = _weaponTypes.Values.Distinct().OrderBy(t => t).ToList();
@@ -121,10 +116,7 @@ public sealed partial class FireControlWindow : FancyWindow
         CategoryGrid.Visible = present.Count > 1;
     }
 
-    /// <summary>
-    /// Eclipse: name on the left, ammo on the right; colours follow the button state
-    /// (the stylesheet only recolours a button's direct Label child, these sit one level deeper).
-    /// </summary>
+    /// <summary>Eclipse: fills a gun row (name left, ammo right) and colours it.</summary>
     private void UpdateWeaponRow(NetEntity netEntity, Button button, FireControllableEntry controllable)
     {
         if (!_rowLabels.TryGetValue(netEntity, out var labels))

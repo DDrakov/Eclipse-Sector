@@ -291,14 +291,7 @@ public sealed partial class FireControlSystem : EntitySystem
         _ui.SetUiState(uid, FireControlConsoleUiKey.Key, state);
     }
 
-    /// <summary>
-    /// Gets ammo information for a weapon to determine if it has manual reload.
-    /// </summary>
-    /// <summary>
-    /// Eclipse: battery guns (Charon, Dymere, Rubicon, Marauder...) fire from an internal battery that the ship
-    /// recharges. Their shots are charge / fire cost; the old ammo lookup didn't cover them, so they showed nothing.
-    /// Also reports what the battery is doing, for kinetic guns that carry one too.
-    /// </summary>
+    /// <summary>Eclipse: fills in battery charge, shots left and charge state.</summary>
     private void FillBatteryInfo(EntityUid weaponEntity, ref FireControllableEntry entry)
     {
         if (!TryComp<BatteryComponent>(weaponEntity, out var battery) || battery.MaxCharge <= 0f)
@@ -333,9 +326,7 @@ public sealed partial class FireControlSystem : EntitySystem
             entry.ChargeState = GunChargeState.Charging;
     }
 
-    /// <summary>
-    /// Eclipse: open consoles are refreshed on this interval so ammo and charge stay live.
-    /// </summary>
+    /// <summary>Eclipse: how often open consoles refresh.</summary>
     private static readonly TimeSpan EclipseUiRefreshInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _eclipseNextUiRefresh;
 
@@ -354,9 +345,7 @@ public sealed partial class FireControlSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Eclipse: true when the gun, or the magazine/ammo loader in it, fires without using up rounds.
-    /// </summary>
+    /// <summary>Eclipse: true if the gun never runs out of ammo.</summary>
     private bool HasInfiniteAmmo(EntityUid weaponEntity)
     {
         if (TryComp<BallisticAmmoProviderComponent>(weaponEntity, out var ballistic))

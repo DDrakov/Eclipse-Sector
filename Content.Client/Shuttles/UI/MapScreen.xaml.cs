@@ -1,3 +1,5 @@
+using Content.Client._Eclipse.Stylesheets; // Eclipse
+using Content.Client._Eclipse.UserInterface; // Eclipse
 using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
@@ -80,6 +82,9 @@ public sealed partial class MapScreen : BoxContainer
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        // Eclipse: the radar scales to fit its frame, so the window can be resized.
+        EclipseRadarFit.Attach(RadarBox, MapRadar);
+
         _detection = _entManager.System<DetectionSystem>(); // Mono
         _audio = _entManager.System<SharedAudioSystem>();
         _maps = _entManager.System<SharedMapSystem>();
@@ -146,20 +151,20 @@ public sealed partial class MapScreen : BoxContainer
         {
             case FTLState.Available:
                 SetFTLAllowed(true);
-                _ftlStyle.BackgroundColor = Color.FromHex("#80C71F");
+                _ftlStyle.BackgroundColor = EclipsePalette.SafeInk; // Eclipse: was #80C71F
                 MapRadar.InFtl = false;
                 break;
             case FTLState.Starting:
                 SetFTLAllowed(false);
-                _ftlStyle.BackgroundColor = Color.FromHex("#169C9C");
+                _ftlStyle.BackgroundColor = EclipsePalette.InfoInk; // Eclipse: was #169C9C
                 break;
             case FTLState.Travelling:
                 SetFTLAllowed(false);
-                _ftlStyle.BackgroundColor = Color.FromHex("#8932B8");
+                _ftlStyle.BackgroundColor = EclipsePalette.IonBase; // Eclipse: was #8932B8
                 break;
             case FTLState.Arriving:
                 SetFTLAllowed(false);
-                _ftlStyle.BackgroundColor = Color.FromHex("#F9801D");
+                _ftlStyle.BackgroundColor = EclipsePalette.PhosphorHot; // Eclipse: was #F9801D
                 break;
             case FTLState.Cooldown:
                 SetFTLAllowed(false);
@@ -170,13 +175,13 @@ public sealed partial class MapScreen : BoxContainer
                     MapRadar.SetMap(shuttleXform.MapID, targetOffset, recentering: true);
                 }
 
-                _ftlStyle.BackgroundColor = Color.FromHex("#B02E26");
+                _ftlStyle.BackgroundColor = EclipsePalette.DangerInk; // Eclipse: was #B02E26
                 MapRadar.InFtl = false;
                 break;
             // Fallback in case no FTL state or the likes.
             default:
                 SetFTLAllowed(false);
-                _ftlStyle.BackgroundColor = Color.FromHex("#B02E26");
+                _ftlStyle.BackgroundColor = EclipsePalette.DangerInk; // Eclipse: was #B02E26
                 MapRadar.InFtl = false;
                 break;
         }
@@ -392,13 +397,9 @@ public sealed partial class MapScreen : BoxContainer
                         : _detection.HandleUnknownMassLabel(grid.Owner)
                     : _entManager.GetComponent<MetaDataComponent>(grid.Owner).EntityName;
 
-                // Frontier: prepend the advertised-service flag tag (only when the label isn't hidden) so it survives truncation
-                var serviceFlagsPrefix = (!hideLabel && iffComp != null) ? _shuttles.GetServiceFlagsPrefix(iffComp.ServiceFlags) : string.Empty;
-
                 var gridObj = new GridMapObject()
                 {
-                    Name = serviceFlagsPrefix + name, // Frontier service flags + Mono name
-                    ServiceFlags = iffComp?.ServiceFlags ?? ServiceFlags.None, // Frontier
+                    Name = name, // Mono name (Eclipse: service flags removed)
                     Entity = grid.Owner,
                     HideButton = iffComp != null && (iffComp.Flags & IFFFlags.HideLabelAlways) != 0x0,
                 };

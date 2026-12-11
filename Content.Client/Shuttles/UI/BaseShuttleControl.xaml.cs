@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Mono.GridEdgeMarker; // Mono
 using Content.Shared.Maps; // Mono
@@ -164,9 +165,17 @@ public partial class BaseShuttleControl : MapGridControl
             Color.FromSrgb(IFFComponent.SelfColor));
     }
 
-    // Eclipse: overridable radar colours (range rings + their labels, and the radial spokes).
-    protected virtual Color RangeRingColor => Color.ToSrgb(Color.LightGray.WithAlpha(0.01f)).WithAlpha(0.05f);
-    protected virtual Color SpokeColor => Color.MediumSpringGreen.WithAlpha(0.02f);
+    /// <summary>Eclipse: use the Eclipse radar colours.</summary>
+    public bool EclipseTheme { get; set; }
+
+    // Eclipse: radar colours, overridable.
+    protected virtual Color RangeRingColor => EclipseTheme
+        ? EclipsePalette.PhosphorDim.WithAlpha(0.6f)
+        : Color.ToSrgb(Color.LightGray.WithAlpha(0.01f)).WithAlpha(0.05f);
+    protected virtual Color SpokeColor => EclipseTheme
+        ? EclipsePalette.PhosphorTrace.WithAlpha(0.5f)
+        : Color.MediumSpringGreen.WithAlpha(0.02f);
+    protected override Color BackgroundColor => EclipseTheme ? EclipsePalette.Hull950 : base.BackgroundColor;
 
     protected void DrawCircles(DrawingHandleScreen handle)
     {

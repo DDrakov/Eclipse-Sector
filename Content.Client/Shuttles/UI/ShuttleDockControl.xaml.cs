@@ -1,3 +1,4 @@
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
 using Content.Shared.Shuttles.BUIStates;
@@ -397,7 +398,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                 {
                     HorizontalAlignment = HAlignment.Center,
                     VerticalAlignment = VAlignment.Center,
-                    PanelOverride = new StyleBoxFlat(new Color(30, 30, 34, 200)),
+                    PanelOverride = new StyleBoxFlat(EclipsePalette.Hull600.WithAlpha(0.8f)), // Eclipse: was (30, 30, 34, 200)
                     Children =
                     {
                         container,
