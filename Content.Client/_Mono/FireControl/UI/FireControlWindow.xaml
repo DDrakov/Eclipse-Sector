@@ -6,109 +6,65 @@
             xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
             xmlns:ui="clr-namespace:Content.Client._Mono.FireControl.UI"
             Title="{Loc 'gunnery-window-title'}"
-            SetSize="1000 800"
-            MinSize="1000 800">
-    <BoxContainer Name="RootBox" Orientation="Horizontal">
-        <BoxContainer Orientation="Vertical" MinWidth="300" MaxWidth="300" HorizontalExpand="False" Margin="5 0 5 5">
-            <PanelContainer VerticalExpand="True" HorizontalExpand="True">
+            SetSize="1140 800"
+            MinSize="900 640">
+    <!-- Eclipse: restyled to the Eclipse console mockup (status card, category grid, weapon list, framed radar).
+         The radar scales to fit its panel, so the window can be resized. -->
+    <BoxContainer Name="RootBox" Orientation="Horizontal" Margin="14 12 14 14" SeparationOverride="14">
+        <!-- Left column -->
+        <BoxContainer Name="ControlsBox" Orientation="Vertical" MinWidth="400" MaxWidth="400" HorizontalExpand="False" SeparationOverride="10">
+            <!-- Server status -->
+            <PanelContainer>
                 <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="3" BorderColor="#35434d" BackgroundColor="#696969"/>
+                    <gfx:StyleBoxFlat BackgroundColor="#282217" BorderColor="#F0B323" BorderThickness="1"
+                                      ContentMarginLeftOverride="10" ContentMarginRightOverride="10"
+                                      ContentMarginTopOverride="8" ContentMarginBottomOverride="8"/>
                 </PanelContainer.PanelOverride>
-        <BoxContainer Orientation="Vertical" MinWidth="290" MaxWidth="290" HorizontalExpand="False" Margin="0 2.5 0 2.5">
-            <PanelContainer VerticalExpand="True" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="3" BorderColor="#1f1f1f" BackgroundColor="#1f1f1f"/>
-                </PanelContainer.PanelOverride>
-                <BoxContainer Name="ControlsBox" Orientation="Vertical" MinWidth="285" MaxWidth="285" HorizontalExpand="False" Margin="0 0 0 0">
-            <!-- Status Section -->
-            <controls:StripeBack MinSize="48 48">
-                <Label Name="ServerStatus" Text="{Loc 'gunnery-window-disconnected'}"
-                       StyleClasses="LabelKeyText" HorizontalAlignment="Center"/>
-            </controls:StripeBack>
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                </PanelContainer.PanelOverride>
-            <Button Name="RefreshButton" Access="Public" Text="{Loc admin-logs-refresh}"
-                    StyleClasses="ButtonSquare" Margin="2 2 2 2"/>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                    <Label Text="{Loc 'eclipse-gunnery-server'}" FontColorOverride="#A9780F" VerticalAlignment="Center"/>
+                    <Label Name="ServerStatus" Text="{Loc 'gunnery-window-disconnected'}"
+                           HorizontalExpand="True" VerticalAlignment="Center"/>
+                    <Button Name="RefreshButton" Access="Public" Text="{Loc admin-logs-refresh}"/>
+                </BoxContainer>
             </PanelContainer>
 
-            <!-- Weapons Control Section -->
-            <controls:StripeBack MinSize="48 48" Margin="0 0 0 0">
-                <Label Name="WeaponsLabel" Text="{Loc 'gunnery-guns'}" HorizontalAlignment="Center" StyleClasses="StatusFieldTitle"/>
-            </controls:StripeBack>
-            <BoxContainer Orientation="Horizontal" Margin="0 0">
-                <Button Name="SelectAllButton" Access="Public" Text="{Loc 'gunnery-select-all'}"
-                        StyleClasses="OpenRight" HorizontalExpand="True"/>
-                <Button Name="UnselectAllButton" Access="Public" Text="{Loc 'gunnery-unselect-all'}"
-                        StyleClasses="OpenLeft" HorizontalExpand="True"/>
-            </BoxContainer>
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#262626" BackgroundColor="#111111" />
-                </PanelContainer.PanelOverride>
-            <BoxContainer Orientation="Vertical" MinWidth="256" MaxWidth="256" HorizontalExpand="False" Margin="2 3 2 3">
-                <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                    </PanelContainer.PanelOverride>
-            <Button Name="SelectBallisticButton" Access="Public" Text="Ballistics"
-                    StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="4 4"/>
-                </PanelContainer>
-            <!-- Triad: Adding new, more specific weapon groups -->
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                </PanelContainer.PanelOverride>
-                <Button Name="SelectBallisticLimitedButton" Access="Public" Text="Ballistics - Limited"
-                        StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="4 4"/>
-            </PanelContainer>
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                </PanelContainer.PanelOverride>
-            <Button Name="SelectImpulseButton" Access="Public" Text="Impulse"
-                    StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="4 4"/>
-            </PanelContainer>
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                </PanelContainer.PanelOverride>
-                <Button Name="SelectGuidedButton" Access="Public" Text="Guided"
-                        StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="4 4"/>
-            </PanelContainer>
-            <PanelContainer VerticalExpand="False" HorizontalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BorderThickness="4" BorderColor="#2e2e2e" BackgroundColor="#1c1c1c" />
-                </PanelContainer.PanelOverride>
-            <Button Name="SelectGuidedLimitedButton" Access="Public" Text="Guided - Limited"
-                    StyleClasses="ButtonSquare" HorizontalExpand="True" Margin="4 4"/>
-            <!-- End Triad -->
-            </PanelContainer>
-            </BoxContainer>
-            </PanelContainer>
+            <!-- Category filters: Eclipse builds one button per gun type found on the grid (see RebuildCategories). -->
+            <Label Name="CategoryLabel" Text="{Loc 'eclipse-gunnery-category'}" FontColorOverride="#A9780F" Visible="False"/>
+            <GridContainer Name="CategoryGrid" Columns="2" HSeparationOverride="6" VSeparationOverride="6" Visible="False"/>
 
-            <!-- Weapons List -->
-            <PanelContainer VerticalExpand="True" Margin="0 3 0 3">
+            <!-- Weapons list -->
+            <Label Name="WeaponsLabel" Text="{Loc 'gunnery-guns'}" FontColorOverride="#A9780F"/>
+            <PanelContainer VerticalExpand="True">
                 <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#111111" />
+                    <gfx:StyleBoxFlat BackgroundColor="#0E0C08" BorderColor="#5A3F0B" BorderThickness="1"
+                                      ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
+                                      ContentMarginTopOverride="4" ContentMarginBottomOverride="4"/>
                 </PanelContainer.PanelOverride>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Name="ControllablesBox" Orientation="Vertical"
-                                 HorizontalExpand="True" StyleClasses="transparentItemList"/>
+                    <BoxContainer Name="ControllablesBox" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
                 </ScrollContainer>
             </PanelContainer>
-            </BoxContainer>
-            </PanelContainer>
+            <GridContainer Columns="2" HSeparationOverride="8">
+                <Button Name="SelectAllButton" Access="Public" Text="{Loc 'gunnery-select-all'}" HorizontalExpand="True"/>
+                <Button Name="UnselectAllButton" Access="Public" Text="{Loc 'gunnery-unselect-all'}" HorizontalExpand="True"/>
+            </GridContainer>
         </BoxContainer>
-      </PanelContainer>
-    </BoxContainer>
 
-        <!-- Radar Display -->
-        <BoxContainer Name="RadarContainer" Orientation="Horizontal" HorizontalExpand="True" Margin="50 50 50 50">
-            <LayoutContainer>
-                <ui:FireControlNavControl Name="NavRadar" />
-            </LayoutContainer>
+        <!-- Radar -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+            <Label Text="{Loc 'eclipse-gunnery-radar'}" FontColorOverride="#A9780F"/>
+            <PanelContainer VerticalExpand="True" HorizontalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#080705" BorderColor="#F0B323" BorderThickness="1"
+                                      ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                      ContentMarginTopOverride="8" ContentMarginBottomOverride="8"/>
+                </PanelContainer.PanelOverride>
+                <!-- Eclipse: the radar is sized to fit this box in code (FitRadar); the LayoutContainer keeps the
+                     radar's own size from stretching the window. -->
+                <LayoutContainer Name="RadarBox" HorizontalExpand="True" VerticalExpand="True" InheritChildMeasure="False" RectClipContent="True">
+                    <ui:FireControlNavControl Name="NavRadar" />
+                </LayoutContainer>
+            </PanelContainer>
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

@@ -164,10 +164,13 @@ public partial class BaseShuttleControl : MapGridControl
             Color.FromSrgb(IFFComponent.SelfColor));
     }
 
+    // Eclipse: overridable radar colours (range rings + their labels, and the radial spokes).
+    protected virtual Color RangeRingColor => Color.ToSrgb(Color.LightGray.WithAlpha(0.01f)).WithAlpha(0.05f);
+    protected virtual Color SpokeColor => Color.MediumSpringGreen.WithAlpha(0.02f);
+
     protected void DrawCircles(DrawingHandleScreen handle)
     {
         // Equatorial lines
-        var gridLines = Color.LightGray.WithAlpha(0.01f);
 
         // Each circle is this x distance of the last one.
         const float EquatorialMultiplier = 2f;
@@ -183,7 +186,7 @@ public partial class BaseShuttleControl : MapGridControl
             if (radius > cornerDistance)
                 continue;
 
-            var color = Color.ToSrgb(gridLines).WithAlpha(0.05f);
+            var color = RangeRingColor; // Eclipse
             var scaledRadius = MinimapScale * radius;
             var text = $"{radius:0}m";
             var textDimensions = handle.GetDimensions(Font, text, UIScale);
@@ -199,7 +202,7 @@ public partial class BaseShuttleControl : MapGridControl
             Angle angle = (Math.PI / gridLinesRadial) * i;
             // TODO: Handle distance properly.
             var aExtent = angle.ToVec() * ScaledMinimapRadius * 1.42f;
-            var lineColor = Color.MediumSpringGreen.WithAlpha(0.02f);
+            var lineColor = SpokeColor; // Eclipse
             handle.DrawLine(origin - aExtent, origin + aExtent, lineColor);
         }
     }

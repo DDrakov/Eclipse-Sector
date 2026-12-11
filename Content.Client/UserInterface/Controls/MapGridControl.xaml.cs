@@ -82,8 +82,26 @@ public partial class MapGridControl : LayoutContainer
     protected Vector2 MidPointVector => new Vector2(MidPoint, MidPoint);
 
     protected int MidPoint => SizeFull / 2;
-    protected int SizeFull => (int)((UIDisplayRadius + MinimapMargin) * 2 * UIScale);
-    protected int ScaledMinimapRadius => (int)(UIDisplayRadius * UIScale);
+    protected int SizeFull => _fitSize is { } fit ? (int)(fit * UIScale) : (int)((UIDisplayRadius + MinimapMargin) * 2 * UIScale); // Eclipse: fit size
+    protected int ScaledMinimapRadius => _fitSize is { } fit ? (int)((fit / 2f - MinimapMargin) * UIScale) : (int)(UIDisplayRadius * UIScale); // Eclipse: fit size
+
+    // Eclipse start: optional fit-to-box sizing. Null keeps the default 648px square.
+    private float? _fitSize;
+
+    /// <summary>
+    /// Eclipse: resize the grid to a square of <paramref name="size"/> virtual pixels instead of the fixed
+    /// <see cref="UIDisplayRadius"/> square. The owner calls this when the box it sits in is resized.
+    /// </summary>
+    public void SetFitSize(float size)
+    {
+        var fit = MathF.Max(64f, MathF.Floor(size));
+        _fitSize = fit;
+        SetSize = new Vector2(fit, fit);
+    }
+
+    /// <summary>Eclipse: colour of the square behind the grid.</summary>
+    protected virtual Color BackgroundColor => BackingColor;
+    // Eclipse end
     protected float MinimapScale => WorldRange != 0 ? ScaledMinimapRadius / WorldRange : 0f;
 
     public event Action<float>? WorldRangeChanged;
@@ -233,7 +251,7 @@ public partial class MapGridControl : LayoutContainer
 
     protected void DrawBacking(DrawingHandleScreen handle)
     {
-        var backing = BackingColor;
+        var backing = BackgroundColor; // Eclipse: overridable
         handle.DrawRect(PixelSizeBox, backing);
     }
 

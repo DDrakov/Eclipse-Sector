@@ -1,3 +1,4 @@
+using Content.Shared._Mono.ShipGuns; // Eclipse
 using Robust.Shared.Serialization;
 using Robust.Shared.Map;
 using Content.Shared.Shuttles.BUIStates;
@@ -99,6 +100,38 @@ public struct FireControllableEntry
     /// </summary>
     public bool HasManualReload;
 
+    /// <summary>
+    /// Eclipse: the gun's type, sent from the server so the console can build its category filters
+    /// even when the gun itself is outside the client's view (out of PVS).
+    /// </summary>
+    public ShipGunType? GunType;
+
+    /// <summary>
+    /// Eclipse: the gun (or its ammo loader) never runs out. Its <see cref="AmmoCount"/> then only counts
+    /// physically loaded rounds, usually 0, so the console shows "∞" instead.
+    /// </summary>
+    public bool InfiniteAmmo;
+
+    /// <summary>
+    /// Eclipse: how many shots the gun holds when full (battery guns: shots per full charge). Null if unknown.
+    /// </summary>
+    public int? MaxAmmo;
+
+    /// <summary>
+    /// Eclipse: battery charge, 0 to 1, for guns with an internal battery. Null if the gun has none.
+    /// </summary>
+    public float? Charge;
+
+    /// <summary>
+    /// Eclipse: what the gun's battery is doing right now.
+    /// </summary>
+    public GunChargeState ChargeState;
+
+    /// <summary>
+    /// Eclipse: the gun has no power, so it can't fire (FireControlSystem.CanFire checks the same thing).
+    /// </summary>
+    public bool Unpowered;
+
     public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name, int? ammoCount = null, bool hasManualReload = false)
     {
         NetEntity = entity;
@@ -107,4 +140,22 @@ public struct FireControllableEntry
         AmmoCount = ammoCount;
         HasManualReload = hasManualReload;
     }
+}
+
+/// <summary>
+/// Eclipse: state of a ship gun's internal battery, shown on the gunnery console.
+/// </summary>
+[Serializable, NetSerializable]
+public enum GunChargeState : byte
+{
+    /// <summary>No battery, or nothing to report.</summary>
+    None,
+    /// <summary>Battery is full.</summary>
+    Full,
+    /// <summary>Battery is filling up from ship power.</summary>
+    Charging,
+    /// <summary>Recharge is paused for a moment after firing.</summary>
+    Cooldown,
+    /// <summary>No ship power: the battery is draining.</summary>
+    NoPower,
 }

@@ -169,6 +169,8 @@ public sealed partial class FireControlSystem
     {
         base.Update(frameTime);
 
+        EclipseRefreshOpenConsoles(); // Eclipse: keep ammo/charge on open consoles live
+
         // Update target positions for active missiles based on the current cursor position
         foreach (var missileUid in _activeMissiles.ToArray())
         {

@@ -36,7 +36,8 @@ namespace Content.Client._Eclipse.Stylesheets;
 /// <item>Members must stay <c>public static readonly</c> fields; <c>{x:Static}</c> can't see instance members.</item>
 /// <item>For transparency in XAML there's no inline <c>WithAlpha</c>: add a new field here instead.</item>
 /// <item>Number suffixes follow the palette sheet: lower = lighter for Aluminium, higher = darker for Hull.</item>
-/// <item>Phosphor, Rust, Danger, Safe and Info go from light to dark: Glow/OnDark, Hot/Bright, Base/Ink, Dim/Fill, Trace/Disabled, Wash.</item>
+/// <item>Department accents follow Phosphor's stops: Cryo for medical screens, Ion for science screens.</item>
+/// <item>Phosphor, Cryo, Ion, Rust, Danger, Safe and Info go from light to dark: Glow/OnDark, Hot/Bright, Base/Ink, Dim/Fill, Trace/Disabled, Wash.</item>
 /// <item>Text on a dark panel: PhosphorBase (labels) or Aluminium50 (values). Text on a PhosphorHot fill: Hull950.</item>
 /// </list>
 /// </remarks>
@@ -64,6 +65,22 @@ public static class EclipsePalette
     public static readonly Color PhosphorDim = Color.FromHex("#A9780F");
     public static readonly Color PhosphorTrace = Color.FromHex("#5A3F0B");
     public static readonly Color PhosphorWash = Color.FromHex("#221906");
+
+    // Cryo: medical accent. Selected state and readouts on medical screens, used beside Phosphor.
+    public static readonly Color CryoGlow = Color.FromHex("#D6F1FF");
+    public static readonly Color CryoHot = Color.FromHex("#8FD3FF");
+    public static readonly Color CryoBase = Color.FromHex("#4FA8E0");
+    public static readonly Color CryoDim = Color.FromHex("#3A86B8");
+    public static readonly Color CryoTrace = Color.FromHex("#173A52");
+    public static readonly Color CryoWash = Color.FromHex("#0A1A24");
+
+    // Ion: science accent. Selected state and readouts on science screens, used beside Phosphor.
+    public static readonly Color IonGlow = Color.FromHex("#E8DEFF");
+    public static readonly Color IonHot = Color.FromHex("#B9A6FF");
+    public static readonly Color IonBase = Color.FromHex("#8E74F2");
+    public static readonly Color IonDim = Color.FromHex("#7A62D6");
+    public static readonly Color IonTrace = Color.FromHex("#2E2357");
+    public static readonly Color IonWash = Color.FromHex("#130F26");
 
     // Rust: dividers, grid lines and accents.
     public static readonly Color RustBright = Color.FromHex("#E5774A");
