@@ -60,7 +60,7 @@ public sealed partial class AtmosAlarmGaslockEntryContainer : BoxContainer
         Coordinates = coordinates;
 
         // Load fonts
-        var headerFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 11);
+        var headerFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf"), 11);
         NoDataLabel.FontOverride = headerFont;
 
         DirectionLabel.OnPressed += _ => TrySendDirectionChangeAction();
@@ -108,7 +108,7 @@ public sealed partial class AtmosAlarmGaslockEntryContainer : BoxContainer
 
         // Load fonts
         var normalFont =
-            new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSansDisplay/NotoSansDisplay-Regular.ttf"), 11);
+            new VectorFont(_cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-SemiBold.ttf"), 11);
 
         AlarmStateLabel.Text = Loc.GetString("atmos-alerts-window-normal-state");
         AlarmStateLabel.FontColorOverride = StyleNano.GoodGreenFore;

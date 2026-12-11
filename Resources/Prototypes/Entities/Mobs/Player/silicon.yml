@@ -519,6 +519,7 @@
   - type: InputMover
   - type: Alerts
   - type: Speech
+    fontId: IBMPlexMono # Eclipse: synth voice font (organics use the default, IBM Plex Sans)
     speechVerb: Robotic
   - type: Tag
     tags:

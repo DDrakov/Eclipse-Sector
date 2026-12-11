@@ -274,6 +274,7 @@
   - type: Ensnareable
     sprite: Objects/Misc/ensnare.rsi
   - type: Speech
+    fontId: IBMPlexMono # Eclipse: synth voice font (organics use the default, IBM Plex Sans)
     speechSounds: Pai
   - type: Uncloneable
     analyzable: false # Triad - uncloneable

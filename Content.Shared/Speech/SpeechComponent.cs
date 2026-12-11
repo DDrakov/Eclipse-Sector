@@ -28,6 +28,17 @@ namespace Content.Shared.Speech
         public ProtoId<SpeechVerbPrototype> SpeechVerb = "Default";
 
         /// <summary>
+        ///     Eclipse: the speaker's own voice font (a font prototype ID), used for everything this entity says.
+        ///     It marks what kind of speaker this is: organics leave it unset and get the default font (IBM Plex Sans);
+        ///     synths and machines set <c>IBMPlexMono</c>. It wins over the speech verb's font, so "?" or "!" (which swap
+        ///     the verb for "asks"/"exclaims") don't change it. A language with its own font still wins over this.
+        ///     Font prototypes are client-only, so this is a plain string.
+        /// </summary>
+        [ViewVariables(VVAccess.ReadWrite)]
+        [DataField]
+        public string? FontId;
+
+        /// <summary>
         ///     What emotes allowed to use event if emote <see cref="EmotePrototype.Available"/> is false
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]

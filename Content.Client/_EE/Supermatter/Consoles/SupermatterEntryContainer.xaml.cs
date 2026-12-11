@@ -154,9 +154,9 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
         WasteBaseInfoLabel.Text = Loc.GetString("supermatter-console-window-label-waste-bar", ("waste", _wasteBase.ToString("0.00")));
 
         // Load fonts
-        var headerFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 11);
-        var normalFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSansDisplay/NotoSansDisplay-Regular.ttf"), 11);
-        var monoFont = new VectorFont(_cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSansMono-Regular.ttf"), 10);
+        var headerFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf"), 11);
+        var normalFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-SemiBold.ttf"), 11);
+        var monoFont = new VectorFont(_cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf"), 10);
 
         // Set fonts and font colors
         SupermatterNameLabel.FontOverride = headerFont;

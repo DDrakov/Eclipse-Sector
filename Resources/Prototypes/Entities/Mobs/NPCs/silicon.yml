@@ -104,6 +104,7 @@
     guides:
     - Robotics
   - type: Speech
+    fontId: IBMPlexMono # Eclipse: synth voice font (organics use the default, IBM Plex Sans)
     speechVerb: Robotic
     speechSounds: Pai #couldn't decide if this should be borg or pai sounds so I flipped a coin.
   - type: TypingIndicator

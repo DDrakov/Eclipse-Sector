@@ -1,0 +1,4 @@
+Originally taken from https://github.com/IBM/plex (packages/plex-sans/fonts/complete/ttf)
+Created by IBM Corp. (Mike Abbink, Bold Monday)
+
+SIL Open Font License 1.1, see OFL.txt

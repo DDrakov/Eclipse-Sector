@@ -162,7 +162,7 @@ public sealed class StyleTraits : StyleBase
 
         var fontPaths = new[]
         {
-            "/Fonts/NotoSans/NotoSans-Regular.ttf",
+            "/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf"
         };
@@ -170,7 +170,7 @@ public sealed class StyleTraits : StyleBase
         // Triad: bold variant for the category headings and trait names.
         var boldFontPaths = new[]
         {
-            "/Fonts/NotoSans/NotoSans-Bold.ttf",
+            "/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf",
             "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf"
         };
