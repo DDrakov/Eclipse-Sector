@@ -5,19 +5,9 @@
     xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
     xmlns:eclipseUi="clr-namespace:Content.Client._Eclipse.UserInterface">
     <BoxContainer Name="VBox" Orientation="Vertical">
-        <!-- Eclipse: character sprite and details split 5:7 -->
+        <!-- Eclipse: character details (left) and sprite (right) split 7:5 -->
         <BoxContainer Name="Loaded" Orientation="Horizontal" SeparationOverride="8" MinHeight="230"
                       Visible="False">
-            <!-- Character sprite (5) -->
-            <PanelContainer HorizontalExpand="True" SizeFlagsStretchRatio="5">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
-                                      BorderColor="{x:Static eclipse:EclipsePalette.PhosphorDim}"
-                                      BorderThickness="1" />
-                </PanelContainer.PanelOverride>
-                <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center"
-                              VerticalAlignment="Center" Margin="8" />
-            </PanelContainer>
             <!-- Character details (7) -->
             <PanelContainer HorizontalExpand="True" SizeFlagsStretchRatio="7">
                 <PanelContainer.PanelOverride>
@@ -43,6 +33,16 @@
                             MinWidth="120"
                             Margin="0 4 0 0" />
                 </BoxContainer>
+            </PanelContainer>
+            <!-- Character sprite (5) -->
+            <PanelContainer HorizontalExpand="True" SizeFlagsStretchRatio="5">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                      BorderColor="{x:Static eclipse:EclipsePalette.PhosphorDim}"
+                                      BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center"
+                              VerticalAlignment="Center" Margin="8" />
             </PanelContainer>
         </BoxContainer>
         <Label Name="Unloaded" Text="{Loc 'lobby-character-preview-panel-unloaded-preferences-label'}" />
