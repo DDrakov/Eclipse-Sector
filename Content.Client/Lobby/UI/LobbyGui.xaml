@@ -131,7 +131,7 @@
                                                       ContentMarginTopOverride="1" />
                                 </PanelContainer.PanelOverride>
                             </PanelContainer>
-                            <!-- Character preview (5:7 sprite / details) -->
+                            <!-- Character preview (7:5 details / sprite) -->
                             <lobbyUi:LobbyCharacterPreviewPanel Name="CharacterPreview" Access="Public" />
                             <!-- Chatter -->
                             <PanelContainer VerticalExpand="True">

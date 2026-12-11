@@ -5,7 +5,7 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client._Eclipse.UserInterface;
 
 /// <summary>
-/// A light-weight grouping panel for use inside an <see cref="EclipseBevelStyleBox"/> frame:
+/// A lightweight grouping panel for use inside an <see cref="EclipseBevelStyleBox"/> frame:
 /// a slightly raised Hull fill, a 1px PhosphorTrace border and a fixed 8px inner padding, so every section lines up.
 /// </summary>
 /// <remarks>

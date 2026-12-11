@@ -7,5 +7,5 @@ ui-lobby-ready-up-button = Ready Up
 ui-lobby-online-players-block = Online Players
 ui-lobby-server-info-block = Server Info
 ui-lobby-shift-info-block = Shift Information
-ui-lobby-game-mode = Gamemode: {$mode}
+ui-lobby-game-mode = Game mode: {$mode}
 ui-lobby-game-mode-unknown = Unknown
