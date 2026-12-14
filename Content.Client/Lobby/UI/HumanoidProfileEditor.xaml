@@ -176,7 +176,6 @@
                                     <Label Text="{Loc 'humanoid-profile-editor-age-label'}" FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorBase}" />
                                     <LineEdit Name="AgeEdit" MinSize="60 0" HorizontalAlignment="Left" />
                                 </GridContainer>
-                                <RichTextLabel Name="WarningLabel" HorizontalExpand="True" MaxWidth="330" Margin="0 4 0 0" />
                                 <BoxContainer Orientation="Horizontal" SeparationOverride="4" HorizontalExpand="True">
                                     <Button Name="NameRandomize" HorizontalExpand="True"
                                             Text="{Loc 'eclipse-character-editor-randomize-name'}" />
