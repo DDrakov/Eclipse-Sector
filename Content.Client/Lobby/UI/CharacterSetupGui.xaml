@@ -1,47 +1,83 @@
+<!-- Eclipse: retro console layout. Title bar with window actions, character list + profile actions on the left,
+     editor (tabs, content, right-hand character column) filling the rest. -->
 <Control xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-         xmlns:style="clr-namespace:Content.Client.Stylesheets"
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+         xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
          VerticalExpand="True">
     <Control>
+        <!-- Aluminium bezel around the whole window; set from code. -->
         <PanelContainer Name="BackgroundPanel" />
-        <BoxContainer Orientation="Vertical" SeparationOverride="0">
-            <BoxContainer Orientation="Horizontal" MinSize="0 40">
-                <Label Text="{Loc 'character-setup-gui-character-setup-label'}"
-                       Margin="8 0 0 0" VAlign="Center"
-                       StyleClasses="LabelHeadingBigger" />
-
-                <Button Name="StatsButton" HorizontalExpand="True"
-                        Text="{Loc 'character-setup-gui-character-setup-stats-button'}"
-                        StyleClasses="ButtonBig"
-                        HorizontalAlignment="Right" />
-                <cc:CommandButton Name="AdminRemarksButton"
-                                  Command="adminremarks"
-                                  Text="{Loc 'character-setup-gui-character-setup-adminremarks-button'}"
-                                  StyleClasses="ButtonBig" />
-                <Button Name="RulesButton"
-                        Text="{Loc 'character-setup-gui-character-setup-rules-button'}"
-                        StyleClasses="ButtonBig"/>
-                <Button Name="CloseButton"
-                        Access="Public"
-                        Text="{Loc 'character-setup-gui-character-setup-close-button'}"
-                        StyleClasses="ButtonBig"/>
-            </BoxContainer>
+        <BoxContainer Orientation="Vertical" SeparationOverride="0" Margin="7">
+            <!-- Title bar -->
             <PanelContainer>
                 <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleNano.NanoGold}" ContentMarginTopOverride="2" />
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull800}" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" MinSize="0 36" SeparationOverride="6">
+                    <PanelContainer SetSize="3 16" VerticalAlignment="Center" Margin="10 0 0 0">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.PhosphorBase}" />
+                        </PanelContainer.PanelOverride>
+                    </PanelContainer>
+                    <Label Text="{Loc 'eclipse-character-editor-title'}"
+                           Margin="2 0 0 0" VAlign="Center"
+                           FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorHot}"
+                           StyleClasses="LabelHeading" />
+                    <Control HorizontalExpand="True" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4" VerticalAlignment="Center" Margin="0 0 8 0">
+                        <Button Name="StatsButton"
+                                Text="{Loc 'character-setup-gui-character-setup-stats-button'}" />
+                        <cc:CommandButton Name="AdminRemarksButton"
+                                          Command="adminremarks"
+                                          Text="{Loc 'character-setup-gui-character-setup-adminremarks-button'}" />
+                        <Button Name="RulesButton"
+                                Text="{Loc 'character-setup-gui-character-setup-rules-button'}" />
+                        <Button Name="CloseButton"
+                                Access="Public"
+                                Text="{Loc 'character-setup-gui-character-setup-close-button'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer>
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.RustDim}" ContentMarginTopOverride="2" />
                 </PanelContainer.PanelOverride>
             </PanelContainer>
+
+            <!-- Body -->
             <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="0">
-                <ScrollContainer MinSize="325 0" Margin="5 5 0 0">
-                    <BoxContainer Name="Characters" Orientation="Vertical" />
-                </ScrollContainer>
-                <PanelContainer MinSize="2 0">
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleNano.NanoGold}" ContentMarginTopOverride="2" />
-                    </PanelContainer.PanelOverride>
-                </PanelContainer>
+                <!-- Left: characters, then profile file actions -->
+                <BoxContainer Orientation="Vertical" MinWidth="240" MaxWidth="280" Margin="8 8 0 8" SeparationOverride="8">
+                    <PanelContainer VerticalExpand="True">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+                            <!-- Rule along the top of the list, as in the mockup. -->
+                            <PanelContainer Margin="8 4 8 0">
+                                <PanelContainer.PanelOverride>
+                                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}" ContentMarginTopOverride="2" />
+                                </PanelContainer.PanelOverride>
+                            </PanelContainer>
+                            <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                                <BoxContainer Name="Characters" Orientation="Vertical" SeparationOverride="6" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull600}"
+                                              BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}"
+                                              BorderThickness="2" />
+                        </PanelContainer.PanelOverride>
+                        <!-- The editor's ProfileActions (Import, Export, ...) are moved in here from code. -->
+                        <BoxContainer Name="ProfileActionsSlot" Orientation="Vertical" Margin="12" />
+                    </PanelContainer>
+                </BoxContainer>
+
+                <!-- Editor -->
                 <BoxContainer Name="CharEditor" HorizontalExpand="True" />
             </BoxContainer>
         </BoxContainer>

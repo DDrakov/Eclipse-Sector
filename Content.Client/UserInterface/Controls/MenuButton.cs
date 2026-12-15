@@ -1,3 +1,4 @@
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -73,6 +74,7 @@ public sealed partial class MenuButton : ContainerButton
         };
         AddChild(_root);
         ToggleMode = true;
+        UpdateChildColors(); // Eclipse: apply the box before the first style pass
     }
 
     protected override void EnteredTree()
@@ -107,30 +109,60 @@ public sealed partial class MenuButton : ContainerButton
         UpdateChildColors();
     }
 
+    // Eclipse: retro console look. Same icons and key labels; flat Hull block with a Phosphor outline,
+    // solid Phosphor while its window is open. Replaces the Nano grey texture and its tints.
+    private static StyleBoxFlat EclipseBox(Color background, Color border)
+    {
+        var box = new StyleBoxFlat
+        {
+            BackgroundColor = background,
+            BorderColor = border,
+            BorderThickness = new Thickness(1),
+        };
+        box.SetContentMarginOverride(StyleBox.Margin.All, 0);
+        return box;
+    }
+
+    private static readonly StyleBoxFlat EclipseNormal = EclipseBox(EclipsePalette.Hull700, EclipsePalette.PhosphorDim);
+    private static readonly StyleBoxFlat EclipseHover = EclipseBox(EclipsePalette.Hull500, EclipsePalette.PhosphorHot);
+    private static readonly StyleBoxFlat EclipsePressed = EclipseBox(EclipsePalette.PhosphorHot, EclipsePalette.PhosphorHot);
+    private static readonly StyleBoxFlat EclipseDisabled = EclipseBox(EclipsePalette.Hull800, EclipsePalette.PhosphorTrace);
+
     private void UpdateChildColors()
     {
         if (_buttonIcon == null || _buttonLabel == null) return;
+
+        // The stylesheet tints the whole button (modulate-self); keep it neutral so the box colours are exact.
+        ModulateSelfOverride = Color.White;
+
+        Color content;
         switch (DrawMode)
         {
-            case DrawModeEnum.Normal:
-                _buttonIcon.ModulateSelfOverride = NormalColor;
-                _buttonLabel.ModulateSelfOverride = NormalColor;
-                break;
-
             case DrawModeEnum.Pressed:
-                _buttonIcon.ModulateSelfOverride = ColorPressed;
-                _buttonLabel.ModulateSelfOverride = ColorPressed;
+                StyleBoxOverride = EclipsePressed;
+                content = EclipsePalette.Hull950;
                 break;
 
             case DrawModeEnum.Hover:
-                _buttonIcon.ModulateSelfOverride = HoveredColor;
-                _buttonLabel.ModulateSelfOverride = HoveredColor;
+                StyleBoxOverride = EclipseHover;
+                content = EclipsePalette.PhosphorGlow;
                 break;
 
             case DrawModeEnum.Disabled:
+                StyleBoxOverride = EclipseDisabled;
+                content = EclipsePalette.PhosphorTrace;
+                break;
+
+            default:
+                StyleBoxOverride = EclipseNormal;
+                content = EclipsePalette.PhosphorBase;
                 break;
         }
+
+        _buttonIcon.ModulateSelfOverride = content;
+        _buttonLabel.ModulateSelfOverride = content;
     }
+    // End Eclipse
 
 
     protected override void DrawModeChanged()

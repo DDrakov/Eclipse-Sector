@@ -11,6 +11,7 @@ namespace Content.Client.Lobby.UI
     public sealed partial class LobbyGui : UIScreen
     {
         [Dependency] private IClientConsoleHost _consoleHost = default!;
+        [Dependency] private Content.Client.Stylesheets.IStylesheetManager _stylesheetManager = default!; // Eclipse
 
         public LobbyGui()
         {
@@ -23,6 +24,17 @@ namespace Content.Client.Lobby.UI
 
             LeaveButton.OnPressed += _ => _consoleHost.ExecuteCommand("disconnect");
             OptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
+        }
+
+        // Eclipse: retro console buttons, lists and fields for the whole lobby (the character editor sits inside it).
+        // Set here rather than in the constructor: UI screens are built before the stylesheet manager has made
+        // its sheets, so SheetNano is still null at construction time.
+        protected override void EnteredTree()
+        {
+            base.EnteredTree();
+
+            if (Stylesheet == null && _stylesheetManager.SheetNano is { } nano)
+                Stylesheet = Content.Client._Eclipse.Stylesheets.EclipseStylesheet.Create(nano);
         }
 
         public void SwitchState(LobbyGuiState state)

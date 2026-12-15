@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Mono.GridEdgeMarker; // Mono
 using Content.Shared.Maps; // Mono
@@ -129,7 +130,7 @@ public partial class BaseShuttleControl : MapGridControl
         Maps = EntManager.System<SharedMapSystem>();
         _lookup = EntManager.System<EntityLookupSystem>(); // Mono
         _xformQuery = EntManager.GetEntityQuery<TransformComponent>(); // Mono
-        Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
+        Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf"), 12);
 
         _white = Texture.White; // Triad
 
@@ -164,10 +165,21 @@ public partial class BaseShuttleControl : MapGridControl
             Color.FromSrgb(IFFComponent.SelfColor));
     }
 
+    /// <summary>Eclipse: use the Eclipse radar colours.</summary>
+    public bool EclipseTheme { get; set; }
+
+    // Eclipse: radar colours, overridable.
+    protected virtual Color RangeRingColor => EclipseTheme
+        ? EclipsePalette.PhosphorDim.WithAlpha(0.6f)
+        : Color.ToSrgb(Color.LightGray.WithAlpha(0.01f)).WithAlpha(0.05f);
+    protected virtual Color SpokeColor => EclipseTheme
+        ? EclipsePalette.PhosphorTrace.WithAlpha(0.5f)
+        : Color.MediumSpringGreen.WithAlpha(0.02f);
+    protected override Color BackgroundColor => EclipseTheme ? EclipsePalette.Hull950 : base.BackgroundColor;
+
     protected void DrawCircles(DrawingHandleScreen handle)
     {
         // Equatorial lines
-        var gridLines = Color.LightGray.WithAlpha(0.01f);
 
         // Each circle is this x distance of the last one.
         const float EquatorialMultiplier = 2f;
@@ -183,7 +195,7 @@ public partial class BaseShuttleControl : MapGridControl
             if (radius > cornerDistance)
                 continue;
 
-            var color = Color.ToSrgb(gridLines).WithAlpha(0.05f);
+            var color = RangeRingColor; // Eclipse
             var scaledRadius = MinimapScale * radius;
             var text = $"{radius:0}m";
             var textDimensions = handle.GetDimensions(Font, text, UIScale);
@@ -199,7 +211,7 @@ public partial class BaseShuttleControl : MapGridControl
             Angle angle = (Math.PI / gridLinesRadial) * i;
             // TODO: Handle distance properly.
             var aExtent = angle.ToVec() * ScaledMinimapRadius * 1.42f;
-            var lineColor = Color.MediumSpringGreen.WithAlpha(0.02f);
+            var lineColor = SpokeColor; // Eclipse
             handle.DrawLine(origin - aExtent, origin + aExtent, lineColor);
         }
     }

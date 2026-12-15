@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using Content.Client.Shuttles.UI;
 using Content.Shared._Mono.FireControl;
 using Content.Shared.Physics;
@@ -37,6 +38,11 @@ public sealed class FireControlNavControl : ShuttleNavControl
     // Add a limit to how often we update the cursor position to prevent network spam
     private float _lastCursorUpdateTime = 0f;
     private const float CursorUpdateInterval = 0.1f; // 10 updates per second
+
+    // Eclipse: Hull background, Phosphor rings.
+    protected override Color BackgroundColor => EclipsePalette.Hull950;
+    protected override Color RangeRingColor => EclipsePalette.PhosphorDim.WithAlpha(0.6f);
+    protected override Color SpokeColor => EclipsePalette.PhosphorTrace.WithAlpha(0.5f);
 
     public FireControlNavControl() : base(64f, 512f, 512f)
     {

@@ -1,29 +1,50 @@
 <Control
     xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
+    xmlns:eclipseUi="clr-namespace:Content.Client._Eclipse.UserInterface">
     <BoxContainer Name="VBox" Orientation="Vertical">
-        <controls:NanoHeading Name="Header" Text="{Loc 'lobby-character-preview-panel-header'}">
-
-        </controls:NanoHeading>
-        <BoxContainer Name="Loaded" Orientation="Vertical"
+        <!-- Eclipse: character details (left) and sprite (right) split 7:5 -->
+        <BoxContainer Name="Loaded" Orientation="Horizontal" SeparationOverride="8" MinHeight="230"
                       Visible="False">
-            <Label Name="Summary" HorizontalAlignment="Center" Margin="3 3"/>
-            <!-- Frontier -->
-            <Label Name="BankBalance" HorizontalAlignment="Center" Margin="3 3"/>
-            <!-- Company Display -->
-            <RichTextLabel Name="Company" HorizontalAlignment="Center" Margin="3 3"/>
-            <!-- End Frontier -->
-            <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center">
-
-            </BoxContainer>
-            <controls:VSpacer/>
-            <Button Name="CharacterSetup" Text="{Loc 'lobby-character-preview-panel-character-setup-button'}"
-                    HorizontalAlignment="Center"
-                    Margin="0 5 0 0"/>
-            <!-- MonoCoins Display -->
-            <Label Name="MonoCoins" HorizontalAlignment="Center" Margin="3 3" Visible="False"/>
+            <!-- Character details (7) -->
+            <PanelContainer HorizontalExpand="True" SizeFlagsStretchRatio="7">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                      BorderColor="{x:Static eclipse:EclipsePalette.PhosphorDim}"
+                                      BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Vertical" Margin="10 8 10 8" SeparationOverride="4">
+                    <eclipseUi:EclipseDetailRow Name="NameRow" Key="{Loc 'lobby-character-preview-panel-name'}" />
+                    <eclipseUi:EclipseDetailRow Name="GenderRow" Key="{Loc 'lobby-character-preview-panel-gender'}" />
+                    <eclipseUi:EclipseDetailRow Name="AgeRow" Key="{Loc 'lobby-character-preview-panel-age'}" />
+                    <!-- Company Display -->
+                    <eclipseUi:EclipseDetailRow Name="CompanyRow" Key="{Loc 'lobby-character-preview-panel-background'}" />
+                    <!-- Frontier -->
+                    <eclipseUi:EclipseDetailRow Name="BalanceRow" Key="{Loc 'lobby-character-preview-panel-balance'}" />
+                    <!-- End Frontier -->
+                    <eclipseUi:EclipseDetailRow Name="JobRow" Key="{Loc 'lobby-character-preview-panel-job'}" />
+                    <!-- MonoCoins Display -->
+                    <Label Name="MonoCoins" Visible="False" />
+                    <Control VerticalExpand="True" />
+                    <Button Name="CharacterSetup" Text="{Loc 'lobby-character-preview-panel-character-setup-button'}"
+                            HorizontalAlignment="Center"
+                            MinWidth="120"
+                            Margin="0 4 0 0" />
+                </BoxContainer>
+            </PanelContainer>
+            <!-- Character sprite (5) -->
+            <PanelContainer HorizontalExpand="True" SizeFlagsStretchRatio="5">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                      BorderColor="{x:Static eclipse:EclipsePalette.PhosphorDim}"
+                                      BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center"
+                              VerticalAlignment="Center" Margin="8" />
+            </PanelContainer>
         </BoxContainer>
-        <Label Name="Unloaded" Text="{Loc 'lobby-character-preview-panel-unloaded-preferences-label'}"/>
+        <Label Name="Unloaded" Text="{Loc 'lobby-character-preview-panel-unloaded-preferences-label'}" />
     </BoxContainer>
 </Control>

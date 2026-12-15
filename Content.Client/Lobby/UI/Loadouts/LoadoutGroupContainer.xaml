@@ -1,13 +1,16 @@
 <BoxContainer xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
+         xmlns:eclipseUi="clr-namespace:Content.Client._Eclipse.UserInterface"
          Orientation="Vertical">
+    <!-- Eclipse: AngleRect panels are restyled by EclipseStylesheet (flat Hull, Phosphor outline). -->
     <PanelContainer StyleClasses="AngleRect" HorizontalExpand="True" Margin="5">
         <BoxContainer Name="LoadoutsContainer" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True"/>
     </PanelContainer>
     <!-- Buffer space so we have 10 margin between controls but also 10 to the borders -->
     <PanelContainer StyleClasses="AngleRect" HorizontalExpand="True" Margin="5">
         <BoxContainer Orientation="Vertical">
-            <Label Text="{Loc 'loadout-restrictions'}"/>
+            <eclipseUi:EclipseSectionHeader Text="{Loc 'loadout-restrictions'}"/>
             <BoxContainer Name="RestrictionsContainer" Orientation="Vertical" HorizontalExpand="True" />
         </BoxContainer>
     </PanelContainer>

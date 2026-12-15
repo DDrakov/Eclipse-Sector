@@ -1,88 +1,65 @@
+<!-- Eclipse: restyled to the Eclipse shuttle console mockup. The dock view fills and scales with its frame
+     (EclipseRadarFit); the sidebar is a fixed 340 px column. -->
 <controls:BoxContainer Visible="False"
                HorizontalExpand="True"
+               SeparationOverride="12"
                xmlns:controls="https://spacestation14.io"
-               xmlns:controls1="clr-namespace:Content.Client.UserInterface.Controls"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
+               xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
                xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
-    <ui:ShuttleDockControl Name="DockingControl"
-                       MouseFilter="Stop"
-                       VerticalAlignment="Stretch"
-                       VerticalExpand="True"
-                       HorizontalExpand="True"
-                       Margin="5 4 10 5"/>
-    <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
+    <!-- Dock view -->
+    <controls:PanelContainer HorizontalExpand="True" VerticalExpand="True">
         <controls:PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#525252" BackgroundColor="#3d474d"/>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                   BorderColor="{x:Static eclipse:EclipsePalette.PhosphorBase}" BorderThickness="1"
+                                   ContentMarginLeftOverride="6" ContentMarginRightOverride="6"
+                                   ContentMarginTopOverride="6" ContentMarginBottomOverride="6"/>
         </controls:PanelContainer.PanelOverride>
-        <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2 2 2">
-            <controls:PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-            </controls:PanelContainer.PanelOverride>
+        <controls:LayoutContainer Name="RadarBox" HorizontalExpand="True" VerticalExpand="True"
+                                  InheritChildMeasure="False" RectClipContent="True">
+            <ui:ShuttleDockControl Name="DockingControl"
+                                   EclipseTheme="True"
+                                   MouseFilter="Stop"/>
+        </controls:LayoutContainer>
+    </controls:PanelContainer>
+
+    <!-- Sidebar -->
     <controls:BoxContainer Name="RightDisplayDock"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Center"
-                           MinWidth="256"
-                           MaxWidth="256"
-                           Align="Center"
-                           Margin="5 5 5 5"
-                           Orientation="Vertical">
-        <!-- FTL Lock Section -->
-        <controls1:StripeBack MinSize="48 48">
-            <controls:Label Text="{controls:Loc 'FTL Lock'}" HorizontalAlignment="Center"/>
-        </controls1:StripeBack>
-        <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-            <controls:PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#121212"/>
-            </controls:PanelContainer.PanelOverride>
-        <controls:BoxContainer Orientation="Horizontal" HorizontalAlignment="Stretch" Margin="5 5 5 5">
+                           Orientation="Vertical"
+                           MinWidth="340"
+                           MaxWidth="340"
+                           VerticalExpand="True"
+                           SeparationOverride="8">
+        <!-- FTL Lock -->
+        <controls:Label Text="{controls:Loc 'FTL Lock'}" FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}"/>
+        <controls:BoxContainer Orientation="Horizontal" SeparationOverride="6">
             <controls:Button Name="FTLLockEnabledButton"
                              Text="{controls:Loc 'Enabled'}"
                              ToggleMode="True"
-                             HorizontalExpand="True"
-                             StyleClasses="OpenRight"/>
+                             HorizontalExpand="True" MinHeight="30"/>
             <controls:Button Name="FTLLockDisabledButton"
                              Text="{controls:Loc 'Disabled'}"
                              ToggleMode="True"
-                             HorizontalExpand="True"
-                             StyleClasses="OpenLeft"/>
+                             HorizontalExpand="True" MinHeight="30"/>
         </controls:BoxContainer>
-        </controls:PanelContainer>
 
-        <!-- Docks Section -->
-        <controls1:StripeBack MinSize="48 48">
-            <controls:Label Text="{controls:Loc 'Docks'}" HorizontalAlignment="Center"/>
-        </controls1:StripeBack>
-        <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
+        <!-- Docks -->
+        <controls:Label Text="{controls:Loc 'Docks'}" FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}" Margin="0 4 0 0"/>
+        <controls:PanelContainer VerticalExpand="True">
             <controls:PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
+                <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}"
+                                       BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}" BorderThickness="1"
+                                       ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
+                                       ContentMarginTopOverride="4" ContentMarginBottomOverride="4"/>
             </controls:PanelContainer.PanelOverride>
-            <controls:BoxContainer Orientation="Vertical" HorizontalAlignment="Center" Margin="5 5 5 5">
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#121212"/>
-                    </controls:PanelContainer.PanelOverride>
+            <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <controls:BoxContainer Name="DockPorts" Orientation="Vertical" HorizontalExpand="True"/>
+            </controls:ScrollContainer>
+        </controls:PanelContainer>
         <controls:Button Name="UndockAllButton"
                          Text="{controls:Loc 'Undock All'}"
-                         Margin="5 5 5 5"
-                         StyleClasses="ButtonSquare"/>
-                </controls:PanelContainer>
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#121212"/>
-                    </controls:PanelContainer.PanelOverride>
-            <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="1 1 1 1">
-                <controls:PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#151515" BackgroundColor="#050505"/>
-                </controls:PanelContainer.PanelOverride>
-        <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False"
-                                  ReturnMeasure="True"  Margin="2 2 2 2">
-            <controls:BoxContainer Name="DockPorts" Orientation="Vertical"/>
-        </controls:ScrollContainer>
-        </controls:PanelContainer>
-        </controls:PanelContainer>
+                         StyleClasses="Caution"
+                         MinHeight="32"/>
     </controls:BoxContainer>
-        </controls:PanelContainer>
-    </controls:BoxContainer>
-    </controls:PanelContainer>
-    </controls:PanelContainer>
 </controls:BoxContainer>

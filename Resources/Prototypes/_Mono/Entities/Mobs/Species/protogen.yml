@@ -60,6 +60,7 @@
             state: jumpsuit-female
   - type: Carriable # Frontier: Carrying system from nyanotrasen.
   - type: Speech # Frontier
+    fontId: IBMPlexMono # Eclipse: synth voice font (organics use the default, IBM Plex Sans)
     allowedEmotes: ['Belch', 'Beep', 'Ping', 'Buzz', 'Chitter', 'Squeak'] # Frontier + Protogen stuff #Triad - Added Chitter and Squeak to the allowed emotes
     speechSounds: Pai
   - type: Vocal # Mono

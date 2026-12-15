@@ -57,6 +57,7 @@
 - type: speechVerb
   id: Robotic
   name: chat-speech-verb-name-robotic
+  fontId: IBMPlexMono # Eclipse: synths and machines speak in Plex Mono
   speechVerbStrings:
   - chat-speech-verb-robotic-1
   - chat-speech-verb-robotic-2

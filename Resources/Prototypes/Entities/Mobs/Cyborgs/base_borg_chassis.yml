@@ -170,6 +170,7 @@
   - type: TypingIndicator
     proto: robot
   - type: Speech
+    fontId: IBMPlexMono # Eclipse: synth voice font (organics use the default, IBM Plex Sans)
     speechVerb: Robotic
     speechSounds: Borg
     allowedEmotes: # Goobstation - Cyborg emote sounds

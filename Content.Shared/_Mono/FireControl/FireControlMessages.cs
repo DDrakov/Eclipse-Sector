@@ -1,3 +1,4 @@
+using Content.Shared._Mono.ShipGuns; // Eclipse
 using Robust.Shared.Serialization;
 using Robust.Shared.Map;
 using Content.Shared.Shuttles.BUIStates;
@@ -99,6 +100,24 @@ public struct FireControllableEntry
     /// </summary>
     public bool HasManualReload;
 
+    /// <summary>Eclipse: the gun's type, for the category buttons.</summary>
+    public ShipGunType? GunType;
+
+    /// <summary>Eclipse: the gun never runs out of ammo.</summary>
+    public bool InfiniteAmmo;
+
+    /// <summary>Eclipse: shots when full, if known.</summary>
+    public int? MaxAmmo;
+
+    /// <summary>Eclipse: battery charge (0 to 1), or null if no battery.</summary>
+    public float? Charge;
+
+    /// <summary>Eclipse: what the battery is doing.</summary>
+    public GunChargeState ChargeState;
+
+    /// <summary>Eclipse: the gun has no power and can't fire.</summary>
+    public bool Unpowered;
+
     public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name, int? ammoCount = null, bool hasManualReload = false)
     {
         NetEntity = entity;
@@ -107,4 +126,20 @@ public struct FireControllableEntry
         AmmoCount = ammoCount;
         HasManualReload = hasManualReload;
     }
+}
+
+/// <summary>Eclipse: a gun battery's state.</summary>
+[Serializable, NetSerializable]
+public enum GunChargeState : byte
+{
+    /// <summary>No battery, or nothing to report.</summary>
+    None,
+    /// <summary>Battery is full.</summary>
+    Full,
+    /// <summary>Battery is filling up from ship power.</summary>
+    Charging,
+    /// <summary>Recharge is paused for a moment after firing.</summary>
+    Cooldown,
+    /// <summary>No ship power: the battery is draining.</summary>
+    NoPower,
 }
