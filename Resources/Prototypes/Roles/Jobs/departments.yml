@@ -4,14 +4,21 @@
   description: department-Cargo-description
   color: "#A46106"
   weight: -90
-  primary: false
-  editorHidden: true # Frontier
+  # Eclipse: shown in game as Salvage, the ship's salvage and supply department.
+  # primary: false
+  # editorHidden: true # Frontier
+  roles:
+  - Quartermaster
+  - SalvageSpecialist
+  - CargoTechnician
+  # End Eclipse
 
 - type: department
   id: Civilian
   name: department-Civilian
   description: department-NFCivilian-description # Frontier
   color: "#9FED58"
+  editorHidden: true # Eclipse: not on the Eclipse roster
   weight: 130 # Mono
   roles:
   # - Bartender # Frontier
@@ -32,8 +39,8 @@
   # - ServiceWorker # Frontier
   - Contractor # Frontier
   - Mercenary # Triad - removed, this stays for playtime counters
-  - Pilot # Triad - removed, this stays for playtime counters
-  - Borg # Frontier
+  # - Pilot # Triad - removed, this stays for playtime counters # Eclipse: removed, Pilot is the Helmsman in Command
+  # - Borg # Frontier # Eclipse: removed, primary department is Silicon
 
 - type: department
   id: CentralCommand
@@ -82,6 +89,12 @@
   - StationTrafficController # Frontier
   - DirectorOfCare # Mono
   - PlantManager # Triad
+  - Captain # Eclipse
+  - Pilot # Eclipse: the Helmsman
+  - Quartermaster # Eclipse
+  - ResearchDirector # Eclipse
+  - HeadOfSecurity # Eclipse
+  - ChiefEngineer # Eclipse
   primary: false
   weight: 100
 
@@ -91,8 +104,14 @@
   description: department-Engineering-description
   color: "#EFB341"
   weight: -94
-  primary: false
-  editorHidden: true # Frontier
+  # Eclipse: engineering jobs are selectable on the Eclipse ship.
+  # primary: false
+  # editorHidden: true # Frontier
+  roles:
+  - ChiefEngineer
+  - StationEngineer
+  - TechnicalAssistant
+  # End Eclipse
 
 - type: department
   id: Medical
@@ -103,6 +122,9 @@
   roles: # Mono
   - DirectorOfCare # Mono
   - MdMedic # Mono
+  - CombatMedic # Eclipse
+  - MedicalDoctor # Eclipse
+  - MedicalIntern # Eclipse
 
 #- type: department Triad, see _Triad/Roles/Jobs/departments.yml
 #  id: Security
@@ -137,19 +159,25 @@
   description: department-Science-description
   color: "#D381C9"
   weight: -92
-  primary: false
-  editorHidden: true # Frontier
+  # Eclipse: science jobs are selectable on the Eclipse ship.
+  # primary: false
+  # editorHidden: true # Frontier
+  roles:
+  - ResearchDirector
+  - Scientist
+  - ResearchAssistant
+  # End Eclipse
 
 - type: department
   id: Silicon
   name: department-Silicon
   description: department-Silicon-description
-  color: "#D381C9"
+  color: "#8A8A8A" # Eclipse: gray role
   roles:
   - Borg
   - StationAi
-  primary: false # Frontier
-  editorHidden: true # Frontier
+  # primary: false # Frontier # Eclipse: Borg's primary department
+  # editorHidden: true # Frontier # Eclipse: Borg is selectable
 
 - type: department
   id: Specific

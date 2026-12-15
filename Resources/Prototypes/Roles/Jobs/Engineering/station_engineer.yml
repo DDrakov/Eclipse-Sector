@@ -3,15 +3,19 @@
   name: job-name-engineer
   description: job-description-engineer
   playTimeTracker: JobStationEngineer
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: StationEngineerGear
   icon: "JobIconStationEngineer"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-ce # Eclipse: hire<ce
+  access: # Eclipse
+  - Atmospherics # Eclipse
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - EngineeringAccess # Eclipse
 
 - type: startingGear
   id: StationEngineerGear

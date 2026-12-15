@@ -3,16 +3,20 @@
   name: job-name-janitor
   description: job-description-janitor
   playTimeTracker: JobJanitorOld
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   startingGear: JanitorGear
   icon: "JobIconJanitor"
-  supervisors: job-supervisors-hop
+  supervisors: job-supervisors-captain # Eclipse: hop<captain
   # access: # Frontier
   # - Service # Frontier
   # - Janitor # Frontier
   # - Maintenance # Frontier
+  access: # Eclipse
+  - Janitor # Eclipse
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - ServiceAccess # Eclipse
   special:
   - !type:GiveItemOnHolidaySpecial
     holiday: GarbageDay

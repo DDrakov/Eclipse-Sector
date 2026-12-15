@@ -3,15 +3,19 @@
   name: job-name-librarian
   description: job-description-librarian
   playTimeTracker: JobLibrarian
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: LibrarianGear
   icon: "JobIconLibrarian"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-captain # Eclipse: hire<captain
+  access: # Eclipse
+  - Library # Eclipse
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - ServiceAccess # Eclipse
 
 - type: startingGear
   id: LibrarianGear

@@ -1,0 +1,9 @@
+- type: loadout
+  id: SalvagerMiningHardsuit
+  equipment:
+    outerClothing: ClothingOuterHardsuitSalvage
+
+- type: loadout
+  id: SalvagerSpationautHardsuit
+  equipment:
+    outerClothing: ClothingOuterHardsuitSpatio

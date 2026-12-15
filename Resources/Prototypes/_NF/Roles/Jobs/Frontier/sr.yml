@@ -1,6 +1,7 @@
 - type: job
   id: StationRepresentative
   name: job-name-sr
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-sr
   playTimeTracker: JobHeadOfPersonnel
   requirements:

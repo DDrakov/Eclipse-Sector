@@ -1,6 +1,7 @@
 - type: job
   id: TdfCadet
   name: job-name-tdf-cadet
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-tdf-cadet
   playTimeTracker: JobTdfCadet
   requirements:

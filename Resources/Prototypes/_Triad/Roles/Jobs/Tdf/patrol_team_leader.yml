@@ -1,6 +1,7 @@
 - type: job
   id: TdfPatrolTeamLeader
   name: job-name-tdf-patrol-team-leader
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-tdf-patrol-team-leader
   playTimeTracker: JobTdfPatrolTeamLeader
   requirements:

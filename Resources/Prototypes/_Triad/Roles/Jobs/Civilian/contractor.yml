@@ -1,6 +1,7 @@
 - type: job
   id: Contractor
   name: job-name-contractor
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-contractor
   playTimeTracker: JobPassenger
   icon: "JobIconContractor"

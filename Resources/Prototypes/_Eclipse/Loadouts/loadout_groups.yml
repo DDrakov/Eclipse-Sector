@@ -1,0 +1,16 @@
+- type: loadoutGroup
+  id: SalvagerOuterClothing
+  name: loadout-group-salvager-outerclothing
+  loadouts:
+  - SalvagerMiningHardsuit
+  - SalvagerSpationautHardsuit
+
+- type: loadoutGroup
+  id: CombatMedicOuterClothing
+  name: loadout-group-combat-medic-outerclothing
+  minLimit: 0
+  loadouts:
+  - ArmorVest
+  - ArmorVestSlim
+  - RegularLabCoat
+  - MedicalDoctorWintercoat

@@ -3,15 +3,19 @@
   name: job-name-chaplain
   description: job-description-chaplain
   playTimeTracker: JobChaplain
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: ChaplainGear
   icon: "JobIconChaplain"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-captain # Eclipse: hire<captain
+  access: # Eclipse
+  - Chapel # Eclipse
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - ServiceAccess # Eclipse
   special:
   - !type:AddComponentSpecial
     components:

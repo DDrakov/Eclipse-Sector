@@ -1,0 +1,12 @@
+# Borg body for the Eclipse Borg job: common access only, no department access.
+- type: entity
+  parent: PlayerBorgBattery
+  id: PlayerBorgBatteryCommonAccess
+  suffix: Battery, Eclipse
+  components:
+  - type: Access
+    tags:
+    - Borg
+    groups:
+    - CommonAccess
+    enabled: false

@@ -3,15 +3,17 @@
   name: job-name-cargotech
   description: job-description-cargotech
   playTimeTracker: JobCargoTechnician
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: CargoTechGear
   icon: "JobIconCargoTechnician"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-qm # Eclipse: hire<qm
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - SalvageAccess # Eclipse
   special:
   - !type:GiveItemOnHolidaySpecial
     holiday: BoxingDay

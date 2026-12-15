@@ -3,6 +3,7 @@
   name: department-Infrastructure
   description: department-Infrastructure-description
   color: "#c59a3b"
+  editorHidden: true # Eclipse: not on the Eclipse roster
   weight: 100
   roles:
   - PlantManager
@@ -10,11 +11,15 @@
 
 - type: department
   id: Security
-  name: department-TriadDefenseForce
-  description: department-TriadDefenseForce-description
-  color: "#FFD580"
+  name: department-Security # Eclipse: TriadDefenseForce<Security, ship security replaces the TDF
+  description: department-Security-description # Eclipse
+  color: "#DE3A3A" # Eclipse: was "#FFD580"
   weight: 120
   roles:
+  - HeadOfSecurity # Eclipse
+  - Warden # Eclipse
+  - SecurityOfficer # Eclipse
+  - SecurityCadet # Eclipse
   - TdfChiefEnforcer
   - TdfLieutenant
   - TdfPatrolTeamLeader

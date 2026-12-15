@@ -1,0 +1,12 @@
+- type: department
+  id: Service
+  name: department-Service
+  description: department-Service-description
+  color: "#9FED58"
+  weight: 40
+  roles:
+  - Botanist
+  - Janitor
+  - Chef
+  - Librarian
+  - Chaplain

@@ -42,8 +42,8 @@
         - type: StationJobs
           availableJobs:
             DirectorOfCare: [ 1, 1 ]
-            MdMedic: [ -1, -1 ] # mono
-            Contractor: [ -1, -1 ]
+            # MdMedic: [ -1, -1 ] # mono # Eclipse: removed, not on the Eclipse roster
+            # Contractor: [ -1, -1 ] # Eclipse: removed, not on the Eclipse roster
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity

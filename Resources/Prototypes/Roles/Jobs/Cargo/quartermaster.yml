@@ -3,7 +3,7 @@
   name: job-name-qm
   description: job-description-qm
   playTimeTracker: JobQuartermaster
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 144000 #40 hrs
@@ -22,7 +22,10 @@
   # - Brig # Frontier
   # - Cryogenics # Frontier
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - CommandAccess # Eclipse
+  - SalvageHeadAccess # Eclipse
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]

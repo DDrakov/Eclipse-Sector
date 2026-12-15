@@ -15,6 +15,7 @@
   name: department-Frontier
   description: department-NF-description
   color: "#334E6D"
+  editorHidden: true # Eclipse: not on the Eclipse roster
   weight: 50 # accounted for in jobs
   roles:
   - StationRepresentative

@@ -232,10 +232,12 @@
   groups:
   - GroupTankHarness
   - SalvageSpecialistBackpack
-  - SalvageSpecialistOuterClothing
+  # - SalvageSpecialistOuterClothing # Eclipse: winter coat is not space-safe
+  - SalvagerOuterClothing # Eclipse
   - SalvageSpecialistShoes
   - Glasses
-  - Survival
+  # - Survival # Eclipse
+  - SurvivalExtended # Eclipse: extra air for space work
   - Trinkets
   - GroupSpeciesBreathTool
 

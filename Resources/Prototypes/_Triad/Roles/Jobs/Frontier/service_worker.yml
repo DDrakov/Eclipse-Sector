@@ -1,6 +1,7 @@
 - type: job
   id: CCServiceWorker
   name: job-name-service-worker
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-service-worker
   playTimeTracker: JobCCServiceWorker
   requirements:

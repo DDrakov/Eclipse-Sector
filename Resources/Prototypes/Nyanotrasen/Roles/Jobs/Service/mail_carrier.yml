@@ -1,6 +1,7 @@
 - type: job
   id: MailCarrier
   name: job-name-mail-carrier
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-mail-carrier # Mono
   startingGear: MailCarrierGear
   alwaysUseSpawner: true

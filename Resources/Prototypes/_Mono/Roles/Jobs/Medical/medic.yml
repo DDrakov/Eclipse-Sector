@@ -1,6 +1,7 @@
 - type: job
   id: MdMedic
   name: job-name-md-medic
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-md-medic
   playTimeTracker: MdMedic
   requirements:

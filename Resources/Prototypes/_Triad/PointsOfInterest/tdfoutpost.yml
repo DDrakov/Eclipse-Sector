@@ -46,13 +46,13 @@
           stationDescription: 'triad-lobby-tdf-description'
           lobbySortOrder: 2
         - type: StationJobs
-          availableJobs:
-            TdfChiefEnforcer: [ 1, 1 ]
-            TdfLieutenant: [1, 1 ]
-            TdfPatrolTeamLeader: [ 2, 2 ]
-            TdfMedic: [ 2, 2 ]
-            TdfEnforcer: [ 5, 5 ]
-            TdfCadet: [ 5, 5 ]
+          availableJobs: {} # Eclipse: every job removed, not on the Eclipse roster
+            # TdfChiefEnforcer: [ 1, 1 ] # Eclipse: removed, not on the Eclipse roster
+            # TdfLieutenant: [1, 1 ] # Eclipse: removed, not on the Eclipse roster
+            # TdfPatrolTeamLeader: [ 2, 2 ] # Eclipse: removed, not on the Eclipse roster
+            # TdfMedic: [ 2, 2 ] # Eclipse: removed, not on the Eclipse roster
+            # TdfEnforcer: [ 5, 5 ] # Eclipse: removed, not on the Eclipse roster
+            # TdfCadet: [ 5, 5 ] # Eclipse: removed, not on the Eclipse roster
           tags:
           - TdfChiefEnforcer
         - type: StationDeadDropReporting

@@ -1,6 +1,7 @@
 - type: job
   id: TdfChiefEnforcer
   name: job-name-tdf-chief-enforcer
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-tdf-chief-enforcer
   playTimeTracker: JobTdfChiefEnforcer
   requirements:

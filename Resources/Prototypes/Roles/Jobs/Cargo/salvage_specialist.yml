@@ -3,15 +3,19 @@
   name: job-name-salvagespec
   description: job-description-salvagespec
   playTimeTracker: JobSalvageSpecialist
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   icon: "JobIconShaftMiner"
   startingGear: SalvageSpecialistGear
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-qm # Eclipse: hire<qm
+  access: # Eclipse
+  - Salvage # Eclipse
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - SalvageAccess # Eclipse
 
 - type: startingGear
   id: SalvageSpecialistGear
@@ -19,6 +23,9 @@
     jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
     id: SalvagePDA
     ears: ClothingHeadsetCargo
+  storage: # Eclipse
+    back: # Eclipse
+    - ClothingShoesBootsMag # Eclipse: Salvagers work in space
   #storage:
     #back:
     #- Stuff

@@ -3,15 +3,17 @@
   name: job-name-scientist
   description: job-description-scientist
   playTimeTracker: JobScientist
-  setPreference: false # Frontier
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10800
   startingGear: ScientistGear
   icon: "JobIconScientist"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-rd # Eclipse: hire<rd
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - ScienceAccess # Eclipse
 
 - type: startingGear
   id: ScientistGear

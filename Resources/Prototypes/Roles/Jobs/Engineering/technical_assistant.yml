@@ -12,11 +12,13 @@
       time: 10800 # Frontier
   startingGear: TechnicalAssistantGear
   icon: "JobIconTechnicalAssistant"
-  supervisors: job-supervisors-hire # Frontier
+  supervisors: job-supervisors-ce # Eclipse: hire<ce
   canBeAntag: false
   accessGroups: # Frontier
-  - GeneralAccess # Frontier
-  setPreference: false # Frontier
+  # - GeneralAccess # Frontier # Eclipse: replaced by Eclipse department access
+  - CommonAccess # Eclipse
+  - EngineeringAccess # Eclipse
+  # setPreference: false # Frontier # Eclipse: selectable on the Eclipse ship
 
 - type: startingGear
   id: TechnicalAssistantGear

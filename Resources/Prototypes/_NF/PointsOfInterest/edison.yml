@@ -47,7 +47,7 @@
           lobbySortOrder: 5
         # Triad: staff the plant with its own roles; Pilot/Mercenary let regular folks join here
         - type: StationJobs
-          availableJobs:
-            PlantManager: [ 1, 1 ]
-            PlantTechnician: [ 3, 3 ]
-            Contractor: [ -1, -1 ]
+          availableJobs: {} # Eclipse: every job removed, not on the Eclipse roster
+            # PlantManager: [ 1, 1 ] # Eclipse: removed, not on the Eclipse roster
+            # PlantTechnician: [ 3, 3 ] # Eclipse: removed, not on the Eclipse roster
+            # Contractor: [ -1, -1 ] # Eclipse: removed, not on the Eclipse roster

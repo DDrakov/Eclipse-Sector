@@ -1,6 +1,7 @@
 - type: job
   id: TdfEnforcer
   name: job-name-tdf-enforcer
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-tdf-enforcer
   playTimeTracker: JobTdfEnforcer
   requirements:

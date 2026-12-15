@@ -1,0 +1,96 @@
+- type: accessLevel
+  id: Library
+  name: id-card-access-level-library
+
+- type: accessLevel
+  id: Helm
+  name: id-card-access-level-helm
+
+# Every Eclipse job gets this group. It is also the Borg's entire access.
+- type: accessGroup
+  id: CommonAccess
+  tags:
+  - Maintenance
+  - External
+
+- type: accessGroup
+  id: ServiceAccess
+  tags:
+  - Service
+
+- type: accessGroup
+  id: SalvageAccess
+  tags:
+  - Cargo
+
+- type: accessGroup
+  id: MedicalAccess
+  tags:
+  - Medical
+
+- type: accessGroup
+  id: ScienceAccess
+  tags:
+  - Research
+
+- type: accessGroup
+  id: SecurityAccess
+  tags:
+  - Security
+  - Brig
+
+- type: accessGroup
+  id: EngineeringAccess
+  tags:
+  - Engineering
+
+# Everything a department head holds over their own department, used by heads and the Captain.
+- type: accessGroup
+  id: ServiceHeadAccess
+  tags:
+  - Service
+  - Hydroponics
+  - Janitor
+  - Kitchen
+  - Chapel
+  - Library
+
+- type: accessGroup
+  id: SalvageHeadAccess
+  tags:
+  - Cargo
+  - Salvage
+  - Quartermaster
+
+- type: accessGroup
+  id: MedicalHeadAccess
+  tags:
+  - Medical
+  - Chemistry
+  - ChiefMedicalOfficer
+
+- type: accessGroup
+  id: ScienceHeadAccess
+  tags:
+  - Research
+  - ResearchDirector
+
+- type: accessGroup
+  id: SecurityHeadAccess
+  tags:
+  - Security
+  - Brig
+  - Armory
+  - HeadOfSecurity
+
+- type: accessGroup
+  id: EngineeringHeadAccess
+  tags:
+  - Engineering
+  - Atmospherics
+  - ChiefEngineer
+
+- type: accessGroup
+  id: CommandAccess
+  tags:
+  - Command

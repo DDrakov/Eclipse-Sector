@@ -1,6 +1,7 @@
 - type: job
   id: TdfMedic
   name: job-name-tdf-medic
+  setPreference: false # Eclipse: not on the Eclipse roster
   description: job-description-tdf-medic
   playTimeTracker: JobTdfMedic
   requirements:

@@ -14,7 +14,7 @@
   supervisors: job-supervisors-overseer # Triad
   weight: 160
   displayWeight: 50 # Second from the top
-  setPreference: true
+  setPreference: false # Eclipse: true<false, not on the Eclipse roster
   access:
   - Command
   - Service

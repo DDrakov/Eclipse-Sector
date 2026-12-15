@@ -1,0 +1,32 @@
+- type: job
+  id: CombatMedic
+  name: job-name-combat-medic
+  description: job-description-combat-medic
+  playTimeTracker: JobCombatMedic
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 36000 # 10 hrs
+  startingGear: CombatMedicGear
+  icon: "JobIconBrigmedic"
+  supervisors: job-supervisors-doc
+  canBeAntag: false
+  access:
+  - Chemistry
+  accessGroups:
+  - CommonAccess
+  - MedicalAccess
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SurgerySpeedModifier
+      SpeedModifier: 1.65
+
+- type: startingGear
+  id: CombatMedicGear
+  equipment:
+    ears: ClothingHeadsetMedical
+    belt: ClothingBeltMedicalFilled
+    pocket1: WeaponPistolMk58
+  storage:
+    back:
+    - Magazine45_ACPPistolFMJ
