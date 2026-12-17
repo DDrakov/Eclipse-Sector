@@ -14,7 +14,7 @@
     maxDuration: 1350
     reoccurrenceDelay: 360 # 6 hours
     requiredJobs:
-      TdfLieutenant: 1
+      Warden: 1 # Eclipse: was TdfLieutenant
   - type: BluespaceErrorRule
     groups:
       grid: !type:GridSpawnGroup
@@ -58,7 +58,7 @@
     maxDuration: 780
     reoccurrenceDelay: 360 # 6 hours
     requiredJobs:
-      TdfLieutenant: 1
+      Warden: 1 # Eclipse: was TdfLieutenant
   - type: BluespaceErrorRule
     groups:
       grid: !type:GridSpawnGroup

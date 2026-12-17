@@ -57,7 +57,11 @@ namespace Content.Shared.Preferences
         {
             {
                 SharedGameTicker.FallbackOverflowJob, JobPriority.High
-            }
+            },
+            // Eclipse: the other new-player roles start selected too.
+            { "MedicalIntern", JobPriority.Medium },
+            { "ResearchAssistant", JobPriority.Medium },
+            // End Eclipse
         };
 
         /// <summary>

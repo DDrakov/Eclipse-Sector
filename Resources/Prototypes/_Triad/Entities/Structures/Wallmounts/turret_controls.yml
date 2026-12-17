@@ -138,12 +138,13 @@
 - type: godmodeOnJobsList
   id: GodmodeWhenNoTDFList
   jobList:
-    TdfChiefEnforcer: 1
-    TdfLieutenant: 1
-    TdfPatrolTeamLeader: 1
-    TdfMedic: 1
-    TdfEnforcer: 1
-    TdfCadet: 1
+  # Eclipse: ship Security replaces the TDF jobs.
+    HeadOfSecurity: 1
+    Warden: 1
+    SecurityOfficer: 1
+    SecurityCadet: 1
+    CombatMedic: 1
+  # End Eclipse
   mode: None # None mode, as long as one slot is filled, it cannot be godmoded.
 
 - type: entity

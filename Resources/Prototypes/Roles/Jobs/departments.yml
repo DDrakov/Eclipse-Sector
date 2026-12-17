@@ -14,35 +14,6 @@
   # End Eclipse
 
 - type: department
-  id: Civilian
-  name: department-Civilian
-  description: department-NFCivilian-description # Frontier
-  color: "#9FED58"
-  editorHidden: true # Eclipse: not on the Eclipse roster
-  weight: 130 # Mono
-  roles:
-  # - Bartender # Frontier
-  # - Botanist # Frontier
-  # - Boxer # Frontier
-  # - Chaplain # Frontier
-  # - Chef # Frontier
-  # - Clown # Frontier
-  # - HeadOfPersonnel # Frontier
-  # - Lawyer # Frontier
-  # - Librarian # Frontier
-  # - Mime # Frontier
-  # - Musician # Frontier
-  # - Passenger # Frontier
-  # - Reporter # Frontier
-  # - Visitor # Frontier
-  # - Zookeeper # Frontier
-  # - ServiceWorker # Frontier
-  - Contractor # Frontier
-  - Mercenary # Triad - removed, this stays for playtime counters
-  # - Pilot # Triad - removed, this stays for playtime counters # Eclipse: removed, Pilot is the Helmsman in Command
-  # - Borg # Frontier # Eclipse: removed, primary department is Silicon
-
-- type: department
   id: CentralCommand
   name: department-CentralCommand
   description: department-NFCentralCommand-description # Frontier
@@ -84,11 +55,7 @@
   # - ERTSecurity # Frontier
   # - ERTEngineer # Frontier
   # - DeathSquad # Frontier
-  - StationRepresentative # Frontier
-  - TdfChiefEnforcer  # Triad
-  - StationTrafficController # Frontier
   - DirectorOfCare # Mono
-  - PlantManager # Triad
   - Captain # Eclipse
   - Pilot # Eclipse: the Helmsman
   - Quartermaster # Eclipse
@@ -121,7 +88,6 @@
   weight: 0
   roles: # Mono
   - DirectorOfCare # Mono
-  - MdMedic # Mono
   - CombatMedic # Eclipse
   - MedicalDoctor # Eclipse
   - MedicalIntern # Eclipse

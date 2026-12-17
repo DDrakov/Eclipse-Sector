@@ -47,9 +47,9 @@
           - SecurityUplink
     - !type:BuyerJobCondition
       whitelist:
-       - TdfMedic
-       - TdfLieutenant
-       - TdfChiefEnforcer
+       - CombatMedic # Eclipse: was TdfMedic
+       - Warden # Eclipse: was TdfLieutenant
+       - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
 
 - type: listing
   id: UplinkSecurityPortableRecharger
@@ -693,8 +693,8 @@
           - SecurityUplink
     - !type:BuyerJobCondition
       whitelist:
-       - TdfChiefEnforcer
-       - TdfMedic
+       - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+       - CombatMedic # Eclipse: was TdfMedic
 
 - type: listing
   id: UplinkSecurityCompactDefibrillator
@@ -712,8 +712,8 @@
           - SecurityUplink
     - !type:BuyerJobCondition
       whitelist:
-       - TdfChiefEnforcer
-       - TdfMedic
+       - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+       - CombatMedic # Eclipse: was TdfMedic
 
 - type: listing
   id: UplinkSecuritySyringeCaseFilled
@@ -811,8 +811,8 @@
           - SecurityUplink
     - !type:BuyerJobCondition
       whitelist:
-       - TdfChiefEnforcer
-       - TdfMedic
+       - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+       - CombatMedic # Eclipse: was TdfMedic
 
 - type: listing
   id: UplinkSecurityAmbuzol
@@ -847,9 +847,9 @@
           - SecurityUplink
     - !type:BuyerJobCondition
       whitelist:
-       - TdfChiefEnforcer
-       - TdfMedic
-       - TdfLieutenant
+       - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+       - CombatMedic # Eclipse: was TdfMedic
+       - Warden # Eclipse: was TdfLieutenant
 
 - type: listing
   id: UplinkSecurityTruncheon
@@ -1366,9 +1366,9 @@
       - SecurityUplink
   - !type:BuyerJobCondition
     whitelist:
-    - TdfChiefEnforcer
-    - TdfLieutenant
-    - TdfPatrolTeamLeader
+    - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+    - Warden # Eclipse: was TdfLieutenant
+    - SecurityOfficer # Eclipse: was TdfPatrolTeamLeader
 
 - type: listing
   id: UplinkSecurityAllFireteamKey
@@ -1387,6 +1387,6 @@
       - SecurityUplink
   - !type:BuyerJobCondition
     whitelist:
-    - TdfChiefEnforcer
-    - TdfLieutenant
-    - TdfPatrolTeamLeader
+    - HeadOfSecurity # Eclipse: was TdfChiefEnforcer
+    - Warden # Eclipse: was TdfLieutenant
+    - SecurityOfficer # Eclipse: was TdfPatrolTeamLeader

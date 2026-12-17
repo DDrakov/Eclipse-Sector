@@ -219,24 +219,6 @@
   - type: FaxMachine
     name: "Bahama Mama's"
 
-- type: entity
-  parent: [BaseStructureDisableToolUse, FaxMachineBase]
-  id: FaxMachineNFEdison
-  suffix: POI, Edison
-   #categories: [ HideSpawnMenu ] # Mono - comment out
-  components:
-  - type: FaxMachine
-    name: "Edison Power Plant"
-
-- type: entity
-  parent: [BaseStructureDisableToolUse, FaxMachineBase]
-  id: FaxMachineNFMedicalDispatch
-  suffix: POI, Medical Dispatch
-   #categories: [ HideSpawnMenu ] # Mono - comment out
-  components:
-  - type: FaxMachine
-    name: "Medical Dispatch"
-
 # Events
 - type: entity
   parent: FaxMachineNFLPBravo

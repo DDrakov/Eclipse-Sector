@@ -18,9 +18,9 @@ namespace Content.IntegrationTests.Tests.Round;
 [TestFixture]
 public sealed class JobTest
 {
-    private static readonly ProtoId<JobPrototype> Passenger = "Contractor"; // Frontier: use job prototypes that exist
+    private static readonly ProtoId<JobPrototype> Passenger = "TechnicalAssistant"; // Frontier: use job prototypes that exist // Eclipse: Contractor<TechnicalAssistant, the fallback job
     private static readonly ProtoId<JobPrototype> Engineer = "Prisoner"; // Frontier
-    private static readonly ProtoId<JobPrototype> Captain = "StationRepresentative"; // Frontier
+    private static readonly ProtoId<JobPrototype> Captain = "Captain"; // Frontier // Eclipse: StationRepresentative<Captain, the Overseer job is deleted
 
     private static string _map = "JobTestMap";
 

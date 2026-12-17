@@ -179,12 +179,6 @@
     state: courthouse
 
 - type: tradeCrateDestination
-  id: Edison
-  icon:
-    sprite: _NF/Interface/Misc/cargo_destination_icons.rsi
-    state: edison
-
-- type: tradeCrateDestination
   id: Frontier
   icon:
     sprite: _NF/Interface/Misc/cargo_destination_icons.rsi

@@ -23,9 +23,9 @@ namespace Content.Shared.GameTicking
         // See ideally these would be pulled from the job definition or something.
         // But this is easier, and at least it isn't hardcoded.
         //TODO: Move these, they really belong in StationJobsSystem or a cvar.
-        public static readonly ProtoId<JobPrototype> FallbackOverflowJob = "Contractor"; // Frontier: Passenger<Contractor
+        public static readonly ProtoId<JobPrototype> FallbackOverflowJob = "TechnicalAssistant"; // Frontier: Passenger<Contractor // Eclipse: Contractor<TechnicalAssistant, a new-player role
 
-        public const string FallbackOverflowJobName = "job-name-contractor"; // Frontier: job-name-passenger<job-name-contractor
+        public const string FallbackOverflowJobName = "job-name-technical-assistant"; // Frontier: job-name-passenger<job-name-contractor // Eclipse: job-name-contractor<job-name-technical-assistant
 
         // TODO network.
         // Probably most useful for replays, round end info, and probably things like lobby menus.

@@ -7099,13 +7099,6 @@ entities:
     - type: Transform
       pos: -3.5,2.5
       parent: 179
-- proto: SpawnPointContractor
-  entities:
-  - uid: 1462
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
 - proto: SpawnPointDeputy
   entities:
   - uid: 1486
@@ -7169,20 +7162,6 @@ entities:
     - type: Transform
       pos: -3.5,3.5
       parent: 179
-- proto: SpawnPointMailCarrier
-  entities:
-  - uid: 1461
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
-- proto: SpawnPointMercenary
-  entities:
-  - uid: 1460
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
 - proto: SpawnPointObserver
   entities:
   - uid: 679
@@ -7239,37 +7218,9 @@ entities:
     - type: Transform
       pos: -3.5,2.5
       parent: 179
-- proto: SpawnPointSecurityGuard
-  entities:
-  - uid: 1457
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
 - proto: SpawnPointSheriff
   entities:
   - uid: 1455
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
-- proto: SpawnPointStationRepresentative
-  entities:
-  - uid: 1454
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
-- proto: SpawnPointStc
-  entities:
-  - uid: 486
-    components:
-    - type: Transform
-      pos: -3.5,2.5
-      parent: 179
-- proto: SpawnPointCCServiceWorker
-  entities:
-  - uid: 1346
     components:
     - type: Transform
       pos: -3.5,2.5

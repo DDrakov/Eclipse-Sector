@@ -11,22 +11,6 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: JobIconContractor
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: contractor
-  jobName: job-name-contractor
-
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconMercenary
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: mercenary
-  jobName: job-name-mercenary
-
-- type: jobIcon
-  parent: JobIcon
   id: JobIconPilot
   icon:
     sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
@@ -34,35 +18,12 @@
   jobName: job-name-pilot
 
 - type: jobIcon
-  parent: JobIcon
-  id: JobIconSecurityGuard
-  icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
-    state: SecurityOfficer
-  jobName: job-name-security-guard
-
-- type: jobIcon
   parent: JobIconHeadOfPersonnel
   id: JobIconStationRepresentative
   jobName: job-name-station-representative
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
 
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconStc
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: stationtrafficcontroller
-  jobName: job-name-station-traffic-controller
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
-
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconValet
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: valet
-  jobName: job-name-valet
 
 # NFSD positions
 - type: jobIcon
@@ -84,20 +45,3 @@
   jobName: job-name-doc
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
 
-# Triad: plant role icons ported from coyote-frontier (Edison rework)
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconPlantManager
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: plantmanager
-  jobName: job-name-plant-manager
-  allowSelection: false # Frontier: no impersonating command staff, literally 1984
-
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconPlantTechnician
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: planttechnician
-  jobName: job-name-plant-technician

@@ -4,12 +4,14 @@
   description: job-description-technical-assistant
   playTimeTracker: JobTechnicalAssistant
   requirements:
-#    - !type:DepartmentTimeRequirement
-#      department: Engineering
-#      time: 54000 #15 hrs
-#      inverted: true # stop playing intern if you're good at engineering!
-    - !type:OverallPlaytimeRequirement # Frontier
-      time: 10800 # Frontier
+    # Eclipse: new-player role, no minimum playtime; locks after 15 hrs in Engineering.
+    - !type:DepartmentTimeRequirement
+      department: Engineering
+      time: 54000 # 15 hrs
+      inverted: true
+    # - !type:OverallPlaytimeRequirement # Frontier
+    #   time: 10800 # Frontier
+    # End Eclipse
   startingGear: TechnicalAssistantGear
   icon: "JobIconTechnicalAssistant"
   supervisors: job-supervisors-ce # Eclipse: hire<ce

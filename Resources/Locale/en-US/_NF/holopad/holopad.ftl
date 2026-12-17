@@ -1,5 +1,4 @@
-﻿# Mapping prototypes
-# General
+﻿# General
 nf-holopad-general-laboratory = Anomalous Laboratory
 nf-holopad-general-bahama = Bahama Mama's
 nf-holopad-general-courthouse-witness = Courthouse - Witness Stand
@@ -10,10 +9,7 @@ nf-holopad-general-frontier-outpost-station-rep = Colonial Outpost - Overseer's 
 nf-holopad-general-frontier-outpost-lobby = Colonial Outpost - Main Lobby
 nf-holopad-general-trade-station-stc = Trade Station - Traffic Control
 nf-holopad-general-trade-station-cafeteria = Trade Station - Cafeteria
-nf-holopad-general-medical-dispatch = Medical Dispatch - Reception
-nf-holopad-general-medical-dispatch-doc = Medical Dispatch - DoC's Office
 nf-holopad-general-nfsd-sheriff-office = TDF Outpost - Chief Enforcer's Office
 nf-holopad-general-nfsd-reception = TDF Outpost - Reception
 nf-holopad-general-nfsd-lobby = TDF Outpost - Main Lobby
-nf-holopad-general-edison-reception = Edison Power Plant - Reception
 nf-holopad-general-tinnia = Tinnia's Rest

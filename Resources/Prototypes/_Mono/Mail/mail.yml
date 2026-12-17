@@ -59,21 +59,6 @@
       amount: 2
 # End Triad
 
-- type: entity
-  categories: [ HideSpawnMenu ]
-  parent: BaseMailLarge
-  id: MailMonoERTMailKit
-  suffix: ErtMailKit
-  components:
-  - type: Mail
-    contents:
-    - id: ClothingOuterHardsuitERTMailCarrier
-    - id: ClothingUniformJumpsuitERTMailCarrier
-    - id: ClothingBackpackERTMailCarrier
-    - id: ClothingHandsGlovesCombat
-    - id: ClothingMaskGasERT
-    - id: SpaceCash20000
-
 - type: entity #
   categories: [ HideSpawnMenu ]
   parent: BaseMailLarge

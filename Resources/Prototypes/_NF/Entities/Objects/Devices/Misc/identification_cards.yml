@@ -22,7 +22,7 @@
   name: mercenary ID card
   components:
   - type: PresetIdCard
-    job: Mercenary
+    # job: Mercenary # Eclipse: removed, the Mercenary job is deleted
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
@@ -52,7 +52,7 @@
   name: station traffic controller ID card
   components:
   - type: PresetIdCard
-    job: StationTrafficController
+    # job: StationTrafficController # Eclipse: removed, the StationTrafficController job is deleted
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
@@ -69,7 +69,7 @@
   name: security guard ID card
   components:
   - type: PresetIdCard
-    job: SecurityGuard
+    # job: SecurityGuard # Eclipse: removed, the SecurityGuard job is deleted
 
 - type: entity
   parent: ERTChaplainIDCard
@@ -90,7 +90,7 @@
   name: overseer ID card
   components:
   - type: PresetIdCard
-    job: StationRepresentative
+    # job: StationRepresentative # Eclipse: removed, the StationRepresentative job is deleted
 
 - type: entity
   parent: CCServiceWorkerIDCard
@@ -119,7 +119,7 @@
   name: Spacer ID card
   components:
   - type: PresetIdCard
-    job: Contractor
+    # job: Contractor # Eclipse: removed, the Spacer job is deleted
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:

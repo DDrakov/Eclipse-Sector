@@ -13,27 +13,6 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: entity
-  id: SpawnPointContractor
-  parent: SpawnPointPassenger
-  name: contractor
-  components:
-  - type: SpawnPoint
-    job_id: Contractor
-
-- type: entity
-  id: SpawnPointMercenary
-  parent: SpawnPointJobBase
-  name: mercenary
-  components:
-  - type: SpawnPoint
-    job_id: Mercenary
-  - type: Sprite
-    sprite: _NF/Markers/jobs.rsi
-    layers:
-      - state: green
-      - state: mercenary
-
-- type: entity
   id: SpawnPointPilot
   parent: SpawnPointJobBase
   name: pilot
@@ -45,32 +24,6 @@
     layers:
       - state: green
       - state: pilot
-
-- type: entity
-  id: SpawnPointStc
-  parent: SpawnPointJobBase
-  name: station traffic controller
-  components:
-  - type: SpawnPoint
-    job_id: StationTrafficController
-  - type: Sprite
-    sprite: _NF/Markers/jobs.rsi
-    layers:
-      - state: green
-      - state: stc
-
-- type: entity
-  id: SpawnPointSecurityGuard
-  parent: SpawnPointJobBase
-  name: security guard
-  components:
-  - type: SpawnPoint
-    job_id: SecurityGuard
-  - type: Sprite
-    sprite: _NF/Markers/jobs.rsi
-    layers:
-      - state: green
-      - state: securityguard
 
 - type: entity
   id: SpawnPointERTMailCarrier
@@ -97,14 +50,6 @@
     layers:
       - state: green
       - state: medic
-
-- type: entity
-  id: SpawnPointStationRepresentative
-  parent: SpawnPointHeadOfPersonnel
-  name: overseer # Triad - rename
-  components:
-  - type: SpawnPoint
-    job_id: StationRepresentative
 
 - type: entity
   id: NFSpawnPointJanitor

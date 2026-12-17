@@ -1765,18 +1765,6 @@
 
 - type: entity
   categories: [ HideSpawnMenu ]
-  parent: BaseMail
-  id: MailStationRepNFNukeDisk
-  suffix: nuke disk
-  components:
-  - type: Mail
-    isFragile: true
-    contents:
-      - id: NukeDiskFake
-      - id: PaperMailNFAntivirus
-
-- type: entity
-  categories: [ HideSpawnMenu ]
   parent: BaseMailLarge
   id: MailNFBuildABuddy
   suffix: Build-a-Buddy
@@ -1871,7 +1859,6 @@
       - id: VehicleSkeletonMotorcycleNF
       - id: VehicleKeySkeleton
 
-
 - type: entity
   categories: [ HideSpawnMenu ]
   parent: BaseMailLarge
@@ -1888,19 +1875,6 @@
       amount: 2
     - id: Shinai
       amount: 2
-
-- type: entity
-  categories: [ HideSpawnMenu ]
-  parent: BaseMail
-  id: MailStationRepNFClurger
-  suffix: clurger
-  components:
-  - type: Mail
-    isPriority: true
-    isFragile: true
-    contents:
-    - id: FoodBurgerClurger
-    - id: PaperMailNFClurger
 
 - type: entity
   categories: [ HideSpawnMenu ]

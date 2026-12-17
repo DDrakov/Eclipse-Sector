@@ -36765,13 +36765,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 46.5,5.5
-- proto: SpawnPointSecurityGuard
-  entities:
-  - uid: 5140
-    components:
-    - type: Transform
-      parent: 1
-      pos: 27.5,7.5
 - proto: SpawnShuttleVendomatsClothes
   entities:
   - uid: 5141

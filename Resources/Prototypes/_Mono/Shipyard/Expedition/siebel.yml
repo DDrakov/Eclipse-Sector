@@ -33,7 +33,5 @@
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
         - type: StationJobs
-          availableJobs:
-            Contractor: [ 0, 0 ]
-
+          availableJobs: {}
 

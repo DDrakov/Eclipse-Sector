@@ -121,22 +121,6 @@
 
 - type: entity
   parent: NFHolopadPoiBase
-  id: NFHolopadMedicalDispatch
-  suffix: Medical Dispatch, POI
-  components:
-  - type: Label
-    currentLabel: nf-holopad-general-medical-dispatch
-
-- type: entity
-  parent: NFHolopadPoiBase
-  id: NFHolopadMedicalDispatchDoC
-  suffix: Medical Dispatch DoC, POI
-  components:
-  - type: Label
-    currentLabel: nf-holopad-general-medical-dispatch-doc
-
-- type: entity
-  parent: NFHolopadPoiBase
   id: NFHolopadNFSDReception
   suffix: TDF Reception, POI
   components:
@@ -158,14 +142,6 @@
   components:
   - type: Label
     currentLabel: nf-holopad-general-nfsd-lobby
-
-- type: entity
-  parent: NFHolopadPoiBase
-  id: NFHolopadEdisonReception
-  suffix: Edison Reception, POI
-  components:
-  - type: Label
-    currentLabel: nf-holopad-general-edison-reception
 
 - type: entity
   parent: NFHolopadPoiBase

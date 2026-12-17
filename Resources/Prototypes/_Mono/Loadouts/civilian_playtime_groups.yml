@@ -18,27 +18,27 @@
 
 - type: loadoutEffectGroup
   id: MonoCivVet
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 180000 # 50 hrs
+  effects: [] # Eclipse: requirement dropped, the Civilian department is deleted
+  # - !type:JobRequirementLoadoutEffect
+  #   requirement:
+  #     !type:DepartmentTimeRequirement
+  #     department: Civilian
+  #     time: 180000 # 50 hrs
 
 - type: loadoutEffectGroup
   id: MonoCivSkilled
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 360000 # 100 hrs
+  effects: [] # Eclipse: requirement dropped, the Civilian department is deleted
+  # - !type:JobRequirementLoadoutEffect
+  #   requirement:
+  #     !type:DepartmentTimeRequirement
+  #     department: Civilian
+  #     time: 360000 # 100 hrs
 
 - type: loadoutEffectGroup
   id: MonoCivPro
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 1800000 # 500 hrs - ultimate flex
+  effects: [] # Eclipse: requirement dropped, the Civilian department is deleted
+  # - !type:JobRequirementLoadoutEffect
+  #   requirement:
+  #     !type:DepartmentTimeRequirement
+  #     department: Civilian
+  #     time: 1800000 # 500 hrs - ultimate flex

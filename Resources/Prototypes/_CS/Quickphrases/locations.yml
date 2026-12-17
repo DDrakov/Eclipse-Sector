@@ -80,21 +80,11 @@
   id: LocationVenmarPhrase # Triad
   text: phrase-location-venmar
 
-- type: quickPhrase
-  parent: BaseStationLocationPhrase
-  id: LocationTDFOutpost # Triad
-  text: phrase-location-tdf-outpost
-
 # Triad : Nonexistent location
 # - type: quickPhrase
 #   parent: BaseStationLocationPhrase
 #   id: LocationFrontierOutpostPhrase
 #   text: phrase-location-frontier-outpost
-
-- type: quickPhrase
-  parent: BaseStationLocationPhrase
-  id: LocationPowerPlantPhrase
-  text: phrase-location-power-plant
 
 # Triad : Nonexistent location
 # - type: quickPhrase

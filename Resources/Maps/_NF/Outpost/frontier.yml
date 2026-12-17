@@ -31929,43 +31929,6 @@ entities:
     - type: Transform
       pos: 30.5,5.5
       parent: 2173
-- proto: SpawnPointContractor
-  entities:
-  - uid: 411
-    components:
-    - type: Transform
-      pos: 43.5,26.5
-      parent: 2173
-  - uid: 1504
-    components:
-    - type: Transform
-      pos: 23.5,26.5
-      parent: 2173
-  - uid: 1505
-    components:
-    - type: Transform
-      pos: 39.5,1.5
-      parent: 2173
-  - uid: 2665
-    components:
-    - type: Transform
-      pos: -5.5,11.5
-      parent: 2173
-  - uid: 2666
-    components:
-    - type: Transform
-      pos: 4.5,11.5
-      parent: 2173
-  - uid: 2668
-    components:
-    - type: Transform
-      pos: 4.5,1.5
-      parent: 2173
-  - uid: 2757
-    components:
-    - type: Transform
-      pos: -5.5,1.5
-      parent: 2173
 - proto: SpawnPointLatejoin
   entities:
   - uid: 4481
@@ -31997,45 +31960,6 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -52.5,10.5
-      parent: 2173
-- proto: SpawnPointMailCarrier
-  entities:
-  - uid: 4842
-    components:
-    - type: Transform
-      pos: 29.5,18.5
-      parent: 2173
-- proto: SpawnPointMercenary
-  entities:
-  - uid: 2843
-    components:
-    - type: Transform
-      pos: -4.5,1.5
-      parent: 2173
-  - uid: 3744
-    components:
-    - type: Transform
-      pos: 45.5,26.5
-      parent: 2173
-  - uid: 3782
-    components:
-    - type: Transform
-      pos: 5.5,1.5
-      parent: 2173
-  - uid: 4249
-    components:
-    - type: Transform
-      pos: 37.5,1.5
-      parent: 2173
-  - uid: 4294
-    components:
-    - type: Transform
-      pos: 22.5,26.5
-      parent: 2173
-  - uid: 5748
-    components:
-    - type: Transform
-      pos: -1.5,23.5
       parent: 2173
 - proto: SpawnPointObserver
   entities:
@@ -32095,27 +32019,6 @@ entities:
     components:
     - type: Transform
       pos: -39.5,1.5
-      parent: 2173
-- proto: SpawnPointSecurityGuard
-  entities:
-  - uid: 4817
-    components:
-    - type: Transform
-      pos: 38.5,16.5
-      parent: 2173
-- proto: SpawnPointStationRepresentative
-  entities:
-  - uid: 767
-    components:
-    - type: Transform
-      pos: 14.5,15.5
-      parent: 2173
-- proto: SpawnPointStc
-  entities:
-  - uid: 730
-    components:
-    - type: Transform
-      pos: 13.5,15.5
       parent: 2173
 - proto: SpawnPointValet
   entities:

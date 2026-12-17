@@ -5,13 +5,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: playTimeTracker
-  id: JobMailCarrier
-
-- type: playTimeTracker
   id: JobPrisoner
-
-- type: playTimeTracker
-  id: JobCCServiceWorker
 
 - type: playTimeTracker
   id: JobPrisonGuard

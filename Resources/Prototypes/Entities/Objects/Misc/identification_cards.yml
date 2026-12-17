@@ -602,7 +602,7 @@
   suffix: Agent
   components:
   - type: PresetIdCard
-    job: Contractor # Frontier: Passenger<Contractor
+    # job: Contractor # Frontier: Passenger<Contractor # Eclipse: removed, the Spacer job is deleted
   - type: Access
     tags:
     - Maintenance

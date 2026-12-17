@@ -12,9 +12,6 @@
       - state: pacified_zone
   - type: PacifiedZoneGenerator
     radius: 10
-    immuneRoles:
-      - StationRepresentative
-      - StationTrafficController
 
 - type: entity
   parent: BasePacifiedZone

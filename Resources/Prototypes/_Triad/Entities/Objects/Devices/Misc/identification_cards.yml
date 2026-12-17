@@ -4,7 +4,7 @@
   name: TDF cadet ID card
   components:
   - type: PresetIdCard
-    job: TdfCadet
+    job: SecurityCadet # Eclipse: was TdfCadet
   - type: Sprite
     sprite: _Triad/Objects/Misc/id_cards.rsi
     layers:
@@ -21,7 +21,7 @@
   name: TDF enforcer ID card
   components:
   - type: PresetIdCard
-    job: TdfEnforcer
+    job: SecurityOfficer # Eclipse: was TdfEnforcer
   - type: Sprite
     layers:
     - state: tdf
@@ -33,7 +33,7 @@
   name: TDF medic ID card
   components:
   - type: PresetIdCard
-    job: TdfMedic
+    job: CombatMedic # Eclipse: was TdfMedic
   - type: Sprite
     layers:
     - state: tdf
@@ -45,7 +45,7 @@
   name: TDF patrol team leader ID card
   components:
   - type: PresetIdCard
-    job: TdfPatrolTeamLeader
+    job: SecurityOfficer # Eclipse: was TdfPatrolTeamLeader
   - type: Sprite
     layers:
     - state: tdf
@@ -57,7 +57,7 @@
   name: TDF lieutenant ID card
   components:
   - type: PresetIdCard
-    job: TdfLieutenant
+    job: Warden # Eclipse: was TdfLieutenant
   - type: Sprite
     layers:
     - state: tdf
@@ -69,7 +69,7 @@
   name: TDF chief enforcer ID card
   components:
   - type: PresetIdCard
-    job: TdfChiefEnforcer
+    job: HeadOfSecurity # Eclipse: was TdfChiefEnforcer
   - type: Sprite
     layers:
     - state: tdf

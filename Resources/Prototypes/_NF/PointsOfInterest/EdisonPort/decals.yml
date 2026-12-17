@@ -12,12 +12,3 @@
     sprite: Decals/markings.rsi
     state: bot
 
-- type: decal
-  id: LetterSAnimalSilence
-  tags: ["markings"]
-  defaultCleanable: true
-  defaultCustomColor: true
-  defaultSnap: false
-  sprite:
-    sprite: Decals/markings.rsi
-    state: bot

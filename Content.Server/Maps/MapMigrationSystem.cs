@@ -33,13 +33,25 @@ public sealed partial class MapMigrationSystem : EntitySystem
             return;
 
         // Verify that all of the entries map to valid entity prototypes.
+        // Eclipse: a rename may target an id that a later file deletes, since renames apply before deletions.
+        var deleted = new HashSet<string>();
+        foreach (var mapping in mappings)
+        {
+            foreach (var (key, node) in mapping)
+            {
+                if (node is ValueDataNode { Value: var value } && (string.IsNullOrWhiteSpace(value) || value == "null"))
+                    deleted.Add(key);
+            }
+        }
+        // End Eclipse
+
         // Delta-V: use list of migrations
         foreach (var mapping in mappings)
         {
             foreach (var node in mapping.Values)
             {
                 var newId = ((ValueDataNode)node).Value;
-                if (!string.IsNullOrEmpty(newId) && newId != "null")
+                if (!string.IsNullOrEmpty(newId) && newId != "null" && !deleted.Contains(newId)) // Eclipse: skip deleted targets
                     DebugTools.Assert(_protoMan.HasIndex<EntityPrototype>(newId), $"{newId} is not an entity prototype.");
             }
         }

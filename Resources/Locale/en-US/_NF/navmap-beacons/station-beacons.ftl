@@ -24,7 +24,6 @@ station-beacon-atmos-nf = Atmospherics
 station-beacon-atmos-burn = Burn Chamber
 station-beacon-atmos-collector = Gas Collector Array
 station-beacon-lobby = Lobby
-station-beacon-doc-office = DoC's Office
 
 station-beacon-eva-access = EVA Access
 station-beacon-dock-one = Dock 1
@@ -37,9 +36,5 @@ station-beacon-dock-six-a = Dock 6a
 station-beacon-dock-six-b = Dock 6b
 station-beacon-dock-six-c = Dock 6c
 
-# Triad: Edison Power Plant POI beacons
-station-beacon-dock-seven = Dock 7
 station-beacon-managers-office = Director's Office
 station-beacon-managers-quarters = Director's Quarters
-station-beacon-break-room = Break Room
-station-beacon-aux-chamber = Aux. Chamber

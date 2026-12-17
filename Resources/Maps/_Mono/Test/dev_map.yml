@@ -6352,13 +6352,6 @@ entities:
     - type: Transform
       pos: -4.5,2.5
       parent: 2
-- proto: SpawnPointTdfPatrolTeamLeader
-  entities:
-  - uid: 917
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
 - proto: NFTelecomServerFilled
   entities:
   - uid: 918
@@ -7727,54 +7720,12 @@ entities:
     - type: Transform
       pos: 3.5,7.5
       parent: 2
-- proto: SpawnPointTdfWarden
-  entities:
-  - uid: 1120
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
 - proto: SpawnPointBorg
   entities:
   - uid: 1121
     components:
     - type: Transform
       pos: -5.5,2.5
-      parent: 2
-- proto: SpawnPointTdfMedic
-  entities:
-  - uid: 1122
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointTdfCadet
-  entities:
-  - uid: 1123
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointCCServiceWorker
-  entities:
-  - uid: 1158
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointContractor
-  entities:
-  - uid: 1124
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointTdfEnforcer
-  entities:
-  - uid: 1125
-    components:
-    - type: Transform
-      pos: -4.5,2.5
       parent: 2
 - proto: SpawnPointDirectorOfCare
   entities:
@@ -7838,27 +7789,6 @@ entities:
     components:
     - type: Transform
       pos: -4.5,3.5
-      parent: 2
-- proto: SpawnPointMailCarrier
-  entities:
-  - uid: 1135
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointMdMedic
-  entities:
-  - uid: 1136
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointMercenary
-  entities:
-  - uid: 1137
-    components:
-    - type: Transform
-      pos: -4.5,2.5
       parent: 2
 - proto: SpawnPointObserver
   entities:
@@ -7933,34 +7863,6 @@ entities:
 - proto: SpawnPointPublicAffairsLiaison
   entities:
   - uid: 1147
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointSecurityGuard
-  entities:
-  - uid: 1148
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointTdfChiefEnforcer
-  entities:
-  - uid: 1149
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointStationRepresentative
-  entities:
-  - uid: 1150
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointStc
-  entities:
-  - uid: 1151
     components:
     - type: Transform
       pos: -4.5,2.5

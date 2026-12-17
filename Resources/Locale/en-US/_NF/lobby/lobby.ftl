@@ -22,13 +22,6 @@ frontier-lobby-exped-description = This is base camp for mercenaries and alike. 
    - Purchase expedition-ready ships
    - Socialize with other mercenaries - or not.
 
-frontier-lobby-medical-subtext = The medical dispatch hub and search and rescue center.
-frontier-lobby-medical-description = The civilian medical dispatch hub, operated by the Triad Frontier Association. Here you can:
-   - Start or find a medical response crew
-   - Socialize with other medics
-   - Purchase medical specialist ships
-   - Drop off medical bounties
-
 frontier-lobby-nfsd-subtext = The center of operations for the TSFMC.
 frontier-lobby-nfsd-description = The TFSMC-FOB is the center of operations for the TSF's armed expansion into the Colossus. Here you can:
    - Join the TSFMC department

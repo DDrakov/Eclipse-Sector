@@ -34,16 +34,7 @@
         #   gridPath: /Maps/_Triad/POI/surface_outpost_desert.yml
         - type: StationJobs
           availableJobs:
-            # Contractor: [ -1, -1 ] # Eclipse: removed, not on the Eclipse roster
             Borg: [ -1, -1 ]
-            # StationRepresentative: [ 1, 1 ] # Eclipse: removed, not on the Eclipse roster
-            # StationTrafficController: [ 2, 2 ] # Eclipse: removed, not on the Eclipse roster
-            # CCServiceWorker: [ 4, 4 ] # Eclipse: removed, not on the Eclipse roster
-            # MailCarrier: [ 2, 2 ] # Eclipse: removed, not on the Eclipse roster
-            # TdfPatrolTeamLeader: [ 1, 1 ] # Eclipse: removed, not on the Eclipse roster
-            # TdfMedic: [ 2, 2 ] # Eclipse: removed, not on the Eclipse roster
-            # TdfEnforcer: [ 4, 4 ] # Eclipse: removed, not on the Eclipse roster
-            # TdfCadet: [ 1, 1 ] # Eclipse: removed, not on the Eclipse roster
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity

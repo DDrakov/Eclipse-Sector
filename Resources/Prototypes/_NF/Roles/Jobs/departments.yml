@@ -11,21 +11,6 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: department
-  id: Frontier
-  name: department-Frontier
-  description: department-NF-description
-  color: "#334E6D"
-  editorHidden: true # Eclipse: not on the Eclipse roster
-  weight: 50 # accounted for in jobs
-  roles:
-  - StationRepresentative
-  - StationTrafficController
-  # - SecurityGuard # Triad
-  - CCServiceWorker # nyano
-  # - NFJanitor Triad - combined with service worker
-  - MailCarrier # nyano
-
-- type: department
   id: Antag
   name: department-Antag
   description: department-NFAntag-description

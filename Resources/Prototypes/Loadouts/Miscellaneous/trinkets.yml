@@ -264,12 +264,12 @@
 
 - type: loadout
   id: TowelColorGreen
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 360000 # 100hr
+  effects: [] # Eclipse: requirement dropped, the Civilian department is deleted
+  # - !type:JobRequirementLoadoutEffect
+  #   requirement:
+  #     !type:DepartmentTimeRequirement
+  #     department: Civilian
+  #     time: 360000 # 100hr
   storage:
     back:
     - TowelColorGreen

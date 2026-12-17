@@ -43,10 +43,10 @@ namespace Content.IntegrationTests.Tests._Triad.HighCommand;
 [TestFixture]
 public sealed class HighCommandAccessTest
 {
-    private static readonly ProtoId<JobPrototype> ChiefEnforcer = "TdfChiefEnforcer";
+    private static readonly ProtoId<JobPrototype> ChiefEnforcer = "HeadOfSecurity"; // Eclipse: TDF jobs are deleted, any non-gated Command job works
     private static readonly ProtoId<DepartmentPrototype> CentralCommand = "CentralCommand";
     private static readonly ProtoId<DepartmentPrototype> Command = "Command";
-    private static readonly ProtoId<DepartmentPrototype> Cargo = "Cargo";
+    private static readonly ProtoId<DepartmentPrototype> Cargo = "Specific"; // Eclipse: Cargo now has jobs, Specific lists none
 
     /// <summary>
     /// Round-start assignment and the latejoin auto-pick never hand an admin-gated job to a player with no admin

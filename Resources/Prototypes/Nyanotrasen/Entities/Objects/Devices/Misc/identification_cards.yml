@@ -7,20 +7,6 @@
 
 - type: entity
   parent: IDCardStandard
-  id: MailCarrierIDCard
-  categories: [ HideSpawnMenu ] # Frontier
-  name: mail carrier ID card
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - sprite: _DV/Objects/Misc/id_cards.rsi
-      state: nyanomailcarrier
-  - type: PresetIdCard
-    job: MailCarrier
-
-- type: entity
-  parent: IDCardStandard
   id: PrisonerIDCard
   name: prisoner ID card
   components:
@@ -44,7 +30,7 @@
     - state: default
     - state: idintern-service
   - type: PresetIdCard
-    job: CCServiceWorker
+    # job: CCServiceWorker # Eclipse: removed, the CCServiceWorker job is deleted
 
 - type: entity
   parent: IDCardStandard
