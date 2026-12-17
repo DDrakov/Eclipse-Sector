@@ -1,18 +1,18 @@
 - type: font
   id: Default
-  path: /Fonts/NotoSans/NotoSans-Regular.ttf
+  path: /Fonts/IBMPlexSans/IBMPlexSans-Regular.ttf # Eclipse: was /Fonts/NotoSans/NotoSans-Regular.ttf
 
 - type: font
   id: DefaultItalic
-  path: /Fonts/NotoSans/NotoSans-Italic.ttf
+  path: /Fonts/IBMPlexSans/IBMPlexSans-Italic.ttf # Eclipse: was /Fonts/NotoSans/NotoSans-Italic.ttf
 
 - type: font
   id: DefaultBold
-  path: /Fonts/NotoSans/NotoSans-Bold.ttf
+  path: /Fonts/IBMPlexSans/IBMPlexSans-Bold.ttf # Eclipse: was /Fonts/NotoSans/NotoSans-Bold.ttf
 
 - type: font
   id: DefaultBoldItalic
-  path: /Fonts/NotoSans/NotoSans-BoldItalic.ttf
+  path: /Fonts/IBMPlexSans/IBMPlexSans-BoldItalic.ttf # Eclipse: was /Fonts/NotoSans/NotoSans-BoldItalic.ttf
 
 - type: font
   id: NotoSansDisplay
@@ -40,7 +40,7 @@
 
 - type: font
   id: Monospace
-  path: /EngineFonts/NotoSans/NotoSansMono-Regular.ttf
+  path: /Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf # Eclipse: was /EngineFonts/NotoSans/NotoSansMono-Regular.ttf (Robot Talk, [mono] text)
 
 - type: font
   id: Emoji
@@ -50,3 +50,16 @@
 - type: font
   id: Helvetica
   path: /Fonts/Helvetica/Helvetica-Bold.ttf
+
+# Eclipse: IBM Plex Mono, the UI face and the voice of synths and machines.
+- type: font
+  id: IBMPlexMono
+  path: /Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf
+
+- type: font
+  id: IBMPlexMonoItalic
+  path: /Fonts/IBMPlexMono/IBMPlexMono-Italic.ttf
+
+- type: font
+  id: IBMPlexMonoBold
+  path: /Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf

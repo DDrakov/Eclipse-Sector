@@ -3,8 +3,10 @@
 
 using Content.Server._Mono.Ships.Systems;
 using Content.Server.Administration.Logs;
+using Content.Server.Power.Components; // Eclipse
 using Content.Server.Shuttles.Systems;
 using Content.Shared._Mono.FireControl;
+using Content.Shared._Mono.ShipGuns; // Eclipse
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared._Mono.Ships.Components;
@@ -274,6 +276,10 @@ public sealed partial class FireControlSystem : EntitySystem
                 var (ammoCount, hasManualReload) = GetWeaponAmmunitionInfo(controllable);
                 controlled.AmmoCount = ammoCount;
                 controlled.HasManualReload = hasManualReload;
+                controlled.GunType = TryComp<ShipGunTypeComponent>(controllable, out var gunType) ? gunType.Type : null; // Eclipse
+                controlled.InfiniteAmmo = HasInfiniteAmmo(controllable); // Eclipse
+                FillBatteryInfo(controllable, ref controlled); // Eclipse
+                controlled.Unpowered = !_power.IsPowered(controllable); // Eclipse: same check CanFire uses
 
                 controllables.Add(controlled);
             }
@@ -285,9 +291,76 @@ public sealed partial class FireControlSystem : EntitySystem
         _ui.SetUiState(uid, FireControlConsoleUiKey.Key, state);
     }
 
-    /// <summary>
-    /// Gets ammo information for a weapon to determine if it has manual reload.
-    /// </summary>
+    /// <summary>Eclipse: fills in battery charge, shots left and charge state.</summary>
+    private void FillBatteryInfo(EntityUid weaponEntity, ref FireControllableEntry entry)
+    {
+        if (!TryComp<BatteryComponent>(weaponEntity, out var battery) || battery.MaxCharge <= 0f)
+            return;
+
+        entry.Charge = Math.Clamp(battery.CurrentCharge / battery.MaxCharge, 0f, 1f);
+
+        // BatteryAmmoProviderComponent is abstract and not registered, so TryComp on it throws: look up the concrete ones.
+        BatteryAmmoProviderComponent? batteryAmmo = null;
+        if (TryComp<ProjectileBatteryAmmoProviderComponent>(weaponEntity, out var projectileAmmo))
+            batteryAmmo = projectileAmmo;
+        else if (TryComp<HitscanBatteryAmmoProviderComponent>(weaponEntity, out var hitscanAmmo))
+            batteryAmmo = hitscanAmmo;
+
+        if (batteryAmmo != null && batteryAmmo.FireCost > 0f)
+        {
+            entry.AmmoCount = (int) (battery.CurrentCharge / batteryAmmo.FireCost);
+            entry.MaxAmmo = (int) (battery.MaxCharge / batteryAmmo.FireCost);
+        }
+
+        var full = battery.CurrentCharge >= battery.MaxCharge * 0.99f;
+
+        if (!TryComp<BatterySelfRechargerComponent>(weaponEntity, out var recharger) || !recharger.AutoRecharge)
+            entry.ChargeState = full ? GunChargeState.Full : GunChargeState.None;
+        else if (recharger.AutoRechargeRate < 0f) // SpaceArtillerySystem flips the rate negative when unpowered.
+            entry.ChargeState = GunChargeState.NoPower;
+        else if (full)
+            entry.ChargeState = GunChargeState.Full;
+        else if (recharger.AutoRechargePause && recharger.NextAutoRecharge > _timing.CurTime)
+            entry.ChargeState = GunChargeState.Cooldown;
+        else
+            entry.ChargeState = GunChargeState.Charging;
+    }
+
+    /// <summary>Eclipse: how often open consoles refresh.</summary>
+    private static readonly TimeSpan EclipseUiRefreshInterval = TimeSpan.FromSeconds(1);
+    private TimeSpan _eclipseNextUiRefresh;
+
+    private void EclipseRefreshOpenConsoles()
+    {
+        if (_timing.CurTime < _eclipseNextUiRefresh)
+            return;
+
+        _eclipseNextUiRefresh = _timing.CurTime + EclipseUiRefreshInterval;
+
+        var query = EntityQueryEnumerator<FireControlConsoleComponent>();
+        while (query.MoveNext(out var console, out var consoleComp))
+        {
+            if (_ui.IsUiOpen(console, FireControlConsoleUiKey.Key))
+                UpdateUi(console, consoleComp);
+        }
+    }
+
+    /// <summary>Eclipse: true if the gun never runs out of ammo.</summary>
+    private bool HasInfiniteAmmo(EntityUid weaponEntity)
+    {
+        if (TryComp<BallisticAmmoProviderComponent>(weaponEntity, out var ballistic))
+            return ballistic.InfiniteUnspawned;
+
+        if (HasComp<MagazineAmmoProviderComponent>(weaponEntity)
+            && GetMagazineEntity(weaponEntity) is { } magazine
+            && TryComp<BallisticAmmoProviderComponent>(magazine, out var magazineBallistic))
+        {
+            return magazineBallistic.InfiniteUnspawned;
+        }
+
+        return false;
+    }
+
     private (int? ammoCount, bool hasManualReload) GetWeaponAmmunitionInfo(EntityUid weaponEntity)
     {
         if (TryComp<BasicEntityAmmoProviderComponent>(weaponEntity, out var basicAmmo))

@@ -23,25 +23,26 @@ namespace Content.Client.Stylesheets
         // Goobstation - ZH text support start
         public static Font NotoStack(this IResourceCache resCache, string variation = "Regular", int size = 10, bool display = false)
         {
-            var ds = "";
-            var sv = variation.StartsWith("Bold", StringComparison.Ordinal) ? "Bold" : "Regular";
-
-            if (variation == "Mono-Regular")
+            // Eclipse: the UI font is IBM Plex Mono. Noto stays behind it as a fallback for symbols and CJK.
+            // Display (heading) text uses the SemiBold/Bold cuts instead of a separate display face.
+            var bold = variation.StartsWith("Bold", StringComparison.Ordinal);
+            var sv = bold ? "Bold" : "Regular";
+            var plex = variation switch
             {
-                ds = "Mono";
-                sv = "Regular";
-            }
-            else
-            {
-                ds = display ? "Display" : "";
-            }
+                "Italic" => "Italic",
+                "Mono-Regular" => "Regular",
+                _ when bold => "Bold",
+                _ when display => "SemiBold",
+                _ => "Regular",
+            };
 
             return resCache.GetFont
             (
                 // Ew, but ok
                 new[]
                 {
-                    $"/Fonts/NotoSans{ds}/NotoSans{ds}-{sv}.ttf",
+                    $"/Fonts/IBMPlexMono/IBMPlexMono-{plex}.ttf",
+                    $"/Fonts/NotoSans/NotoSans-{sv}.ttf",
                     $"/Fonts/NotoSans/NotoSansSymbols-{sv}.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
@@ -49,7 +50,7 @@ namespace Content.Client.Stylesheets
                 size
             );
         }
-        public static Font NotoStack2ElectricBoogaloo(this IResourceCache resCache, string path = "/Fonts/NotoSans/NotoSans-Regular.ttf", int size = 10)
+        public static Font NotoStack2ElectricBoogaloo(this IResourceCache resCache, string path = "/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf", int size = 10)
         {
             return resCache.GetFont
             (
@@ -251,10 +252,10 @@ namespace Content.Client.Stylesheets
             var notoSansBold16 = resCache.NotoStack(variation: "Bold", size: 16);
             var notoSansBold18 = resCache.NotoStack(variation: "Bold", size: 18);
             var notoSansBold20 = resCache.NotoStack(variation: "Bold", size: 20);
-            var notoSansMono = resCache.NotoStack2ElectricBoogaloo("/EngineFonts/NotoSans/NotoSansMono-Regular.ttf", size: 12); // Goobstation - ZH text support
-            var robotoMonoBold11 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 11);
-            var robotoMonoBold12 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 12);
-            var robotoMonoBold14 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 14);
+            var notoSansMono = resCache.NotoStack2ElectricBoogaloo("/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf", size: 12); // Goobstation - ZH text support
+            var robotoMonoBold11 = resCache.GetFont("/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf", size: 11);
+            var robotoMonoBold12 = resCache.GetFont("/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf", size: 12);
+            var robotoMonoBold14 = resCache.GetFont("/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf", size: 14);
             var windowHeaderTex = resCache.GetTexture("/Textures/Interface/Nano/window_header.png");
             var windowHeader = new StyleBoxTexture
             {

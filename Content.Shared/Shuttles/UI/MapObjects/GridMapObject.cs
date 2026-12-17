@@ -6,8 +6,6 @@ public record struct GridMapObject : IMapObject
 {
     public string Name { get; set; }
 
-    // Frontier: Service flags
-    public ServiceFlags ServiceFlags { get; set; }
     public bool HideButton { get; init; }
     public EntityUid Entity;
 }

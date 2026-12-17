@@ -21,7 +21,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private IResourceManager _resMan = default!;
 
-    private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml", "/triad_migration.yml" }; // Triad: custom migration file
+    private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml", "/triad_migration.yml", "/eclipse_migration.yml" }; // Eclipse: additional migration Triad: custom migration file
 
     public override void Initialize()
     {

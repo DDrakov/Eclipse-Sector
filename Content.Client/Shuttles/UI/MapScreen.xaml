@@ -1,122 +1,105 @@
+<!-- Eclipse: restyled to the Eclipse shuttle console mockup. The map fills and scales with its frame
+     (EclipseRadarFit); the sidebar is a fixed 340 px column. -->
 <controls:BoxContainer Visible="False"
        HorizontalExpand="True"
+       SeparationOverride="12"
        xmlns:controls="https://spacestation14.io"
-       xmlns:controls1="clr-namespace:Content.Client.UserInterface.Controls"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
        xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
+       xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets"
        xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
+    <!-- Map -->
+    <controls:PanelContainer HorizontalExpand="True" VerticalExpand="True">
+        <controls:PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull950}"
+                                   BorderColor="{x:Static eclipse:EclipsePalette.PhosphorBase}" BorderThickness="1"
+                                   ContentMarginLeftOverride="6" ContentMarginRightOverride="6"
+                                   ContentMarginTopOverride="6" ContentMarginBottomOverride="6"/>
+        </controls:PanelContainer.PanelOverride>
+        <controls:LayoutContainer Name="RadarBox" HorizontalExpand="True" VerticalExpand="True"
+                                  InheritChildMeasure="False" RectClipContent="True">
             <ui:ShuttleMapControl Name="MapRadar"
-                             MouseFilter="Stop"
-                             Margin="5 4 10 5"
-                             HorizontalExpand="True"
-                             VerticalExpand="True"
-                             VerticalAlignment="Stretch"/>
-            <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                <controls:PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#525252" BackgroundColor="#3d474d"/>
-                </controls:PanelContainer.PanelOverride>
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2 2 2">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-                    </controls:PanelContainer.PanelOverride>
-            <controls:BoxContainer Name="RightDisplayMap"
-                          VerticalAlignment="Top"
-                          HorizontalAlignment="Center"
-                          MinWidth="256"
-                          MaxWidth="256"
-                          Margin="5 5 5 5"
-                          Orientation="Vertical"
-                          VerticalExpand="True">
-                <controls1:StripeBack
-                    MinSize="48 48">
-                    <controls:Label Name="MapDisplayLabel" Text="{controls:Loc 'shuttle-console-ftl-label'}"
-                                    VerticalExpand="True"
-                                    HorizontalAlignment="Center"/>
-                </controls1:StripeBack>
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-                    </controls:PanelContainer.PanelOverride>
-                    <controls:BoxContainer Orientation="Vertical"
-                                           Margin="2 2 2 2">
+                                  EclipseTheme="True"
+                                  MouseFilter="Stop"/>
+        </controls:LayoutContainer>
+    </controls:PanelContainer>
+
+    <!-- Sidebar -->
+    <controls:BoxContainer Name="RightDisplayMap"
+                           Orientation="Vertical"
+                           MinWidth="340"
+                           MaxWidth="340"
+                           VerticalExpand="True"
+                           SeparationOverride="8">
+        <!-- FTL status -->
+        <controls:Label Name="MapDisplayLabel" Text="{controls:Loc 'shuttle-console-ftl-label'}"
+                        FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}"/>
+        <controls:PanelContainer>
+            <controls:PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull600}"
+                                       BorderColor="{x:Static eclipse:EclipsePalette.PhosphorBase}" BorderThickness="1"
+                                       ContentMarginLeftOverride="10" ContentMarginRightOverride="10"
+                                       ContentMarginTopOverride="8" ContentMarginBottomOverride="10"/>
+            </controls:PanelContainer.PanelOverride>
+            <controls:BoxContainer Orientation="Vertical" SeparationOverride="8">
                 <controls:Label Name="MapFTLState"
                                 Text="{controls:Loc 'shuttle-console-ftl-state-Available'}"
-                                VerticalAlignment="Stretch"
+                                FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorHot}"
                                 HorizontalAlignment="Center"/>
-                <controls1:StripeBack
-                    Margin="5 5 5 5"
-                    HorizontalExpand="False"
-                    VerticalExpand="False">
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2 2 2">
+                <controls:PanelContainer>
                     <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#151515" BackgroundColor="#050505"/>
+                        <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}"
+                                               BorderColor="{x:Static eclipse:EclipsePalette.PhosphorDim}" BorderThickness="1"
+                                               ContentMarginLeftOverride="2" ContentMarginRightOverride="2"
+                                               ContentMarginTopOverride="2" ContentMarginBottomOverride="2"/>
                     </controls:PanelContainer.PanelOverride>
-                <controls:ProgressBar Name="FTLBar" HorizontalExpand="True"
-                                      Margin="5"
-                                      MinValue="0.0"
-                                      MaxValue="1.0"
-                                      Value="1.0"/>
-                </controls:PanelContainer>
-                </controls1:StripeBack>
-                    </controls:BoxContainer>
-                </controls:PanelContainer>
-                <controls:BoxContainer Orientation="Vertical">
-                <!-- Normal buttons -->
-                <controls1:StripeBack MinSize="48 48">
-                    <controls:Label Name="SettingsLabel" Text="{controls:Loc 'shuttle-console-map-settings'}"
-                           HorizontalAlignment="Center"/>
-                </controls1:StripeBack>
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-                    </controls:PanelContainer.PanelOverride>
-                    <controls:BoxContainer Orientation="Vertical"
-                                           Margin="2 2 2 2">
-                <controls:Button Name="MapBeaconsButton"
-                                 Text="{controls:Loc 'shuttle-console-map-beacons'}"
-                                 TextAlign="Center"
-                                 StyleClasses="ButtonSquare"
-                                 ToggleMode="True"
-                                 Pressed="True"/>
-                <controls:Button Name="MapFTLButton"
-                                 ToggleMode="True"
-                                 Text="{controls:Loc 'shuttle-console-ftl-button'}"
-                                 TextAlign="Center"
-                                 StyleClasses="ButtonSquare"/>
-                <!-- Mono - Autopilot -->
-                <controls:Button Name="MapAutopilotButton"
-                                 ToggleMode="True"
-                                 Text="{controls:Loc 'shuttle-console-autopilot-button'}"
-                                 TextAlign="Center"
-                                 StyleClasses="ButtonSquare"/>
-                <controls:Button Name="MapRebuildButton"
-                        Text="{controls:Loc 'shuttle-console-map-rebuild'}"
-                        TextAlign="Center"
-                        StyleClasses="ButtonSquare"/>
-                    </controls:BoxContainer>
-                </controls:PanelContainer>
-                <!-- Map objects -->
-                <controls1:StripeBack MinSize="48 48">
-                    <controls:Label Name="HyperspaceLabel" Text="{controls:Loc 'shuttle-console-map-objects'}"
-                           HorizontalAlignment="Center"/>
-                </controls1:StripeBack>
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
-                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
-                    </controls:PanelContainer.PanelOverride>
-                    <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2 2 2">
-                        <controls:PanelContainer.PanelOverride>
-                            <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#151515" BackgroundColor="#050505"/>
-                        </controls:PanelContainer.PanelOverride>
-                <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False"
-                                 ReturnMeasure="True">
-                    <controls:BoxContainer Name="HyperspaceDestinations"
-                                  Orientation="Vertical"
-                                  VerticalExpand="True"/>
-                </controls:ScrollContainer>
-                </controls:PanelContainer>
+                    <controls:ProgressBar Name="FTLBar" HorizontalExpand="True"
+                                          MinHeight="14"
+                                          MinValue="0.0"
+                                          MaxValue="1.0"
+                                          Value="1.0"/>
                 </controls:PanelContainer>
             </controls:BoxContainer>
-        </controls:BoxContainer>
-            </controls:PanelContainer>
-            </controls:PanelContainer>
+        </controls:PanelContainer>
+
+        <!-- Settings -->
+        <controls:Label Name="SettingsLabel" Text="{controls:Loc 'shuttle-console-map-settings'}"
+                        FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}" Margin="0 4 0 0"/>
+        <controls:GridContainer Columns="2" HSeparationOverride="6" VSeparationOverride="6">
+            <controls:Button Name="MapBeaconsButton"
+                             Text="{controls:Loc 'shuttle-console-map-beacons'}"
+                             ToggleMode="True"
+                             Pressed="True"
+                             HorizontalExpand="True" MinHeight="30" ClipText="True"/>
+            <controls:Button Name="MapFTLButton"
+                             ToggleMode="True"
+                             Text="{controls:Loc 'shuttle-console-ftl-button'}"
+                             HorizontalExpand="True" MinHeight="30" ClipText="True"/>
+            <!-- Mono - Autopilot -->
+            <controls:Button Name="MapAutopilotButton"
+                             ToggleMode="True"
+                             Text="{controls:Loc 'shuttle-console-autopilot-button'}"
+                             HorizontalExpand="True" MinHeight="30" ClipText="True"/>
+            <controls:Button Name="MapRebuildButton"
+                             Text="{controls:Loc 'shuttle-console-map-rebuild'}"
+                             HorizontalExpand="True" MinHeight="30" ClipText="True"/>
+        </controls:GridContainer>
+
+        <!-- Map objects -->
+        <controls:Label Name="HyperspaceLabel" Text="{controls:Loc 'shuttle-console-map-objects'}"
+                        FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}" Margin="0 4 0 0"/>
+        <controls:PanelContainer VerticalExpand="True">
+            <controls:PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}"
+                                       BorderColor="{x:Static eclipse:EclipsePalette.PhosphorTrace}" BorderThickness="1"
+                                       ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
+                                       ContentMarginTopOverride="4" ContentMarginBottomOverride="4"/>
+            </controls:PanelContainer.PanelOverride>
+            <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <controls:BoxContainer Name="HyperspaceDestinations"
+                                       Orientation="Vertical"
+                                       HorizontalExpand="True"/>
+            </controls:ScrollContainer>
+        </controls:PanelContainer>
+    </controls:BoxContainer>
 </controls:BoxContainer>

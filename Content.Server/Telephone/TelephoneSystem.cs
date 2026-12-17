@@ -354,7 +354,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
 
         var wrappedMessage = Loc.GetString(speech.Bold ? "chat-telephone-message-wrap-bold" : "chat-telephone-message-wrap",
             ("color", Color.White),
-            ("fontType", speech.FontId),
+            ("fontType", _chat.GetSpeechFontId(messageSource, speech)), // Eclipse: speaker font
             ("fontSize", speech.FontSize),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("name", name),

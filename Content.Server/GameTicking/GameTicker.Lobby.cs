@@ -107,7 +107,10 @@ namespace Content.Server.GameTicking
 
         private TickerLobbyInfoEvent GetInfoMsg()
         {
-            return new (GetInfoText());
+            // Eclipse: also send the game mode title for the lobby shift information panel.
+            var preset = CurrentPreset ?? Preset;
+            var gmTitle = preset == null ? string.Empty : Loc.GetString(preset.ModeTitle);
+            return new (GetInfoText(), gmTitle);
         }
 
         private void UpdateLateJoinStatus()

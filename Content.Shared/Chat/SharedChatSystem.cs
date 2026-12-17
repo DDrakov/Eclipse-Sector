@@ -94,6 +94,33 @@ public abstract partial class SharedChatSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Eclipse: picks the font for a speaker's words: language font, then speaker font, then verb font.
+    /// </summary>
+    public string GetSpeechFontId(EntityUid source, SpeechVerbPrototype verb, string? languageFontId = null, SpeechComponent? speech = null)
+    {
+        if (languageFontId != null)
+            return languageFontId;
+
+        if (!Resolve(source, ref speech, false))
+            return verb.FontId;
+
+        if (speech.FontId != null)
+            return speech.FontId;
+
+        if (verb.FontId == DefaultSpeechVerbFontId
+            && verb.ID != speech.SpeechVerb.Id
+            && _prototypeManager.TryIndex(speech.SpeechVerb, out var usualVerb))
+        {
+            return usualVerb.FontId;
+        }
+
+        return verb.FontId;
+    }
+
+    /// <summary>Eclipse: the default speech verb font.</summary>
+    public const string DefaultSpeechVerbFontId = "Default";
+
+    /// <summary>
     ///     Attempts to find an applicable <see cref="SpeechVerbPrototype"/> for a speaking entity's message.
     ///     If one is not found, returns <see cref="DefaultSpeechVerb"/>.
     /// </summary>

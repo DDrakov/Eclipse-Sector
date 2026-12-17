@@ -28,6 +28,13 @@ namespace Content.Shared.Speech
         public ProtoId<SpeechVerbPrototype> SpeechVerb = "Default";
 
         /// <summary>
+        ///     Eclipse: this speaker's font. Unset for organics (Plex Sans), <c>IBMPlexMono</c> for synths.
+        /// </summary>
+        [ViewVariables(VVAccess.ReadWrite)]
+        [DataField]
+        public string? FontId;
+
+        /// <summary>
         ///     What emotes allowed to use event if emote <see cref="EmotePrototype.Available"/> is false
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]

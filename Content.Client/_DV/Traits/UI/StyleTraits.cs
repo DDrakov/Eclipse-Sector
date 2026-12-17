@@ -1,4 +1,6 @@
+using System.Collections.Generic; // Eclipse
 using System.Linq;
+using Content.Client._Eclipse.Stylesheets; // Eclipse
 using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
@@ -14,8 +16,36 @@ public sealed class StyleTraits : StyleBase
 {
     public StyleTraits(IResourceCache resCache, Stylesheet baseStyle) : base(resCache)
     {
-        Stylesheet = new Stylesheet(baseStyle.Rules.Concat(GetRules(resCache)).ToArray());
+        Stylesheet = new Stylesheet(baseStyle.Rules.Concat(GetRules(resCache)).Concat(EclipseOverrides()).ToArray());
     }
+
+    // Eclipse: the base sheet styles every button per state (class + pseudo-class), which outranks the
+    // class-only rules below. Repeat the transparent boxes per state so the row/header click areas stay invisible.
+    private static IEnumerable<StyleRule> EclipseOverrides()
+    {
+        var states = new[]
+        {
+            ContainerButton.StylePseudoClassNormal,
+            ContainerButton.StylePseudoClassHover,
+            ContainerButton.StylePseudoClassPressed,
+            ContainerButton.StylePseudoClassDisabled,
+        };
+        var empty = new StyleBoxEmpty();
+        var header = new StyleBoxFlat { BackgroundColor = Color.Transparent };
+        header.SetContentMarginOverride(StyleBox.Margin.All, 0);
+
+        foreach (var state in states)
+        {
+            yield return Element<ContainerButton>()
+                .Class(ContainerButton.StyleClassButton).Class("TraitsEntryClickArea").Pseudo(state)
+                .Prop(ContainerButton.StylePropertyStyleBox, empty);
+
+            yield return Element<ContainerButton>()
+                .Class(ContainerButton.StyleClassButton).Class("TraitsCategoryHeaderButton").Pseudo(state)
+                .Prop(ContainerButton.StylePropertyStyleBox, header);
+        }
+    }
+    // End Eclipse
 
     public override Stylesheet Stylesheet { get; }
 
@@ -23,17 +53,20 @@ public sealed class StyleTraits : StyleBase
     {
         // Color palette
         // sorry but the default ColorPalette just sucks in terms of ligher/darker colors
-        var bgDark = Color.FromHex("#1a1a22");
-        var bgMedium = Color.FromHex("#22222a");
-        var bgLight = Color.FromHex("#2a2a35");
-        var bgLighter = Color.FromHex("#32323e");
-        var textPrimary = Color.FromHex("#e0e0e0");
-        var textSecondary = Color.FromHex("#a0a0a0");
-        var textMuted = Color.FromHex("#707070");
-        var accentGreen = Color.FromHex("#4ade80");
-        var accentYellow = Color.FromHex("#fbbf24");
-        var accentRed = Color.FromHex("#f87171");
-        var accentBlue = Color.FromHex("#60a5fa");
+        // Eclipse: retro console palette instead of the DV blue-greys.
+        var bgDark = EclipsePalette.Hull950;
+        var bgMedium = EclipsePalette.Hull900;
+        var bgLight = EclipsePalette.Hull700;
+        var bgLighter = EclipsePalette.PhosphorTrace; // used for borders/rules
+        var textPrimary = EclipsePalette.Aluminium50;
+        var textSecondary = EclipsePalette.Aluminium200;
+        var textMuted = EclipsePalette.Aluminium600;
+        var textHeading = EclipsePalette.PhosphorHot;
+        var accentGreen = EclipsePalette.SafeInk;
+        var accentYellow = EclipsePalette.PhosphorBase;
+        var accentRed = EclipsePalette.DangerInk;
+        var accentBlue = EclipsePalette.PhosphorHot; // stat readouts
+        // End Eclipse
 
         // StyleBoxes
         var headerPanelBox = new StyleBoxFlat
@@ -50,6 +83,8 @@ public sealed class StyleTraits : StyleBase
         var searchInputBox = new StyleBoxFlat
         {
             BackgroundColor = bgDark,
+            BorderColor = bgLighter, // Eclipse
+            BorderThickness = new Thickness(1), // Eclipse
             ContentMarginLeftOverride = 8,
             ContentMarginRightOverride = 8
         };
@@ -61,20 +96,26 @@ public sealed class StyleTraits : StyleBase
             BorderThickness = new Thickness(0, 1, 0, 0)
         };
 
-        var categoryHeaderBox = new StyleBoxFlat { BackgroundColor = bgLight };
+        var categoryHeaderBox = new StyleBoxFlat { BackgroundColor = EclipsePalette.Hull600 }; // Eclipse
         categoryHeaderBox.SetContentMarginOverride(StyleBox.Margin.All, 0);
 
         var categoryHeaderButtonBox = new StyleBoxFlat { BackgroundColor = Color.Transparent };
         categoryHeaderButtonBox.SetContentMarginOverride(StyleBox.Margin.All, 0);
 
-        var categoryContentBox = new StyleBoxFlat { BackgroundColor = bgMedium };
+        // Eclipse: bordered group, like the job departments.
+        var categoryContentBox = new StyleBoxFlat
+        {
+            BackgroundColor = EclipsePalette.Hull800,
+            BorderColor = bgLighter,
+            BorderThickness = new Thickness(1, 0, 1, 1),
+        };
 
         var categoryAccentBox = new StyleBoxFlat { BackgroundColor = accentBlue };
 
         var entryPanelBox = new StyleBoxFlat
         {
             BackgroundColor = bgLight,
-            BorderColor = bgLighter,
+            BorderColor = EclipsePalette.Hull500, // Eclipse: quieter than the Trace rules so selection stands out
             BorderThickness = new Thickness(1)
         };
         entryPanelBox.SetContentMarginOverride(StyleBox.Margin.All, 0);
@@ -83,8 +124,8 @@ public sealed class StyleTraits : StyleBase
         // "this is on" signal that the dropped checkbox used to.
         var entrySelectedBox = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#2f5a3f"),
-            BorderColor = accentGreen,
+            BackgroundColor = EclipsePalette.PhosphorWash, // Eclipse: selected = Phosphor, like every other selection
+            BorderColor = EclipsePalette.PhosphorBase,
             BorderThickness = new Thickness(1, 1, 1, 1)
         };
         entrySelectedBox.SetContentMarginOverride(StyleBox.Margin.All, 0);
@@ -93,7 +134,7 @@ public sealed class StyleTraits : StyleBase
         // player can tell "I can never pick this" from "I can't pick this right now".
         var entryRuleBlockedBox = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#5a2f2f"),
+            BackgroundColor = EclipsePalette.DangerDisabled, // Eclipse
             BorderColor = accentRed,
             BorderThickness = new Thickness(1)
         };
@@ -101,8 +142,8 @@ public sealed class StyleTraits : StyleBase
 
         var entryDisabledBox = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#1a1a22"),
-            BorderColor = Color.FromHex("#2a2a2a"),
+            BackgroundColor = EclipsePalette.Hull900, // Eclipse
+            BorderColor = EclipsePalette.Hull600,
             BorderThickness = new Thickness(1)
         };
         entryDisabledBox.SetContentMarginOverride(StyleBox.Margin.All, 0);
@@ -121,7 +162,7 @@ public sealed class StyleTraits : StyleBase
 
         var fontPaths = new[]
         {
-            "/Fonts/NotoSans/NotoSans-Regular.ttf",
+            "/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf"
         };
@@ -129,7 +170,7 @@ public sealed class StyleTraits : StyleBase
         // Triad: bold variant for the category headings and trait names.
         var boldFontPaths = new[]
         {
-            "/Fonts/NotoSans/NotoSans-Bold.ttf",
+            "/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf",
             "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
             "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf"
         };
@@ -151,7 +192,7 @@ public sealed class StyleTraits : StyleBase
             Element<Label>()
                 .Class("TraitsTitleLabel")
                 .Prop(Label.StylePropertyFont, notoSans14)
-                .Prop(Label.StylePropertyFontColor, textPrimary),
+                .Prop(Label.StylePropertyFontColor, textHeading), // Eclipse
 
             Element<Label>()
                 .Class("TraitsSubtitleLabel")
@@ -224,7 +265,7 @@ public sealed class StyleTraits : StyleBase
             Element<Label>()
                 .Class("TraitsCategoryNameLabel")
                 .Prop(Label.StylePropertyFont, notoSansBold12)
-                .Prop(Label.StylePropertyFontColor, textPrimary),
+                .Prop(Label.StylePropertyFontColor, textHeading), // Eclipse
 
             Element<Label>()
                 .Class("TraitsCategoryStatsLabel")

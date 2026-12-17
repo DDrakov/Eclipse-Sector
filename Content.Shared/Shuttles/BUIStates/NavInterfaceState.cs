@@ -44,10 +44,6 @@ public sealed class NavInterfaceState
     /// </summary>
     public bool HideCoords = false;
 
-    /// <summary>
-    /// Service Flags
-    /// </summary>
-    public ServiceFlags ServiceFlags { get; set; } // Frontier
     // End Frontier fields
 
     public NavInterfaceState(
@@ -56,7 +52,6 @@ public sealed class NavInterfaceState
         Angle? angle,
         Dictionary<NetEntity, List<DockingPortState>> docks,
         InertiaDampeningMode dampeningMode, // Frontier: add dampeningMode
-        ServiceFlags serviceFlags, // Frontier
         Dictionary<string, string>? networkPortNames = null)
     {
         MaxRange = maxRange;
@@ -64,7 +59,6 @@ public sealed class NavInterfaceState
         Angle = angle;
         Docks = docks;
         DampeningMode = dampeningMode; // Frontier
-        ServiceFlags = serviceFlags; // Frontier
         NetworkPortNames = networkPortNames ?? new Dictionary<string, string>();
     }
 }

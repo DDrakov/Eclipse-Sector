@@ -1,0 +1,11 @@
+eclipse-character-editor-title = Character Customization
+eclipse-character-editor-randomize-name = Randomize Name
+eclipse-character-editor-section-profile = Profile
+eclipse-character-editor-section-description = Description
+eclipse-character-editor-section-skin = Skin Color
+eclipse-character-editor-section-eyes = Eye Color
+eclipse-character-editor-section-markings = Markings
+eclipse-character-editor-details-tab = Details
+eclipse-character-editor-section-description-hint = What other people see when they examine your character.
+eclipse-character-editor-section-markings-hint = Tattoos, scars, patterns and other body markings.
+eclipse-character-editor-factions-tab = Factions

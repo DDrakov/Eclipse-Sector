@@ -82,8 +82,24 @@ public partial class MapGridControl : LayoutContainer
     protected Vector2 MidPointVector => new Vector2(MidPoint, MidPoint);
 
     protected int MidPoint => SizeFull / 2;
-    protected int SizeFull => (int)((UIDisplayRadius + MinimapMargin) * 2 * UIScale);
-    protected int ScaledMinimapRadius => (int)(UIDisplayRadius * UIScale);
+    protected int SizeFull => _fitSize is { } fit ? (int)(fit * UIScale) : (int)((UIDisplayRadius + MinimapMargin) * 2 * UIScale); // Eclipse: fit size
+    protected int ScaledMinimapRadius => _fitSize is { } fit ? (int)((fit / 2f - MinimapMargin) * UIScale) : (int)(UIDisplayRadius * UIScale); // Eclipse: fit size
+
+    // Eclipse start: fit-to-box size (null = default 648px).
+    private float? _fitSize;
+
+    /// <summary>Eclipse: resize the radar to a square of this size.</summary>
+    public void SetFitSize(float size)
+    {
+        var fit = MathF.Max(64f, MathF.Floor(size));
+        _fitSize = fit;
+        SetSize = new Vector2(fit, fit);
+        MinSize = new Vector2(fit, fit); // lets radars with a fixed MinSize shrink
+    }
+
+    /// <summary>Eclipse: radar background colour.</summary>
+    protected virtual Color BackgroundColor => BackingColor;
+    // Eclipse end
     protected float MinimapScale => WorldRange != 0 ? ScaledMinimapRadius / WorldRange : 0f;
 
     public event Action<float>? WorldRangeChanged;
@@ -106,7 +122,7 @@ public partial class MapGridControl : LayoutContainer
         ActualRadarRange = range;
 
         var cache = IoCManager.Resolve<IResourceCache>();
-        _largerFont = new VectorFont(cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSans-Regular.ttf"), 16);
+        _largerFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf"), 16);
 
         _circleMaskShader = PrototypeManager.Index<ShaderPrototype>("CircleAlphaMask").InstanceUnique(); // Mono
     }
@@ -233,7 +249,7 @@ public partial class MapGridControl : LayoutContainer
 
     protected void DrawBacking(DrawingHandleScreen handle)
     {
-        var backing = BackingColor;
+        var backing = BackgroundColor; // Eclipse: overridable
         handle.DrawRect(PixelSizeBox, backing);
     }
 

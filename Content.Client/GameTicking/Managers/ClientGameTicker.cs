@@ -30,6 +30,7 @@ namespace Content.Client.GameTicking.Managers
         [ViewVariables] public string? LobbyBackground { get; private set; }
         [ViewVariables] public bool DisallowedLateJoin { get; private set; }
         [ViewVariables] public string? ServerInfoBlob { get; private set; }
+        [ViewVariables] public string GameModeTitle { get; private set; } = string.Empty; // Eclipse
         [ViewVariables] public TimeSpan StartTime { get; private set; }
         [ViewVariables] public new bool Paused { get; private set; }
 
@@ -127,6 +128,7 @@ namespace Content.Client.GameTicking.Managers
         private void LobbyInfo(TickerLobbyInfoEvent message)
         {
             ServerInfoBlob = message.TextBlob;
+            GameModeTitle = message.GameModeTitle; // Eclipse
 
             InfoBlobUpdated?.Invoke();
         }
