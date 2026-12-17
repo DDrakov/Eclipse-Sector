@@ -23,6 +23,7 @@ public sealed partial class ShipPreviewSceneSystem
         new("/nf_migration.yml"),
         new("/mono_migration.yml"),
         new("/triad_migration.yml"),
+        new("/eclipse_migration.yml"),
     };
 
     private Dictionary<string, string>? _renamedPrototypes;
