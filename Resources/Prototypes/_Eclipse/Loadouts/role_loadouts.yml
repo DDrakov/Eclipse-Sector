@@ -14,3 +14,18 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
+
+- type: roleLoadout
+  id: JobHelmsman
+  groups:
+  - HelmsmanHead
+  - HelmsmanNeck
+  - HelmsmanJumpsuit
+  - HelmsmanBackpack
+  - HelmsmanOuterClothing
+  - HelmsmanShoes
+  - HelmsmanGloves
+  - HelmsmanGlasses
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool

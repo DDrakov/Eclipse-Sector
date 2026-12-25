@@ -14,3 +14,61 @@
   - ArmorVestSlim
   - RegularLabCoat
   - MedicalDoctorWintercoat
+
+# Placeholder using the pilot clothing until new clothing exists.
+- type: loadoutGroup
+  id: HelmsmanHead
+  name: loadout-group-helmsman-head
+  minLimit: 0
+  loadouts:
+  - PilotClothingHeadHatPilot
+
+- type: loadoutGroup
+  id: HelmsmanNeck
+  name: loadout-group-helmsman-neck
+  minLimit: 0
+  loadouts:
+  - PilotClothingNeckScarfPilot
+
+- type: loadoutGroup
+  id: HelmsmanJumpsuit
+  name: loadout-group-helmsman-jumpsuit
+  loadouts:
+  - PilotClothingUniformJumpsuitMilitaryPilot
+  - PilotClothingUniformJumpsuitPilot
+
+- type: loadoutGroup
+  id: HelmsmanBackpack
+  name: loadout-group-helmsman-backpack
+  loadouts:
+  - PilotClothingBackpackPilot
+  - PilotClothingBackpackDuffelPilot
+  - PilotClothingBackpackSatchelPilot
+  - PilotClothingBackpackMessengerPilot
+
+- type: loadoutGroup
+  id: HelmsmanOuterClothing
+  name: loadout-group-helmsman-outerclothing
+  minLimit: 0
+  loadouts:
+  - PilotClothingOuterCoatBomber
+
+- type: loadoutGroup
+  id: HelmsmanShoes
+  name: loadout-group-helmsman-shoes
+  loadouts:
+  - PilotClothingShoesBootsPilot
+
+- type: loadoutGroup
+  id: HelmsmanGloves
+  name: loadout-group-helmsman-gloves
+  minLimit: 0
+  loadouts:
+  - PilotClothingHandsGlovesPilot
+
+- type: loadoutGroup
+  id: HelmsmanGlasses
+  name: loadout-group-helmsman-glasses
+  minLimit: 0
+  loadouts:
+  - PilotClothingEyesGlassesPilot

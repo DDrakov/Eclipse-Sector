@@ -91,7 +91,6 @@ JobHeadOfSecurity = TSFMC Colonel
 JobJanitor = Janitor
 JobLawyer = Lawyer
 JobLibrarian = Librarian
-JobMedicalDoctor = Medical doctor
 JobMedicalIntern = Medical intern
 JobMime = Mime
 JobMusician = Musician
@@ -103,7 +102,6 @@ JobQuartermaster = Quartermaster
 JobReporter = Reporter
 JobResearchAssistant = Research Assistant
 JobResearchDirector = Research Director
-JobSalvageSpecialist = Salvage Specialist
 JobScientist = Scientist
 # Frontier: Security Cadet<Cadet
 JobSecurityCadet = Cadet
@@ -111,8 +109,6 @@ JobSecurityCadet = Cadet
 JobSecurityOfficer = TSFMC Corporal
 JobServiceWorker = Service Worker
 JobStationAi = Station AI
-JobStationEngineer = Station Engineer
-JobTechnicalAssistant = Technical Assistant
 JobVisitor = Visitor
 # Mono: Warden<TSFMC Captain
 JobWarden = TSFMC Captain

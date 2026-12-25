@@ -857,7 +857,6 @@
   loadouts:
   - ContractorClearNFPDA
   - ContractorSalvagePDA
-  - PilotPDA
   - ContractorResearchAssistantPDA
   - ContractorCargoPDA
   - ContractorMedicalInternPDA

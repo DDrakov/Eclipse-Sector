@@ -48,24 +48,6 @@
     state: pda-mercenary
 
 - type: entity
-  parent: BasePDA
-  id: PilotPDA
-  name: pilot PDA
-  description: This PDA smells like thruster exhaust fumes.
-  components:
-  - type: Pda
-    id: PilotIDCard
-  - type: Appearance
-    appearanceDataInit:
-      enum.PdaVisuals.PdaType:
-        !type:String
-        pda-tourist
-  - type: PdaBorderColor
-    borderColor: "#3b3b3b"
-  - type: Icon
-    state: pda-tourist
-
-- type: entity
   parent: BaseSecurityPDA
   id: StcPDA
   name: station traffic controller PDA

@@ -5,7 +5,6 @@ job-name-cadet-nf = TSFMC Private
 job-name-deputy = TSFMC Marine
 job-name-nf-detective = Detective
 job-name-ertmailcarrier = ERT Mail Carrier
-job-name-pilot = Pilot
 job-name-pdv-infiltrator = PDV Spasaka
 job-name-pirate = PDV Rahkshan
 job-name-pirate-captain = PDV Grand Vizier
@@ -20,7 +19,6 @@ job-title-ert-mail-carrier = ERT Mail Carrier
 
 # Role timers - Make these alphabetical or I cut you
 JobERTMailCarrier = ERT Mail Carrier
-JobPilot = Pilot
 JobPDVInfiltrator = PDV Spasaka
 JobPirate = PDV Rakhshan
 JobPirateCaptain = PDV Grand Vizier

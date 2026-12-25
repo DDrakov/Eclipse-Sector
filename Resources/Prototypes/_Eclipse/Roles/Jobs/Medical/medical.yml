@@ -7,7 +7,7 @@
   - !type:OverallPlaytimeRequirement
     time: 36000 # 10 hrs
   startingGear: CombatMedicGear
-  icon: "JobIconBrigmedic"
+  icon: "JobIconBrigmedic" # Placeholder, borrowed brigmedic icon
   supervisors: job-supervisors-doc
   canBeAntag: false
   access:

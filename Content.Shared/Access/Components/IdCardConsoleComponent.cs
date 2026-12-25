@@ -48,14 +48,14 @@ public sealed partial class IdCardConsoleComponent : Component
         "Armory",
         "Atmospherics", // Triad, restored this
         "TdfLieutenant", // Triad
-        //"Bar",
+        "Bar", // Eclipse: ship crew access
         "Brig",
         "Detective",
         "Captain",
-        //"Cargo",
-        //"Chapel",
-        //"Chemistry",
-        //"ChiefEngineer",
+        "Cargo", // Eclipse start: ship crew access
+        "Chapel"
+        "Chemistry",
+        "ChiefEngineer", // Eclipse end
         "ChiefMedicalOfficer", // Triad - DoC access
         "Command",
         //"Cryogenics",
@@ -63,21 +63,24 @@ public sealed partial class IdCardConsoleComponent : Component
         "External", // Triad - needed so ID card consoles don't remove this access from player IDs
         "Frontier", // Frontier
         "HeadOfPersonnel",
+        "HeadOfSecurity", // Eclipse: ship crew access
+        "Helm", // Eclipse
         "TdfChiefEnforcer", // Triad
-        //"Hydroponics",
+        "Hydroponics", // Eclipse: ship crew access
         "Janitor",
-        //"Kitchen",
+        "Kitchen", // Eclipse: ship crew access
         "Mail", // Frontier
         "Civilian", // Triad
-        //"Quartermaster",
-        //"Research",
+        "Quartermaster", // Eclipse: ship crew access
+        "Research", // Eclipse: ship crew access
         "Lawyer",
+        "Library", // Eclipse
         "Maintenance", // Triad - needed so ID card consoles don't remove this access from player IDs
         "Medical", // Frontier
         //"Quartermaster",
         //"Research",
-        //"ResearchDirector",
-        //"Salvage",
+        "ResearchDirector", // Eclipse: ship crew access
+        "Salvage", // Eclipse: ship crew access
         "Security",
         "TdfPatrolTeamLeader", // Triad
         "TdfPermitControl", // Triad

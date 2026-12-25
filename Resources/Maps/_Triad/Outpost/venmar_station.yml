@@ -89514,7 +89514,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.5,2.5
-- proto: SpawnPointPilot
+- proto: SpawnPointHelmsman
   entities:
   - uid: 11224
     components:

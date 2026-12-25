@@ -342,12 +342,6 @@
 
 - type: loadout
   id: TowelColorGray
-  effects:
-  - !type:JobRequirementLoadoutEffect
-    requirement:
-      !type:RoleTimeRequirement
-      role: JobPassenger
-      time: 360000 # 100hr
   storage:
     back:
     - TowelColorGray

@@ -36,12 +36,15 @@
       - External
       - Frontier # Frontier
       - HeadOfPersonnel
+      - HeadOfSecurity # Eclipse
+      - Helm # Eclipse
       - TdfChiefEnforcer # Triad
       - TdfPermitControl # Triad
       - Hydroponics
       - Janitor
       - Kitchen
       - Lawyer
+      - Library # Eclipse
       - Mail # Frontier
       - Maintenance
       - Medical
@@ -113,6 +116,8 @@
     - External
     - Frontier # Frontier
     - HeadOfPersonnel
+    - HeadOfSecurity # Eclipse
+    - Helm # Eclipse
     - TdfLieutenant # Triad
     - TdfPatrolTeamLeader # Triad
     - TdfChiefEnforcer # Triad
@@ -120,6 +125,7 @@
     - Janitor
     - Kitchen
     - Lawyer
+    - Library # Eclipse
     - Mail # Frontier
     - Maintenance
     - Medical

@@ -33,21 +33,6 @@
 
 - type: entity
   parent: IDCardStandard
-  id: PilotIDCard
-  name: pilot ID card
-  components:
-  - type: PresetIdCard
-    job: Pilot
-  - type: Sprite
-    sprite: _NF/Objects/Misc/id_cards.rsi
-    layers:
-    - state: default
-    - state: idpilot
-  - type: Clothing
-    sprite: _NF/Objects/Misc/id_cards.rsi
-
-- type: entity
-  parent: IDCardStandard
   id: StcIDCard
   name: station traffic controller ID card
   components:

@@ -10,14 +10,6 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: jobIcon
-  parent: JobIcon
-  id: JobIconPilot
-  icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: pilot
-  jobName: job-name-pilot
-
-- type: jobIcon
   parent: JobIconHeadOfPersonnel
   id: JobIconStationRepresentative
   jobName: job-name-station-representative
@@ -44,4 +36,3 @@
     state: nfmsdoc
   jobName: job-name-doc
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
-

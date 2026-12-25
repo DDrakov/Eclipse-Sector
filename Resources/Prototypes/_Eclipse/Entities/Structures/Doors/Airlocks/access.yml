@@ -1,0 +1,93 @@
+- type: entity
+  parent: Airlock # Placeholder: borrowed airlock sprite
+  id: AirlockLibraryLocked
+  suffix: Library, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsLibrary ]
+  - type: Wires
+    layoutId: AirlockService
+
+- type: entity
+  parent: AirlockGlass # Placeholder: borrowed airlock sprite
+  id: AirlockLibraryGlassLocked
+  suffix: Library, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsLibrary ]
+  - type: Wires
+    layoutId: AirlockService
+
+- type: entity
+  parent: AirlockCommand # Placeholder: borrowed airlock sprite
+  id: AirlockHelmLocked
+  suffix: Helm, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsHelm ]
+
+- type: entity
+  parent: AirlockCommandGlass # Placeholder: borrowed airlock sprite
+  id: AirlockHelmGlassLocked
+  suffix: Helm, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsHelm ]
+
+- type: entity
+  parent: AirlockHydroponicsGlass
+  id: AirlockHydroponicsGlassLocked
+  suffix: Hydroponics, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsHydroponics ]
+
+- type: entity
+  parent: AirlockHeavySecurity
+  id: AirlockHeavySecurityLocked
+  suffix: Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsSecurity ]
+
+- type: entity
+  parent: AirlockHeavyEngineering
+  id: AirlockHeavyEngineeringLocked
+  suffix: Engineering, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEngineering ]
+
+- type: entity
+  parent: AirlockHeavyCommand
+  id: AirlockHeavyCommandLocked
+  suffix: Command, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCommand ]
+
+- type: entity
+  parent: AirlockHeavyCommand # Placeholder: borrowed airlock sprite
+  id: AirlockHeavyHelmLocked
+  suffix: Helm, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsHelm ]
+
+- type: entity
+  parent: AirlockExternalGlassShuttleMcCargo
+  id: AirlockExternalGlassShuttleMcCargoLocked
+  suffix: External, McCargo, Glass, Docking, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsExternal ]

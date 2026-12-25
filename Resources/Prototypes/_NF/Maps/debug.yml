@@ -16,7 +16,7 @@
 - type: gameMap
   id: NFDev
   mapName: NFDev
-  mapPath: /Maps/_Triad/Test/dev_map.yml # Triad : Change from Mono to Triad, practically the same
+  mapPath: /Maps/_Eclipse/Test/dev_map.yml # Eclipse : changed to Eclipse one. Practically the same as well
   minPlayers: 0
   stations:
     NFDev:
@@ -33,6 +33,13 @@
             DirectorOfCare: [ -1, -1 ]
             # SecurityGuard: [ -1, -1 ] Triad
             NFJanitor: [ -1, -1 ]
+            # Eclipse: Helmsman and the trainee roles, for testing.
+            Helmsman: [ -1, -1 ]
+            TechnicalAssistant: [ -1, -1 ]
+            MedicalIntern: [ -1, -1 ]
+            SecurityCadet: [ -1, -1 ]
+            ResearchAssistant: [ -1, -1 ]
+            # End Eclipse
             # NFDetective: [ -1, -1] Mono
             # PublicAffairsLiaison: [ -1, -1] Mono
             # PirateCaptain: [ -1, -1]

@@ -1,2 +1,10 @@
 loadout-group-combat-medic-outerclothing = Combat Medic outer clothing
 loadout-group-salvager-outerclothing = Salvager hardsuit
+loadout-group-helmsman-head = Helmsman head
+loadout-group-helmsman-neck = Helmsman neck
+loadout-group-helmsman-jumpsuit = Helmsman jumpsuit
+loadout-group-helmsman-backpack = Helmsman backpack
+loadout-group-helmsman-outerclothing = Helmsman outer clothing
+loadout-group-helmsman-shoes = Helmsman shoes
+loadout-group-helmsman-gloves = Helmsman gloves
+loadout-group-helmsman-glasses = Helmsman glasses

@@ -1,0 +1,26 @@
+- type: job
+  id: Helmsman
+  name: job-name-helmsman
+  description: job-description-helmsman
+  playTimeTracker: JobHelmsman
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 72000 # 20 hrs
+  weight: 15 # Between the Captain (20) and the department heads (10).
+  startingGear: HelmsmanGear
+  icon: "JobIconHelmsman"
+  supervisors: job-supervisors-captain
+  canBeAntag: false
+  access:
+  - Helm
+  accessGroups:
+  - CommonAccess
+  - CommandAccess
+  ranks:
+    RankHelmsman: []
+
+- type: startingGear
+  id: HelmsmanGear
+  equipment:
+    id: HelmsmanPDA
+    ears: ClothingHeadsetCommand

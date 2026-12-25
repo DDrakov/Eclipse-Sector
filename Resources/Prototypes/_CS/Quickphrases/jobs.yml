@@ -16,11 +16,6 @@
 #   id: ContractorInterviewPhrase
 #   text: job-name-contractor-interview
 
-- type: quickPhrase
-  parent: BaseCivilianJobPhrase
-  id: PilotPhrase
-  text: job-name-pilot
-
 # - type: quickPhrase
 #   parent: BaseCivilianJobPhrase
 #   id: PilotInterviewPhrase

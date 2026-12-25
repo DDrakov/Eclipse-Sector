@@ -1,0 +1,17 @@
+- type: entity
+  parent: BasePDA
+  id: HelmsmanPDA
+  name: helmsman PDA
+  description: This PDA smells like thruster exhaust fumes.
+  components:
+  - type: Pda
+    id: HelmsmanIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-tourist
+  - type: PdaBorderColor
+    borderColor: "#3b3b3b"
+  - type: Icon
+    state: pda-tourist # Placeholder: borrowed tourist PDA sprite

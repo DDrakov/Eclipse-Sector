@@ -1,0 +1,14 @@
+- type: entity
+  parent: IDCardStandard
+  id: HelmsmanIDCard
+  name: helmsman ID card
+  components:
+  - type: PresetIdCard
+    job: Helmsman
+  - type: Sprite
+    sprite: _NF/Objects/Misc/id_cards.rsi
+    layers:
+    - state: default
+    - state: idpilot # Placeholder: borrowed pilot sprite
+  - type: Clothing
+    sprite: _NF/Objects/Misc/id_cards.rsi
