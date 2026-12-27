@@ -1239,9 +1239,9 @@
       tags:
         - CartridgeCap
         - SpeedLoaderCap
-        - Cartridge45_magnumFMJ
-        - SpeedLoader45_magnumFMJ
-    proto: Cartridge45_magnumAP
+        - Cartridge357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
+        - SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
+    proto: Cartridge357_magnumAP # Eclipse, 357 magnum < 45 magnum
 
 - type: entity
   parent: BaseItem

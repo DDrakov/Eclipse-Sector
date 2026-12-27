@@ -186,27 +186,27 @@
       - id: Magazine556x45mmPractice
         amount: 4
 
-# 45_magnum
+# 357_magnum # Eclipse, convert 45 magnum to 357 magnum
 - type: entity
-  name: box of SMG .45 magnum magazines
+  name: box of SMG .357 magnum magazines
   parent: BoxMagazine
-  id: BoxMagazine45_magnumSubMachineGunFMJ
-  description: A box full of SMG .45 magnum magazines.
+  id: BoxMagazine357_magnumSubMachineGunFMJ
+  description: A box full of SMG .357 magnum magazines.
   components:
   - type: StorageFill
     contents:
-      - id: Magazine45_magnumSubMachineGunFMJ
+      - id: Magazine357_magnumSubMachineGunFMJ
         amount: 4
 
 - type: entity
-  name: box of SMG .45 magnum (practice) magazines
+  name: box of SMG .357 magnum (practice) magazines
   parent: BoxMagazine
-  id: BoxMagazine45_magnumSubMachineGunPractice
-  description: A box full of SMG .45 magnum (practice) magazines.
+  id: BoxMagazine357_magnumSubMachineGunPractice
+  description: A box full of SMG .357 magnum (practice) magazines.
   components:
   - type: StorageFill
     contents:
-      - id: Magazine45_magnumSubMachineGunPractice
+      - id: Magazine357_magnumSubMachineGunPractice
         amount: 4
 
 # 46x30mmmm
@@ -465,14 +465,14 @@
       - id: SpeedLoader556x45mmFMJ
         amount: 4
 
-- type: entity
-  name: box of .45 magnum speedloaders
+- type: entity # Eclipse, convert 45 magnum to 357 magnum
+  name: box of .357 magnum speedloaders
   parent: BoxMagazine
-  id: BoxMagazine45_magnumFMJ
-  description: A box full of .45 magnum speedloaders.
+  id: BoxMagazine357_magnumFMJ
+  description: A box full of .357 magnum speedloaders.
   components:
   - type: StorageFill
     contents:
-      - id: SpeedLoader45_magnumFMJ
+      - id: SpeedLoader357_magnumFMJ
         amount: 4
 #mono edit end

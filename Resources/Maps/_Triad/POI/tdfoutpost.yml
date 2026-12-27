@@ -35367,7 +35367,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 6.5,-30.5
-- proto: Cartridge45_magnumFMJ
+- proto: Cartridge357_magnumFMJ
   entities:
   - uid: 3817
     components:

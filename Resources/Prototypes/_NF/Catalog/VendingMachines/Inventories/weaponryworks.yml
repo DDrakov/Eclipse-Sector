@@ -20,8 +20,8 @@
     AmmoBox762x39mmRubber: 2
     AmmoBox9x19mmFMJ: 2
     AmmoBox9x19mmRubber: 2
-    AmmoBox45_magnumFMJ: 2
-    AmmoBox45_magnumRubber: 2
+    AmmoBox357_magnumFMJ: 2 #Eclipse, 357 magnum > 45 magnum
+    AmmoBox357_magnumRubber: 2 #Eclipse, 357 magnum > 45 magnum
     SpeedLoader556x45mmEmpty: 1
     MagazineNovaliteC1Empty: 1
     Magazine762x39mmLowCapacityEmpty: 1
@@ -54,12 +54,12 @@
     Magazine762x54mmRFMJ: 4294967295 # 762x54mmR SVS
     SpeedLoader762x39mmFMJ: 4294967295 # 762x39mm Gestio/AKM
     SpeedLoader762x54mmRFMJ: 4294967295 # 762x54mmR SVS
-    SpeedLoader45_magnumFMJ: 4294967295 # .45 magnum revolvers
+    SpeedLoader357_magnumFMJ: 4294967295 # .357 magnum revolvers #Eclipse, 357 magnum > 45 magnum
 # Ammo
     AmmoBox556x45mmBigFMJ: 4294967295 # 556x45mm
     AmmoBox762x39mmBigFMJ: 4294967295 # 762x39mm
     AmmoBox9x19mmBigFMJ: 4294967295 # 9x19mm
-    AmmoBox45_magnumFMJ: 4294967295 # .45 magnum
+    AmmoBox357_magnumFMJ: 4294967295 # .357 magnum #Eclipse, 357 magnum > 45 magnum
     AmmoBox12_gaugeSlug: 4294967295 # 12 gauge
     AmmoBox12_gaugeBuckshot: 4294967295 # 12 gauge
     AmmoBox12_gaugeBeanbag: 4294967295 # 12 gauge
@@ -126,7 +126,7 @@
     Magazine762x54mmRFMJ: 4294967295 # 762x54mmR SVS
     SpeedLoader762x39mmFMJ: 4294967295 # 762x39mm revolvers
     SpeedLoader762x54mmRFMJ: 4294967295 # 762x54mmR SVS
-    SpeedLoader45_magnumFMJ: 4294967295 # .45 magnum revolvers
+    SpeedLoader357_magnumFMJ: 4294967295 # .357 magnum revolvers #Eclipse, 357 magnum > 45 magnum
     SpeedLoader556x45mmFMJ: 4294967295 # 556x45mm revolvers
 # Ammo
     AmmoBox556x45mmFMJ: 4294967295 # 556x45mm
@@ -143,8 +143,8 @@
     AmmoBox9x19mmBigFMJ: 4294967295 # 9x19mm
     AmmoBox45_ACPFMJ: 4294967295 # .45 ACP
     AmmoBox45_ACPBigFMJ: 4294967295 # .45 ACP
-    AmmoBox45_magnumFMJ: 4294967295 # .45 magnum
-    AmmoBox45_magnumBigFMJ: 4294967295 # .45 magnum
+    AmmoBox357_magnumFMJ: 4294967295 # .357 magnum #Eclipse, 357 magnum > 45 magnum
+    AmmoBox357_magnumBigFMJ: 4294967295 # .357 magnum #Eclipse, 357 magnum > 45 magnum
     AmmoBox12_gaugeSlug: 4294967295 # 12 gauge
     AmmoBox12_gaugeBuckshot: 4294967295 # 12 gauge
     AmmoBox12_gaugeBeanbag: 4294967295 # 12 gauge

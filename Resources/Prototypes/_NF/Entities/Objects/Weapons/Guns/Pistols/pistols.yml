@@ -23,8 +23,8 @@
           tags:
             - Cartridge45_ACPFMJ
 
-- type: entity
-  name: N1984 (.45 magnum)
+- type: entity # Eclipse, convert 45 magnum to 357 magnum
+  name: N1984 (.357 magnum)
   parent: WeaponPistolN1984
   id: WeaponPistolN1984Nonlethal
   suffix: Non-lethal
@@ -33,17 +33,17 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Magazine45_magnumPistolRubber
+        startingItem: Magazine357_magnumPistolRubber
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - Magazine45_magnumPistolFMJ
+            - Magazine357_magnumPistolFMJ
       gun_chamber:
         name: Chamber
-        startingItem: Cartridge45_magnumRubber
+        startingItem: Cartridge357_magnumRubber
         priority: 1
         whitelist:
           tags:
-            - Cartridge45_magnumFMJ
+            - Cartridge357_magnumFMJ

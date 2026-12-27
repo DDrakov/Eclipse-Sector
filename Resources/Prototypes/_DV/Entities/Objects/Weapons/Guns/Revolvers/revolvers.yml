@@ -1,8 +1,8 @@
-- type: entity
-  name: Fitz Special (.45 magnum)
+- type: entity # Eclipse, convert 45 magnum to 357 magnum
+  name: Fitz Special (.357 magnum)
   parent: BaseWeaponRevolver
   id: WeaponRevolverFitz
-  description: A compact and concealable self defence snub revolver. Uses .45 magnum ammo.
+  description: A compact and concealable self defence snub revolver. Uses .357 magnum ammo.
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Guns/Revolvers/fitz.rsi
@@ -14,7 +14,7 @@
     availableModes:
     - SemiAuto
   - type: RevolverAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
     capacity: 6
     chambers: [ True, True, True, True, True, True ]
     ammoSlots: [ null, null, null, null, null, null ]
@@ -22,10 +22,10 @@
     price: 340
 
 - type: entity
-  name: Faith (.45 magnum)
+  name: Faith (.357 magnum)
   parent: BaseWeaponRevolver
   id: WeaponRevolverFaith
-  description: Delivers blessings in bullet form. Uses .45 magnum ammo.
+  description: Delivers blessings in bullet form. Uses .357 magnum ammo.
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Guns/Revolvers/faith.rsi
@@ -37,7 +37,7 @@
     availableModes:
     - SemiAuto
   - type: RevolverAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
     capacity: 4
     chambers: [ True, True, True, True ]
     ammoSlots: [ null, null, null, null ]
@@ -45,10 +45,10 @@
     price: 240
 
 - type: entity
-  name: Lucky 37 (.45 magnum)
+  name: Lucky 37 (.357 magnum)
   parent: BaseWeaponRevolver
   id: WeaponRevolverLucky
-  description: Luck always beats skill, ya weasel. Uses .45 magnum ammo.
+  description: Luck always beats skill, ya weasel. Uses .357 magnum ammo.
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Guns/Revolvers/lucky.rsi
@@ -60,7 +60,7 @@
     availableModes:
     - SemiAuto
   - type: RevolverAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
     chambers: [ True, True, True, True, True, True ]
     ammoSlots: [ null, null, null, null, null, null ]
   - type: StaticPrice

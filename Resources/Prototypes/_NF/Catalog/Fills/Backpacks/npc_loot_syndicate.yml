@@ -75,8 +75,8 @@
   - type: SpawnItemsOnUse
     items:
       - id: WeaponRevolverPythonAP
-      - id: SpeedLoader45_magnumAP
-      - id: SpeedLoader45_magnumAP
+      - id: SpeedLoader357_magnumAP # Eclipse, 357 magnum < 45 magnum
+      - id: SpeedLoader357_magnumAP # Eclipse, 357 magnum < 45 magnum
       - id: SpaceCash5000
       # Bonus Loot T3
       - id: SpaceCash1000
@@ -105,8 +105,8 @@
   - type: SpawnItemsOnUse
     items:
       - id: WeaponRevolverPython
-      - id: SpeedLoader45_magnumFMJ
-      - id: SpeedLoader45_magnumFMJ
+      - id: SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
+      - id: SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
       - id: SpaceCash2500
       # Bonus Loot T3
       - id: SpaceCash1000
@@ -134,7 +134,7 @@
   components:
   - type: SpawnItemsOnUse
     items:
-      - id: SpeedLoader45_magnumFMJ
+      - id: SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
       - id: SpaceCash2500
       # Bonus Loot T3
       - id: SpaceCash1000

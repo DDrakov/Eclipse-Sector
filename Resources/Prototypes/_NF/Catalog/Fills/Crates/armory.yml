@@ -344,38 +344,38 @@
   id: CrateAmmoBoxFlareShotgun
   categories: [ HideSpawnMenu ]
 
-## .45 magnum ammo
+## .357 magnum ammo # Eclipse, convert 45 magnum to 357 magnum
 - type: entity
   parent:
   - CrateAmmoSecureMercenary
-  - StorageFillAmmoBoxLethal45
-  id: CrateAmmoBoxLethal45
+  - StorageFillAmmoBoxLethal357
+  id: CrateAmmoBoxLethal357
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent:
   - CrateAmmoSecureMercenary
-  - StorageFillAmmoBoxRubber45
-  id: CrateAmmoBoxRubber45
+  - StorageFillAmmoBoxRubber357
+  id: CrateAmmoBoxRubber357
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent:
   - CrateAmmoSecureMercenary
-  - StorageFillAmmoBoxPractice45
-  id: CrateAmmoBoxPractice45
+  - StorageFillAmmoBoxPractice357
+  id: CrateAmmoBoxPractice357
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent:
   - CrateAmmoSecureMercenary
-  - StorageFillAmmoBoxIncendiary45
-  id: CrateAmmoBoxIncendiary45
+  - StorageFillAmmoBoxIncendiary357
+  id: CrateAmmoBoxIncendiary357
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent:
   - CrateAmmoSecureMercenary
-  - StorageFillAmmoBoxUranium45
-  id: CrateAmmoBoxUranium45
+  - StorageFillAmmoBoxUranium357
+  id: CrateAmmoBoxUranium357
   categories: [ HideSpawnMenu ]

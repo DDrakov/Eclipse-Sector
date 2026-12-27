@@ -12,7 +12,7 @@
       - id: Demag
       - id: RubberStampChiefEnforcer
       - id: WeaponRevolverMateba
-      - id: SpeedLoader45_magnumFMJ
+      - id: SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
       - id: RadioHandheldNF
       - id: NfsdTechFabFlatpack
       - id: PhoneInstrumentHigh # Mono

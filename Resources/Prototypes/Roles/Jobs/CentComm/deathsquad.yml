@@ -32,8 +32,8 @@
     back:
     - WeaponPulsePistol
     - WeaponRevolverMatebaAP
-    - SpeedLoader45_magnumAP
-    - SpeedLoader45_magnumAP
+    - SpeedLoader357_magnumAP # Eclipse, 357 magnum < 45 magnum
+    - SpeedLoader357_magnumAP # Eclipse, 357 magnum < 45 magnum
     - BoxFlashbang
     - ToolDebug # spanish army knife
     - WelderExperimental

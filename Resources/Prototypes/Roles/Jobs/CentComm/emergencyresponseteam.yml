@@ -36,7 +36,7 @@
     - RegenerativeMesh
     - BoxZiptie
     - CrowbarRed
-    - Magazine45_magnumPistolFMJ
+    - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
 
 - type: startingGear
   id: ERTLeaderGearEVA
@@ -60,7 +60,7 @@
     - RegenerativeMesh
     - BoxZiptie
     - CrowbarRed
-    - Magazine45_magnumPistolFMJ
+    - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
 
 - type: startingGear
   id: ERTLeaderGearEVALecter
@@ -86,7 +86,7 @@
     - RegenerativeMesh
     - BoxZiptie
     - CrowbarRed
-    - Magazine45_magnumPistolFMJ
+    - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
 
 # Chaplain
 - type: job

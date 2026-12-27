@@ -1,17 +1,18 @@
+# Eclipse, converts 45 magnum to 357 magnum
 - type: entity
-  id: BaseMagazine45_magnum
-  name: pistol magazine (.45 magnum FMJ)
+  id: BaseMagazine357_magnum
+  name: pistol magazine (.357 magnum FMJ)
   parent: [ BaseItem, RecyclableItemSteelTiny ]
   abstract: true
   components:
   - type: Tag
     tags:
-      - Magazine45_magnumPistolFMJ
+      - Magazine357_magnumPistolFMJ
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - Cartridge45_magnumFMJ
+        - Cartridge357_magnumFMJ
     capacity: 8
   - type: Item
     size: Small
@@ -19,7 +20,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_mag.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -33,12 +34,12 @@
 
 #Start Pistol mags
 - type: entity
-  id: Magazine45_magnumPistolFMJ
-  name: pistol magazine (.45 magnum FMJ)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolFMJ
+  name: pistol magazine (.357 magnum FMJ)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
   - type: Sprite
     layers:
     - state: base
@@ -47,10 +48,10 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolEmpty
-  name: pistol magazine (.45 magnum any)
+  id: Magazine357_magnumPistolEmpty
+  name: pistol magazine (.357 magnum any)
   suffix: empty
-  parent: Magazine45_magnumPistolFMJ
+  parent: Magazine357_magnumPistolFMJ
   components:
   - type: BallisticAmmoProvider
     proto: null
@@ -62,12 +63,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolIncendiary
-  name: pistol magazine (.45 magnum incendiary)
-  parent: Magazine45_magnumPistolFMJ
+  id: Magazine357_magnumPistolIncendiary
+  name: pistol magazine (.357 magnum incendiary)
+  parent: Magazine357_magnumPistolFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumIncendiary
+    proto: Cartridge357_magnumIncendiary
   - type: Sprite
     layers:
     - state: red
@@ -76,12 +77,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolPractice
-  name: pistol magazine (.45 magnum practice)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolPractice
+  name: pistol magazine (.357 magnum practice)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumPractice
+    proto: Cartridge357_magnumPractice
   - type: Sprite
     layers:
     - state: red
@@ -90,12 +91,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolUranium
-  name: pistol magazine (.45 magnum uranium)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolUranium
+  name: pistol magazine (.357 magnum uranium)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumUranium
+    proto: Cartridge357_magnumUranium
   - type: Sprite
     layers:
     - state: uranium
@@ -105,12 +106,12 @@
 
 #old AP holdover
 - type: entity
-  id: Magazine45_magnumPistolAP
-  name: pistol magazine (.45 magnum extreme armor-piercing)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolAP
+  name: pistol magazine (.357 magnum extreme armor-piercing)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumAP
+    proto: Cartridge357_magnumAP
   - type: Sprite
     layers:
     - state: piercing
@@ -120,14 +121,14 @@
 
 #Upstream
 - type: entity
-  id: Magazine45_magnumPistolRubber
-  name: pistol magazine (.45 magnum rubber)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolRubber
+  name: pistol magazine (.357 magnum rubber)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumRubber
+    proto: Cartridge357_magnumRubber
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_mag.rsi
     layers:
     - state: rubber
       map: ["enum.GunVisualLayers.Base"]
@@ -137,14 +138,14 @@
 #Mono AP system
 #anti-flesh ammo
 - type: entity
-  id: Magazine45_magnumPistolHP
-  name: pistol magazine (.45 magnum hollow-point)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolHP
+  name: pistol magazine (.357 magnum hollow-point)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumHP
+    proto: Cartridge357_magnumHP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_mag.rsi
     layers:
     - state: HP
       map: ["enum.GunVisualLayers.Base"]
@@ -152,14 +153,14 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolRIP
-  name: pistol magazine (.45 magnum RIP)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolRIP
+  name: pistol magazine (.357 magnum RIP)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumRIP
+    proto: Cartridge357_magnumRIP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_mag.rsi
     layers:
     - state: RIP
       map: ["enum.GunVisualLayers.Base"]
@@ -169,14 +170,14 @@
 #armor-piercing ammo
 
 - type: entity
-  id: Magazine45_magnumPistolPlasteelAP
-  name: pistol magazine (.45 magnum AP)
-  parent: BaseMagazine45_magnum
+  id: Magazine357_magnumPistolPlasteelAP
+  name: pistol magazine (.357 magnum AP)
+  parent: BaseMagazine357_magnum
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumPlasteelAP
+    proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_mag.rsi
     layers:
     - state: plasteelAP
       map: ["enum.GunVisualLayers.Base"]
@@ -186,19 +187,19 @@
 #End Pistol mags
 #Start HighCapacity mags
 - type: entity
-  id: BaseMagazine45_magnumPistolHighCapacityFMJ
-  name: extended pistol magazine (.45 magnum FMJ) # Triad
+  id: BaseMagazine357_magnumPistolHighCapacityFMJ
+  name: extended pistol magazine (.357 magnum FMJ) # Triad
   parent: [BaseItem, RecyclableItemSteelTiny]
   abstract: true
   components:
   - type: Tag
     tags:
-      - Magazine45_magnumPistolHighCapacityFMJ
+      - Magazine357_magnumPistolHighCapacityFMJ
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - Cartridge45_magnumFMJ
+        - Cartridge357_magnumFMJ
     capacity: 14 # Triad 14 < 16
   - type: Item
     size: Small
@@ -206,7 +207,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_high_capacity_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_high_capacity_mag.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -219,10 +220,10 @@
   - type: Appearance
 
 - type: entity
-  id: Magazine45_magnumPistolHighCapacityEmpty
-  name: extended pistol magazine (.45 magnum any) # Triad
+  id: Magazine357_magnumPistolHighCapacityEmpty
+  name: extended pistol magazine (.357 magnum any) # Triad
   suffix: empty
-  parent: BaseMagazine45_magnumPistolHighCapacityFMJ
+  parent: BaseMagazine357_magnumPistolHighCapacityFMJ
   components:
   - type: BallisticAmmoProvider
     proto: null
@@ -234,12 +235,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolHighCapacityFMJ
-  name: extended pistol magazine (.45 magnum FMJ) # Triad
-  parent: BaseMagazine45_magnumPistolHighCapacityFMJ
+  id: Magazine357_magnumPistolHighCapacityFMJ
+  name: extended pistol magazine (.357 magnum FMJ) # Triad
+  parent: BaseMagazine357_magnumPistolHighCapacityFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
   - type: Sprite
     layers:
     - state: base
@@ -248,12 +249,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolHighCapacityPractice
-  name: extended pistol magazine (.45 magnum practice) # Triad
-  parent: BaseMagazine45_magnumPistolHighCapacityFMJ
+  id: Magazine357_magnumPistolHighCapacityPractice
+  name: extended pistol magazine (.357 magnum practice) # Triad
+  parent: BaseMagazine357_magnumPistolHighCapacityFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumPractice
+    proto: Cartridge357_magnumPractice
   - type: Sprite
     layers:
     - state: practice
@@ -262,14 +263,14 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumPistolHighCapacityRubber
-  name: extended pistol magazine (.45 magnum rubber)
-  parent: BaseMagazine45_magnumPistolHighCapacityFMJ
+  id: Magazine357_magnumPistolHighCapacityRubber
+  name: extended pistol magazine (.357 magnum rubber)
+  parent: BaseMagazine357_magnumPistolHighCapacityFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumRubber
+    proto: Cartridge357_magnumRubber
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_pistol_high_capacity_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_pistol_high_capacity_mag.rsi
     layers:
     - state: rubber
       map: ["enum.GunVisualLayers.Base"]
@@ -279,19 +280,19 @@
 #End HighCapacity mags
 #Start SubMachineGun mags
 - type: entity
-  id: BaseMagazine45_magnumSubMachineGunFMJ
-  name: SMG magazine (.45 magnum FMJ)
+  id: BaseMagazine357_magnumSubMachineGunFMJ
+  name: SMG magazine (.357 magnum FMJ)
   parent: [BaseItem, RecyclableItemSteelTiny]
   abstract: true
   components:
   - type: Tag
     tags:
-      - Magazine45_magnumSubMachineGunFMJ
+      - Magazine357_magnumSubMachineGunFMJ
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - Cartridge45_magnumFMJ
+        - Cartridge357_magnumFMJ
     capacity: 29
   - type: Item
     size: Small
@@ -299,7 +300,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_smg_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_smg_mag.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -312,15 +313,15 @@
   - type: Appearance
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunFMJ
-  name: SMG magazine (.45 magnum FMJ)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunFMJ
+  name: SMG magazine (.357 magnum FMJ)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumFMJ
+    proto: Cartridge357_magnumFMJ
     whitelist:
       tags:
-        - Cartridge45_magnumFMJ
+        - Cartridge357_magnumFMJ
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
   - type: Sprite
@@ -331,10 +332,10 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunEmpty
-  name: SMG magazine (.45 magnum any)
+  id: Magazine357_magnumSubMachineGunEmpty
+  name: SMG magazine (.357 magnum any)
   suffix: empty
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
     proto: null
@@ -346,12 +347,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunPractice
-  name: SMG magazine (.45 magnum practice)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunPractice
+  name: SMG magazine (.357 magnum practice)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumPractice
+    proto: Cartridge357_magnumPractice
   - type: Sprite
     layers:
     - state: practice
@@ -360,12 +361,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunUranium
-  name: SMG magazine (.45 magnum uranium)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunUranium
+  name: SMG magazine (.357 magnum uranium)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumUranium
+    proto: Cartridge357_magnumUranium
   - type: Sprite
     layers:
     - state: uranium
@@ -374,12 +375,12 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
-  id: Magazine45_magnumSubMachineGunIncendiary
-  name: SMG magazine (.45 magnum incendiary)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunIncendiary
+  name: SMG magazine (.357 magnum incendiary)
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumIncendiary
+    proto: Cartridge357_magnumIncendiary
   - type: Sprite
     layers:
     - state: red
@@ -388,14 +389,14 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunRubber
-  name: SMG magazine (.45 magnum rubber)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunRubber
+  name: SMG magazine (.357 magnum rubber)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumRubber
+    proto: Cartridge357_magnumRubber
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_smg_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_smg_mag.rsi
     layers:
     - state: rubber
       map: ["enum.GunVisualLayers.Base"]
@@ -405,14 +406,14 @@
 #Mono AP system
 #anti-flesh ammo
 - type: entity
-  id: Magazine45_magnumSubMachineGunHP
-  name: SMG magazine (.45 magnum hollow-point)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunHP
+  name: SMG magazine (.357 magnum hollow-point)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumHP
+    proto: Cartridge357_magnumHP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_smg_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_smg_mag.rsi
     layers:
     - state: HP
       map: ["enum.GunVisualLayers.Base"]
@@ -420,14 +421,14 @@
       map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunRIP
-  name: SMG magazine (.45 magnum RIP)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunRIP
+  name: SMG magazine (.357 magnum RIP)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumRIP
+    proto: Cartridge357_magnumRIP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_smg_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_smg_mag.rsi
     layers:
     - state: RIP
       map: ["enum.GunVisualLayers.Base"]
@@ -437,14 +438,14 @@
 #armor-piercing ammo
 
 - type: entity
-  id: Magazine45_magnumSubMachineGunPlasteelAP
-  name: SMG magazine (.45 magnum AP)
-  parent: BaseMagazine45_magnumSubMachineGunFMJ
+  id: Magazine357_magnumSubMachineGunPlasteelAP
+  name: SMG magazine (.357 magnum AP)
+  parent: BaseMagazine357_magnumSubMachineGunFMJ
   components:
   - type: BallisticAmmoProvider
-    proto: Cartridge45_magnumPlasteelAP
+    proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/45_magnum/45_magnum_smg_mag.rsi
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/357_magnum/357_magnum_smg_mag.rsi
     layers:
     - state: plasteelAP
       map: ["enum.GunVisualLayers.Base"]
