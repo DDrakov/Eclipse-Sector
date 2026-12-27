@@ -53,7 +53,7 @@ public sealed partial class IdCardConsoleComponent : Component
         "Detective",
         "Captain",
         "Cargo", // Eclipse start: ship crew access
-        "Chapel"
+        "Chapel",
         "Chemistry",
         "ChiefEngineer", // Eclipse end
         "ChiefMedicalOfficer", // Triad - DoC access
