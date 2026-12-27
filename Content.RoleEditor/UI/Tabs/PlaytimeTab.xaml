@@ -1,0 +1,15 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical" SeparationOverride="4" Margin="8">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <Label Text="{Loc 'role-editor-simulate'}" ToolTip="{Loc 'role-editor-simulate-tooltip'}" MouseFilter="Stop" />
+        <OptionButton Name="TargetButton" MinWidth="200" />
+        <SpinBox Name="HoursBox" MinWidth="130" />
+        <Button Name="SetButton" Text="{Loc 'role-editor-simulate-set'}" />
+        <Button Name="NewPlayerButton" Text="{Loc 'role-editor-simulate-new-player'}"
+                ToolTip="{Loc 'role-editor-simulate-new-player-tooltip'}" />
+    </BoxContainer>
+    <BoxContainer Name="SimulatedList" Orientation="Vertical" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="Rows" Orientation="Vertical" HorizontalExpand="True" />
+    </ScrollContainer>
+</BoxContainer>

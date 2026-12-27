@@ -1,0 +1,8 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical" SeparationOverride="4" Margin="8">
+    <CheckBox Name="CompareCheck" Text="{Loc 'role-editor-access-compare'}"
+              ToolTip="{Loc 'role-editor-access-compare-tooltip'}" />
+    <ScrollContainer Name="Scroll" VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="Rows" Orientation="Vertical" HorizontalExpand="True" />
+    </ScrollContainer>
+</BoxContainer>

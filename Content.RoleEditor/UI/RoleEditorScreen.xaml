@@ -1,0 +1,87 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+         xmlns:eclipse="clr-namespace:Content.Client._Eclipse.Stylesheets;assembly=Content.Client"
+         xmlns:eclipseUi="clr-namespace:Content.Client._Eclipse.UserInterface;assembly=Content.Client"
+         xmlns:tabs="clr-namespace:Content.RoleEditor.UI.Tabs">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static eclipse:EclipsePalette.Hull900}" />
+        </PanelContainer.PanelOverride>
+    </PanelContainer>
+    <!-- 9:3 split, the width of the right column is set in code because stretch ratios give way to wide content. -->
+    <BoxContainer Orientation="Horizontal" Margin="8" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" RectClipContent="True" SeparationOverride="8">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <LineEdit Name="SearchEdit" HorizontalExpand="True" PlaceHolder="{Loc 'role-editor-search'}" />
+                <Label Text="{Loc 'role-editor-species'}" />
+                <OptionButton Name="SpeciesButton" MinWidth="130" />
+                <Label Text="{Loc 'role-editor-sex'}" />
+                <OptionButton Name="SexButton" MinWidth="100" />
+                <CheckBox Name="EditCheck" Text="{Loc 'role-editor-edit'}" ToolTip="{Loc 'role-editor-edit-tooltip'}" />
+                <Button Name="UndoButton" Text="{Loc 'role-editor-undo'}" Disabled="True" />
+                <Button Name="DiscardButton" Text="{Loc 'role-editor-discard'}"
+                        ToolTip="{Loc 'role-editor-discard-tooltip'}" Disabled="True" />
+                <Button Name="SaveButton" Text="{Loc 'role-editor-save'}" Disabled="True" />
+                <Button Name="ReloadButton" Text="{Loc 'role-editor-reload'}" ToolTip="{Loc 'role-editor-reload-tooltip'}" />
+            </BoxContainer>
+            <BoxContainer Name="EditNotices" Orientation="Vertical" />
+            <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
+                <BoxContainer Orientation="Vertical" SetWidth="230" SeparationOverride="4">
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="RoleList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <CheckBox Name="ShowHiddenCheck" Text="{Loc 'role-editor-show-hidden'}"
+                              ToolTip="{Loc 'role-editor-show-hidden-tooltip'}" />
+                </BoxContainer>
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Name="RoleNameLabel" StyleClasses="LabelHeading" Text="{Loc 'role-editor-no-role'}" />
+                        <Label Name="RoleIdLabel" HorizontalExpand="True" ClipText="True"
+                               FontColorOverride="{x:Static eclipse:EclipsePalette.PhosphorDim}" />
+                        <CheckBox Name="IgnoreLocksCheck" Text="{Loc 'role-editor-ignore-locks'}"
+                                  ToolTip="{Loc 'role-editor-ignore-locks-tooltip'}" />
+                        <Button Name="ResetButton" Text="{Loc 'role-editor-reset'}"
+                                ToolTip="{Loc 'role-editor-reset-tooltip'}" Disabled="True" />
+                    </BoxContainer>
+                    <TabContainer Name="RoleTabs" VerticalExpand="True">
+                        <BoxContainer Name="LoadoutPage" Orientation="Vertical">
+                            <BoxContainer Name="NoticeBox" Orientation="Vertical" />
+                            <BoxContainer Name="LoadoutBox" Orientation="Vertical" VerticalExpand="True" />
+                        </BoxContainer>
+                        <tabs:GearTab Name="GearPage" />
+                        <tabs:PlaytimeTab Name="PlaytimePage" />
+                        <tabs:AccessTab Name="AccessPage" />
+                        <tabs:InfoTab Name="InfoPage" />
+                        <tabs:ChecksTab Name="ChecksPage" />
+                    </TabContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Name="PreviewColumn" Orientation="Vertical" RectClipContent="True" SeparationOverride="8">
+            <eclipseUi:EclipseSectionPanel>
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <!-- Fixed size so a tall species or a high zoom can't push the 9:3 split around. -->
+                    <SpriteView Name="PreviewSprite" SetSize="270 300" HorizontalAlignment="Center" />
+                    <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="8">
+                        <Button Name="RotateLeftButton" Text="◀" />
+                        <CheckBox Name="ClothesCheck" Text="{Loc 'role-editor-clothes'}" Pressed="True" />
+                        <Button Name="RotateRightButton" Text="▶" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc 'role-editor-zoom'}" />
+                        <Slider Name="ZoomSlider" HorizontalExpand="True" MinValue="2" MaxValue="8" Value="6" />
+                    </BoxContainer>
+                </BoxContainer>
+            </eclipseUi:EclipseSectionPanel>
+            <eclipseUi:EclipseSectionPanel VerticalExpand="True">
+                <BoxContainer Orientation="Vertical">
+                    <eclipseUi:EclipseSectionHeader Text="{Loc 'role-editor-gear'}" />
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="GearList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </eclipseUi:EclipseSectionPanel>
+        </BoxContainer>
+    </BoxContainer>
+</Control>

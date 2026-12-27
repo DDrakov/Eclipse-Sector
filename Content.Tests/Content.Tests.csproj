@@ -22,5 +22,16 @@
     <ProjectReference Include="..\Content.Shared\Content.Shared.csproj" />
   </ItemGroup>
 
+  <!-- Eclipse: tests the role editor's file edits without loading the tool as a game module. -->
+  <ItemGroup>
+    <Compile Include="..\Content.RoleEditor\Editing\EditException.cs" Link="_Eclipse\RoleEditor\EditException.cs" />
+    <Compile Include="..\Content.RoleEditor\Editing\FluentText.cs" Link="_Eclipse\RoleEditor\FluentText.cs" />
+    <Compile Include="..\Content.RoleEditor\Editing\LineDiff.cs" Link="_Eclipse\RoleEditor\LineDiff.cs" />
+    <Compile Include="..\Content.RoleEditor\Editing\NewPrototypeText.cs" Link="_Eclipse\RoleEditor\NewPrototypeText.cs" />
+    <Compile Include="..\Content.RoleEditor\Editing\TextLines.cs" Link="_Eclipse\RoleEditor\TextLines.cs" />
+    <Compile Include="..\Content.RoleEditor\Editing\YamlPrototypeText.cs" Link="_Eclipse\RoleEditor\YamlPrototypeText.cs" />
+  </ItemGroup>
+  <!-- End Eclipse -->
+
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
 </Project>

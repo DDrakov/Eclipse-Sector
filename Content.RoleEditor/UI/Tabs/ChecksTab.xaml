@@ -1,0 +1,7 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical" SeparationOverride="4" Margin="8">
+    <CheckBox Name="AllRolesCheck" Text="{Loc 'role-editor-checks-all'}" />
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="Rows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
+    </ScrollContainer>
+</BoxContainer>
