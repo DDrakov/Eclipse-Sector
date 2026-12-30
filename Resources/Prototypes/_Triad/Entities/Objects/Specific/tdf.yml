@@ -85,9 +85,9 @@
   - type: Tag
     tags:
     - SecurityUplink
-  - type: CompanyAccessReader
-    requiredCompany: TDF
-    popupMessage: company-access-denied-tdf
+  - type: AccessReader # Eclipse: replaces the TDF company lock
+    access: [["Security"]] # Eclipse
+  - type: ActivatableUIRequiresAccess # Eclipse
   - type: WarnOnCryoSleep
 
 - type: entity

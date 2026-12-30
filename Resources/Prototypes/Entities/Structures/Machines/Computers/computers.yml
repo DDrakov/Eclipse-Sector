@@ -474,12 +474,6 @@
   - type: ShipRepairable
     repairTime: 4
     repairCost: 8
-  - type: CompanyAccessReader
-    requiredCompany: TDF # Triad
-    popupMessage: company-access-denied-tdf # Triad
-    ignoreWhitelist:
-      components:
-      - IgnoreCommandCompanyAccessReader
 
 - type: entity
   parent: BaseComputerAiAccess

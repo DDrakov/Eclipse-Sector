@@ -173,14 +173,11 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFNfsdTechfabDeprecatedEmag
+  - type: AccessReader # Eclipse: replaces the TDF company lock
+    access: [["Security"]] # Eclipse
+  - type: ActivatableUIRequiresAccess # Eclipse
   - type: PirateBountyItem # Mono
     id: Techfab
-  - type: CompanyAccessReader
-    requiredCompany: TDF # Triad
-    popupMessage: company-access-denied-tdf # Triad
-    ignoreWhitelist:
-      components:
-      - IgnoreCommandCompanyAccessReader
 
 - type: entity
   id: MercenaryTechFab

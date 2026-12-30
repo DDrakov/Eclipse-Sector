@@ -284,13 +284,7 @@
   - type: StationBankATM
     account: TDF
   - type: AccessReader
-    access: [["TdfLieutenant"], ["TdfChiefEnforcer"], ["TdfPatrolTeamLeader"]] # Triad
-  - type: CompanyAccessReader
-    requiredCompany: TDF # Triad
-    popupMessage: company-access-denied-tdf # Triad
-    ignoreWhitelist:
-      components:
-      - IgnoreCommandCompanyAccessReader
+    access: [["Command"], ["HeadOfSecurity"]] # Eclipse: TDF ranks<ship command, no TDF company lock
 
 - type: entity
   parent: BaseStationAdminBankATM
@@ -301,13 +295,7 @@
   - type: StationBankATM
     account: Medical
   - type: AccessReader
-    access: [["Command"], ["ChiefMedicalOfficer"]] # Triad
-  - type: CompanyAccessReader
-    requiredCompany: MD
-    popupMessage: company-access-denied-md # Triad
-    ignoreWhitelist:
-      components:
-      - IgnoreCommandCompanyAccessReader
+    access: [["Command"], ["ChiefMedicalOfficer"]] # Triad # Eclipse: no MD company lock
 
 - type: entity
   parent: BaseStationAdminBankATM

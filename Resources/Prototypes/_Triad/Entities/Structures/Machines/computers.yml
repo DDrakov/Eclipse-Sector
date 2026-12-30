@@ -43,11 +43,8 @@
     grantPermitWhitelist:
       components:
       - ContrabandPermitGranter
-  - type: CompanyAccessReader
-    requiredCompany: TDF
-    popupMessage: company-access-denied-tdf
   - type: AccessReader
-    access: [["TdfPermitControl"]] # The ability to revoke permits
+    access: [["HeadOfSecurity"], ["Armory"]] # Eclipse: TdfPermitControl<Head of Security and Warden. The ability to revoke permits
   - type: ContainerContainer
     containers:
       board: !type:Container

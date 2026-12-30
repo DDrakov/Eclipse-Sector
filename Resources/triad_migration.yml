@@ -264,8 +264,6 @@ DeputyPDA: null
 CadetPDA: null
 SheriffPDA: null
 NFSpawnPointDetective: null
-SpawnPointSecurityCadet: null
-SpawnPointSecurityOfficer: null
 NFSpawnPointSeniorOfficer: null
 SpawnPointBailiff: null
 SpawnPointPublicAffairsLiaison: null

@@ -15,7 +15,6 @@
       time: 234000 # mono 65 hours
   startingGear: DocGear
   alwaysUseSpawner: true
-  assignedCompany: MD
   icon: "JobIconDoc"
   requireAdminNotify: true
   supervisors: job-supervisors-captain # Eclipse: overseer<captain
@@ -31,14 +30,10 @@
     RankDoC: []
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant, TrackingImplant ] # Triad - re-add sec implant
+    implants: [ MindShieldImplant ] # Eclipse: no tracking implant, like the other heads
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
-      - type: AddNpcFactionOnMapInit
-        factions:
-        - MD # mono faction
-        - TDF # Triad - They aren't apart of the TDF, but they are friendly and work with them
       - type: SurgerySpeedModifier
         SpeedModifier: 2
   - !type:GiveItemOnHolidaySpecial
