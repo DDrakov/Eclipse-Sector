@@ -37,6 +37,7 @@ DefaultStationBeaconFrontierManagersOffice: null
 DefaultStationBeaconFrontierManagersQuarters: null
 DefaultStationBeaconTdfChiefEnforcer: null
 DefaultStationBeaconTdfLieutenant: null
+DefaultStationBeaconTdfWarden: null
 DefaultStationBeaconTdfPatrolTeamLeader: null
 DrinkElectricSharkGlass: null
 EdisonTechFab: null
@@ -78,6 +79,7 @@ SpawnPointTdfCadet: null
 SpawnPointTdfChiefEnforcer: null
 SpawnPointTdfEnforcer: null
 SpawnPointTdfLieutenant: null
+SpawnPointTdfWarden: null
 SpawnPointTdfMedic: null
 SpawnPointTdfPatrolTeamLeader: null
 PilotIDCard: HelmsmanIDCard

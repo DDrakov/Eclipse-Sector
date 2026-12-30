@@ -312,8 +312,6 @@ ClothingHeadHatTdfWarden: ClothingHeadHatTdfLieutenant
 ClothingOuterCoatTdfWarden: ClothingOuterCoatTdfLieutenant
 ClothingOuterCoatTdfWardenAlt: ClothingOuterCoatTdfLieutenantAlt
 PlasmaWindoorSecureWardenLocked: PlasmaWindoorSecureTdfLieutenantLocked
-DefaultStationBeaconTdfWarden: DefaultStationBeaconTdfLieutenant
-SpawnPointTdfWarden: SpawnPointTdfLieutenant
 DresserTdfWardenFilled: DresserTdfLieutenantFilled
 
 # 2026-09-01
