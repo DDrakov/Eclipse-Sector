@@ -194,5 +194,5 @@
     contents:
     - id: WeaponSubMachineGunMalandroRegistered
       amount: 1
-    - id: Magazine46x30mmSubMachineGunFMJ
+    - id: Magazine45_ACPSubMachineGunFMJ
       amount: 4

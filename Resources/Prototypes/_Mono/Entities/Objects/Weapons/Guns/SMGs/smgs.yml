@@ -421,10 +421,10 @@
   - type: Appearance
 
 - type: entity
-  name: RS-2 Malandro (4.6x30mm)
+  name: RS-2 Malandro (.45 ACP)
   parent: BaseWeaponSubMachineGun
   id: WeaponSubMachineGunMalandro
-  description: A rugged, run down SMG chambered in 4.6x30mm designed for short range shootouts, featuring a 10 round burst at the cost of accuracy.
+  description: A rugged, run down SMG chambered in .45 ACP designed for short range shootouts, featuring a 10 round burst at the cost of accuracy.
   components:
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/SMGs/rs-2_malandro.rsi
@@ -458,18 +458,18 @@
     slots:
        gun_magazine:
           name: Magazine
-          startingItem: Magazine46x30mmSubMachineGunFMJ
+          startingItem: Magazine45_ACPSubMachineGunFMJ
           insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
           ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
           priority: 2
           whitelist:
             tags:
-              - Magazine46x30mmSubMachineGunFMJ
+              - Magazine45_ACPSubMachineGunFMJ
           whitelistFailPopup: gun-magazine-whitelist-fail
        gun_chamber:
           name: Chamber
-          startingItem: Cartridge46x30mmFMJ
+          startingItem: Cartridge45_ACPFMJ
           priority: 1
           whitelist:
             tags:
-              - Cartridge46x30mmFMJ
+              - Cartridge45_ACPFMJ
