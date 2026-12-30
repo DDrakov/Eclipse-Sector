@@ -43,8 +43,6 @@ uplink-security-key-desc = A box of 4 encryption keys that give access to the TD
 uplink-security-key-fireteam-name = TDF Master Fireteam Encryption Key
 uplink-security-key-fireteam-desc = An encryption key allowing access to all three TDF fireteam channels. Do not let this fall into enemy hands, or you could find yourself without any channels to safely speak on!
 
-uplink-security-4-6x30mm-box-name = 4.6x30mm FMJ Ammo Box
-uplink-security-4-6x30mm-box-desc = A box containing 240 rounds of 4.6x30mm FMJ.
 uplink-security-45ACP-box-name = 45 ACP FMJ Ammo Box
 uplink-security-45ACP-box-desc = A box containing 240 rounds of 45 ACP FMJ.
 uplink-security-6-8x52mm-box-name = 6.8x52mm FMJ Ammo Box

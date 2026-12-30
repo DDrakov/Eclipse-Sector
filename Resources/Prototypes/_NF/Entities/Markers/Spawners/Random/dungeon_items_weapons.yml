@@ -476,7 +476,7 @@
     - WeaponCaseShortAmmoBoxLethal25
     - WeaponCaseShortAmmoAmmoBox12_gaugeBuckshotgun
     - WeaponCaseShortAmmoBoxSlugShotgun
-    - WeaponCaseShortAmmoBoxLethal45
+    - WeaponCaseShortAmmoBoxLethal357 # Eclipse
     chance: 0.8
     offset: 0.0
     rarePrototypes:
@@ -511,7 +511,7 @@
     - WeaponCaseShortAmmoBoxRubber35
     - WeaponCaseShortAmmoBoxRubber25
     - WeaponCaseShortAmmoBoxRubberShotgun
-    - WeaponCaseShortAmmoBoxRubber45
+    - WeaponCaseShortAmmoBoxRubber357 # Eclipse
     chance: 0.7
     offset: 0.0
     rarePrototypes:
@@ -539,7 +539,7 @@
     - WeaponCaseShortAmmoBoxPractice35
     - WeaponCaseShortAmmoBoxPractice25
     - WeaponCaseShortAmmoBoxPracticeShotgun
-    - WeaponCaseShortAmmoBoxPractice45
+    - WeaponCaseShortAmmoBoxPractice357 # Eclipse
     chance: 0.6
     offset: 0.0
 
@@ -562,7 +562,7 @@
     - WeaponCaseShortAmmoBoxIncendiary30
     - WeaponCaseShortAmmoBoxIncendiary35
     - WeaponCaseShortAmmoBoxIncendiaryShotgun
-    - WeaponCaseShortAmmoBoxIncendiary45
+    - WeaponCaseShortAmmoBoxIncendiary357 # Eclipse
     chance: 0.5
     offset: 0.0
     rarePrototypes:
@@ -588,6 +588,6 @@
     - WeaponCaseShortAmmoBoxUranium30
     - WeaponCaseShortAmmoBoxUranium35
     - WeaponCaseShortAmmoBoxUraniumShotgun
-    - WeaponCaseShortAmmoBoxUranium45
+    - WeaponCaseShortAmmoBoxUranium357 # Eclipse
     chance: 0.4
     offset: 0.0

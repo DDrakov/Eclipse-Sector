@@ -483,7 +483,7 @@
   #       - Radio
   #       - Sidearm
   #       - Magazine9x19mmPistolFMJ
-  #       - Magazine45_magnumPistolFMJ
+  #       - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
   #       - CombatKnife
   #       - Truncheon
   #     components:

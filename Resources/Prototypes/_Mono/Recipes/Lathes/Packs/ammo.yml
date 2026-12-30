@@ -122,64 +122,38 @@
   - AmmoBox762x39mmSubsonic
   - AmmoBox762x39mmHP
   - AmmoBox762x39mmRIP
-  - Magazine45_magnumPistolFMJ
-  - Magazine45_magnumPistolPlasteelAP
-  - Magazine45_magnumPistolRubber
-  - Magazine45_magnumPistolIncendiary
-  - Magazine45_magnumPistolPractice
-  - Magazine45_magnumPistolEmpty
-  - Magazine45_magnumPistolUranium
-  - Magazine45_magnumPistolHP
-  - Magazine45_magnumPistolRIP
-  - SpeedLoader45_magnumFMJ
-  - SpeedLoader45_magnumPlasteelAP
-  - SpeedLoader45_magnumRubber
-  - SpeedLoader45_magnumIncendiary
-  - SpeedLoader45_magnumPractice
-  - SpeedLoader45_magnumEmpty
-  - SpeedLoader45_magnumUranium
-  - SpeedLoader45_magnumHP
-  - SpeedLoader45_magnumRIP
-  - AmmoBox45_magnumPlasteelAP
-  - AmmoBox45_magnumRubber
-  - AmmoBox45_magnumIncendiary
-  - AmmoBox45_magnumPractice
-  - AmmoBox45_magnumUranium
-  - AmmoBox45_magnumAP
-  - AmmoBox45_magnumHP
-  - AmmoBox45_magnumRIP
+   # Eclipse start, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolFMJ
+  - Magazine357_magnumPistolPlasteelAP
+  - Magazine357_magnumPistolRubber
+  - Magazine357_magnumPistolIncendiary
+  - Magazine357_magnumPistolPractice
+  - Magazine357_magnumPistolEmpty
+  - Magazine357_magnumPistolUranium
+  - Magazine357_magnumPistolHP
+  - Magazine357_magnumPistolRIP
+  - SpeedLoader357_magnumFMJ
+  - SpeedLoader357_magnumPlasteelAP
+  - SpeedLoader357_magnumRubber
+  - SpeedLoader357_magnumIncendiary
+  - SpeedLoader357_magnumPractice
+  - SpeedLoader357_magnumEmpty
+  - SpeedLoader357_magnumUranium
+  - SpeedLoader357_magnumHP
+  - SpeedLoader357_magnumRIP
+  - AmmoBox357_magnumPlasteelAP
+  - AmmoBox357_magnumRubber
+  - AmmoBox357_magnumIncendiary
+  - AmmoBox357_magnumPractice
+  - AmmoBox357_magnumUranium
+  - AmmoBox357_magnumAP
+  - AmmoBox357_magnumHP
+  - AmmoBox357_magnumRIP
+   # Eclipse end
   - Magazine68x52mmRubber
   - Magazine68x52mmPractice
   - AmmoBox68x52mmRubber
   - AmmoBox68x52mmPractice
-  - Magazine46x30mmPistolFMJ
-  #- Magazine46x30mmPistolPlasteelAP #Triad
-  - Magazine46x30mmPistolRubber
-  - Magazine46x30mmPistolIncendiary
-  - Magazine46x30mmPistolPractice
-  - Magazine46x30mmPistolEmpty
-  - Magazine46x30mmPistolUranium
-  - Magazine46x30mmPistolHP
-  - Magazine46x30mmPistolRIP
-  - Magazine46x30mmSubMachineGunFMJ
-  #- Magazine46x30mmSubMachineGunPlasteelAP #Triad, Commented out until a better solution is found
-  - Magazine46x30mmSubMachineGunRubber
-  - Magazine46x30mmSubMachineGunIncendiary
-  - Magazine46x30mmSubMachineGunPractice
-  - Magazine46x30mmSubMachineGunEmpty
-  - Magazine46x30mmSubMachineGunUranium
-  - Magazine46x30mmSubMachineGunTopMountedFMJ
-  - Magazine46x30mmSubMachineGunTopMountedEmpty
-  - Magazine46x30mmSubMachineGunHP
-  - Magazine46x30mmSubMachineGunRIP
-  - AmmoBox46x30mmFMJ
-  #- AmmoBox46x30mmPlasteelAP #Triad, Commented out until a better solution is found
-  - AmmoBox46x30mmRubber
-  - AmmoBox46x30mmIncendiary
-  - AmmoBox46x30mmPractice
-  - AmmoBox46x30mmUranium
-  - AmmoBox46x30mmHP
-  - AmmoBox46x30mmRIP
   - Magazine57x28mmPistolFMJ
   #- Magazine57x28mmPistolPlasteelAP #Triad, Commented out until a better solution is found
   - Magazine57x28mmPistolRubber
@@ -297,12 +271,9 @@
   - AmmoBox556x45mmUranium
   - Magazine762x39mmUranium
   - AmmoBox762x39mmUranium
-  - Magazine45_magnumPistolUranium
-  - SpeedLoader45_magnumUranium
-  - AmmoBox45_magnumUranium
-  - Magazine46x30mmPistolUranium
-  - Magazine46x30mmSubMachineGunUranium
-  - AmmoBox46x30mmUranium
+  - Magazine357_magnumPistolUranium # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumUranium # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumUranium # Eclipse, 357 magnum < 45 magnum
   - Magazine57x28mmPistolUranium
   - Magazine57x28mmSubMachineGunUranium
   - AmmoBox57x28mmUranium
@@ -323,12 +294,9 @@
   - Magazine556x45mmEmpty
   - SpeedLoader556x45mmEmpty
   - Magazine762x39mmEmpty
-  - Magazine45_magnumPistolEmpty
-  - SpeedLoader45_magnumEmpty
+  - Magazine357_magnumPistolEmpty # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumEmpty # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmEmpty
-  - Magazine46x30mmPistolEmpty
-  - Magazine46x30mmSubMachineGunEmpty
-  - Magazine46x30mmSubMachineGunTopMountedEmpty
   - Magazine57x28mmPistolEmpty
   - Magazine57x28mmSubMachineGunEmpty
   - Magazine57x28mmSubMachineGunTopMountedEmpty
@@ -357,14 +325,11 @@
   - AmmoBox556x45mmPractice
   - Magazine762x39mmPractice
   - AmmoBox762x39mmPractice
-  - Magazine45_magnumPistolPractice
-  - SpeedLoader45_magnumPractice
-  - AmmoBox45_magnumPractice
+  - Magazine357_magnumPistolPractice # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumPractice # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumPractice # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmPractice
   - AmmoBox68x52mmPractice
-  - Magazine46x30mmPistolPractice
-  - Magazine46x30mmSubMachineGunPractice
-  - AmmoBox46x30mmPractice
   - Magazine57x28mmPistolPractice
   - Magazine57x28mmSubMachineGunPractice
   - AmmoBox57x28mmPractice
@@ -392,12 +357,9 @@
   - AmmoBox556x45mmIncendiary
   - Magazine762x39mmIncendiary
   - AmmoBox762x39mmIncendiary
-  - Magazine45_magnumPistolIncendiary
-  - SpeedLoader45_magnumIncendiary
-  - AmmoBox45_magnumIncendiary
-  - Magazine46x30mmPistolIncendiary
-  - Magazine46x30mmSubMachineGunIncendiary
-  - AmmoBox46x30mmIncendiary
+  - Magazine357_magnumPistolIncendiary # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumIncendiary # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumIncendiary # Eclipse, 357 magnum < 45 magnum
   - Magazine57x28mmPistolIncendiary
   - Magazine57x28mmSubMachineGunIncendiary
   - AmmoBox57x28mmIncendiary
@@ -421,14 +383,11 @@
   - AmmoBox556x45mmRubber
   - Magazine762x39mmRubber
   - AmmoBox762x39mmRubber
-  - Magazine45_magnumPistolRubber
-  - SpeedLoader45_magnumRubber
-  - AmmoBox45_magnumRubber
+  - Magazine357_magnumPistolRubber # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumRubber # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumRubber # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmRubber
   - AmmoBox68x52mmRubber
-  - Magazine46x30mmPistolRubber
-  - Magazine46x30mmSubMachineGunRubber
-  - AmmoBox46x30mmRubber
   - Magazine57x28mmPistolRubber
   - Magazine57x28mmSubMachineGunRubber
   - AmmoBox57x28mmRubber
@@ -459,15 +418,11 @@
   - Magazine762x39mmFMJ
   - SpeedLoader762x39mmFMJ
   - AmmoBox762x39mmFMJ
-  - Magazine45_magnumPistolFMJ
-  - SpeedLoader45_magnumFMJ
-  - AmmoBox45_magnumFMJ
+  - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmFMJ
   - AmmoBox68x52mmFMJ
-  - Magazine46x30mmPistolFMJ
-  - Magazine46x30mmSubMachineGunFMJ
-  - Magazine46x30mmSubMachineGunTopMountedFMJ
-  - AmmoBox46x30mmFMJ
   - Magazine57x28mmPistolFMJ
   - Magazine57x28mmSubMachineGunFMJ
   - Magazine57x28mmSubMachineGunTopMountedFMJ
@@ -501,14 +456,11 @@
   - AmmoBox556x45mmPlasteelAP
   - Magazine762x39mmPlasteelAP
   - AmmoBox762x39mmPlasteelAP
-  - Magazine45_magnumPistolPlasteelAP
-  - AmmoBox45_magnumPlasteelAP
+  - Magazine357_magnumPistolPlasteelAP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumPlasteelAP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumPlasteelAP # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmPlasteelAP
   - AmmoBox68x52mmPlasteelAP
-  - SpeedLoader45_magnumPlasteelAP
-  #- Magazine46x30mmPistolPlasteelAP #Triad, Commented out until a better solution is found
-  #- Magazine46x30mmSubMachineGunPlasteelAP #Triad, Commented out until a better solution is found
-  #- AmmoBox46x30mmPlasteelAP #Triad, Commented out until a better solution is found
   #- Magazine57x28mmPistolPlasteelAP #Triad, Commented out until a better solution is found
   #- Magazine57x28mmSubMachineGunPlasteelAP #Triad, Commented out until a better solution is found
   #- AmmoBox57x28mmPlasteelAP #Triad, Commented out until a better solution is found
@@ -535,14 +487,11 @@
   - AmmoBox556x45mmHP
   - Magazine762x39mmHP
   - AmmoBox762x39mmHP
-  - Magazine45_magnumPistolHP
-  - SpeedLoader45_magnumHP
-  - AmmoBox45_magnumHP
+  - Magazine357_magnumPistolHP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumHP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumHP # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmHP
   - AmmoBox68x52mmHP
-  - Magazine46x30mmPistolHP
-  - Magazine46x30mmSubMachineGunHP
-  - AmmoBox46x30mmHP
   - Magazine57x28mmPistolHP
   - Magazine57x28mmSubMachineGunHP
   - AmmoBox57x28mmHP
@@ -566,14 +515,11 @@
   - AmmoBox556x45mmRIP
   - Magazine762x39mmRIP
   - AmmoBox762x39mmRIP
-  - Magazine45_magnumPistolRIP
-  - SpeedLoader45_magnumRIP
-  - AmmoBox45_magnumRIP
+  - Magazine357_magnumPistolRIP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumRIP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumRIP # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmRIP
   - AmmoBox68x52mmRIP
-  - Magazine46x30mmPistolRIP
-  - Magazine46x30mmSubMachineGunRIP
-  - AmmoBox46x30mmRIP
   - Magazine57x28mmPistolRIP
   - Magazine57x28mmSubMachineGunRIP
   - AmmoBox57x28mmRIP
@@ -608,16 +554,12 @@
   - Magazine762x39mmFMJ
   - SpeedLoader762x39mmFMJ
   - AmmoBox762x39mmFMJ
-  - Magazine45_magnumPistolFMJ
-  - Magazine45_magnumPistolHighCapacityFMJ # Triad
-  - SpeedLoader45_magnumFMJ
-  - AmmoBox45_magnumFMJ
+  - Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolHighCapacityFMJ  # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmFMJ
   - AmmoBox68x52mmFMJ
-  - Magazine46x30mmPistolFMJ
-  - Magazine46x30mmSubMachineGunFMJ
-  - Magazine46x30mmSubMachineGunTopMountedFMJ
-  - AmmoBox46x30mmFMJ
   - Magazine57x28mmPistolFMJ
   - Magazine57x28mmSubMachineGunFMJ
   - Magazine57x28mmSubMachineGunTopMountedFMJ
@@ -668,15 +610,12 @@
   - AmmoBox556x45mmPractice
   - Magazine762x39mmPractice
   - AmmoBox762x39mmPractice
-  - Magazine45_magnumPistolPractice
-  - Magazine45_magnumPistolHighCapacityPractice # Triad
-  - SpeedLoader45_magnumPractice
-  - AmmoBox45_magnumPractice
+  - Magazine357_magnumPistolPractice # Eclipse, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolHighCapacityPractice # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumPractice # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumPractice # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmPractice
   - AmmoBox68x52mmPractice
-  - Magazine46x30mmPistolPractice
-  - Magazine46x30mmSubMachineGunPractice
-  - AmmoBox46x30mmPractice
   - Magazine57x28mmPistolPractice
   - Magazine57x28mmSubMachineGunPractice
   - AmmoBox57x28mmPractice
@@ -701,13 +640,10 @@
   - Magazine556x45mmEmpty
   - SpeedLoader556x45mmEmpty
   - Magazine762x39mmEmpty
-  - Magazine45_magnumPistolEmpty
-  - Magazine45_magnumPistolHighCapacityEmpty # Triad
-  - SpeedLoader45_magnumEmpty
+  - Magazine357_magnumPistolEmpty # Eclipse, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolHighCapacityEmpty # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumEmpty # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmEmpty
-  - Magazine46x30mmPistolEmpty
-  - Magazine46x30mmSubMachineGunEmpty
-  - Magazine46x30mmSubMachineGunTopMountedEmpty
   - Magazine57x28mmPistolEmpty
   - Magazine57x28mmSubMachineGunEmpty
   - Magazine57x28mmSubMachineGunTopMountedEmpty
@@ -733,15 +669,12 @@
   - AmmoBox556x45mmRubber
   - Magazine762x39mmRubber
   - AmmoBox762x39mmRubber
-  - Magazine45_magnumPistolRubber
-  - Magazine45_magnumPistolHighCapacityRubber # Triad
-  - SpeedLoader45_magnumRubber
-  - AmmoBox45_magnumRubber
+  - Magazine357_magnumPistolRubber # Eclipse, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolHighCapacityRubber # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumRubber # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumRubber # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmRubber
   - AmmoBox68x52mmRubber
-  - Magazine46x30mmPistolRubber
-  - Magazine46x30mmSubMachineGunRubber
-  - AmmoBox46x30mmRubber
   - Magazine57x28mmPistolRubber
   - Magazine57x28mmSubMachineGunRubber
   - AmmoBox57x28mmRubber
@@ -769,13 +702,10 @@
   - AmmoBox556x45mmHP
   - Magazine762x39mmHP
   - AmmoBox762x39mmHP
-  - Magazine45_magnumPistolHP
-  - Magazine45_magnumPistolHighCapacityHP # Triad
-  - SpeedLoader45_magnumHP
-  - AmmoBox45_magnumHP
-  - Magazine46x30mmPistolHP
-  - Magazine46x30mmSubMachineGunHP
-  - AmmoBox46x30mmHP
+  - Magazine357_magnumPistolHP # Eclipse, 357 magnum < 45 magnum
+  - Magazine357_magnumPistolHighCapacityHP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumHP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumHP # Eclipse, 357 magnum < 45 magnum
   - Magazine57x28mmPistolHP
   - Magazine57x28mmSubMachineGunHP
   - AmmoBox57x28mmHP
@@ -816,13 +746,10 @@
   - AmmoBox556x45mmUranium
   - Magazine762x39mmUranium
   - AmmoBox762x39mmUranium
-  - Magazine45_magnumPistolUranium
-  # - Magazine45_magnumPistolHighCapacityUranium # Triad
-  - SpeedLoader45_magnumUranium
-  - AmmoBox45_magnumUranium
-  - Magazine46x30mmPistolUranium
-  - Magazine46x30mmSubMachineGunUranium
-  - AmmoBox46x30mmUranium
+  - Magazine357_magnumPistolUranium # Eclipse, 357 magnum < 45 magnum
+  # - Magazine357_magnumPistolHighCapacityUranium  # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumUranium # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumUranium # Eclipse, 357 magnum < 45 magnum
   - Magazine57x28mmPistolUranium
   - Magazine57x28mmSubMachineGunUranium
   - AmmoBox57x28mmUranium
@@ -853,13 +780,10 @@
   - AmmoBox556x45mmIncendiary
   - Magazine762x39mmIncendiary
   - AmmoBox762x39mmIncendiary
-  - Magazine45_magnumPistolIncendiary
-  # - Magazine45_magnumPistolHighCapacityIncendiary # Triad
-  - SpeedLoader45_magnumIncendiary
-  - AmmoBox45_magnumIncendiary
-  - Magazine46x30mmPistolIncendiary
-  - Magazine46x30mmSubMachineGunIncendiary
-  - AmmoBox46x30mmIncendiary
+  - Magazine357_magnumPistolIncendiary # Eclipse, 357 magnum < 45 magnum
+  # - Magazine357_magnumPistolHighCapacityIncendiary # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumIncendiary # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumIncendiary # Eclipse, 357 magnum < 45 magnum
   - Magazine57x28mmPistolIncendiary
   - Magazine57x28mmSubMachineGunIncendiary
   - AmmoBox57x28mmIncendiary
@@ -884,15 +808,12 @@
   - AmmoBox556x45mmPlasteelAP
   - Magazine762x39mmPlasteelAP
   - AmmoBox762x39mmPlasteelAP
-  - Magazine45_magnumPistolPlasteelAP
-  # - Magazine45_magnumPistolHighCapacityPlasteelAP # Triad
-  - AmmoBox45_magnumPlasteelAP
-  - SpeedLoader45_magnumPlasteelAP
+  - Magazine357_magnumPistolPlasteelAP # Eclipse, 357 magnum < 45 magnum
+  # - Magazine357_magnumPistolHighCapacityPlasteelAP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumPlasteelAP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumPlasteelAP # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmPlasteelAP
   - AmmoBox68x52mmPlasteelAP
-  # - Magazine46x30mmPistolPlasteelAP #Triad
-  # - Magazine46x30mmSubMachineGunPlasteelAP #Triad
-  # - AmmoBox46x30mmPlasteelAP #Triad
   # - Magazine57x28mmPistolPlasteelAP #Triad
   # - Magazine57x28mmSubMachineGunPlasteelAP #Triad
   # - AmmoBox57x28mmPlasteelAP #Triad
@@ -925,15 +846,12 @@
   - AmmoBox556x45mmRIP
   - Magazine762x39mmRIP
   - AmmoBox762x39mmRIP
-  - Magazine45_magnumPistolRIP
-  # - Magazine45_magnumPistolHighCapacityRIP # Triad
-  - SpeedLoader45_magnumRIP
-  - AmmoBox45_magnumRIP
+  - Magazine357_magnumPistolRIP # Eclipse, 357 magnum < 45 magnum
+  # - Magazine357_magnumPistolHighCapacityRIP # Eclipse, 357 magnum < 45 magnum
+  - SpeedLoader357_magnumRIP # Eclipse, 357 magnum < 45 magnum
+  - AmmoBox357_magnumRIP # Eclipse, 357 magnum < 45 magnum
   - Magazine68x52mmRIP
   - AmmoBox68x52mmRIP
-  - Magazine46x30mmPistolRIP
-  - Magazine46x30mmSubMachineGunRIP
-  - AmmoBox46x30mmRIP
   - Magazine57x28mmPistolRIP
   - Magazine57x28mmSubMachineGunRIP
   - AmmoBox57x28mmRIP
@@ -989,8 +907,7 @@
   - AmmoBox762x54mmRBigFMJ
   - AmmoBox9x19mmBigFMJ
   - AmmoBox45_ACPBigFMJ
-  - AmmoBox45_magnumBigFMJ
-  - AmmoBox46x30mmBigFMJ
+  - AmmoBox357_magnumBigFMJ # Eclipse, 357 magnum < 45 magnum
   - AmmoBox556x45mmBigFMJ
 #  - AmmoBox57x28mmBigFMJ
   - AmmoBox635x40mmCaselessBig #PDV

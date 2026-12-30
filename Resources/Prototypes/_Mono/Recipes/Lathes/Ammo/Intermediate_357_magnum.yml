@@ -1,0 +1,196 @@
+# Eclipse, convert 45 magnum to 357 magnum
+#Pistol Magazines
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolFMJ
+  result: Magazine357_magnumPistolFMJ
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolPlasteelAP
+  result: Magazine357_magnumPistolPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolRubber
+  result: Magazine357_magnumPistolRubber
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolIncendiary
+  result: Magazine357_magnumPistolIncendiary
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolPractice
+  result: Magazine357_magnumPistolPractice
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolEmpty
+  result: Magazine357_magnumPistolEmpty
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolUranium
+  result: Magazine357_magnumPistolUranium
+
+- type: latheRecipe
+  parent: BaseAmmoHPIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolHP
+  result: Magazine357_magnumPistolHP
+
+- type: latheRecipe
+  parent: BaseAmmoRIPIntermediateMagazineRecipe
+  id: Magazine357_magnumPistolRIP
+  result: Magazine357_magnumPistolRIP
+
+# Triad Start
+#High Capacity Pistol Magazines
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityFMJ
+  result: Magazine357_magnumPistolHighCapacityFMJ
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityPlasteelAP
+  result: Magazine357_magnumPistolHighCapacityPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityRubber
+  result: Magazine357_magnumPistolHighCapacityRubber
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityIncendiary
+  result: Magazine357_magnumPistolHighCapacityIncendiary
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityPractice
+  result: Magazine357_magnumPistolHighCapacityPractice
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityEmpty
+  result: Magazine357_magnumPistolHighCapacityEmpty
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityUranium
+  result: Magazine357_magnumPistolHighCapacityUranium
+
+- type: latheRecipe
+  parent: BaseAmmoHPIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityHP
+  result: Magazine357_magnumPistolHighCapacityHP
+
+- type: latheRecipe
+  parent: BaseAmmoRIPIntermediateHighCapacityMagazineRecipe
+  id: Magazine357_magnumPistolHighCapacityRIP
+  result: Magazine357_magnumPistolHighCapacityRIP
+# Triad End
+
+#Speedloaders
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumFMJ
+  result: SpeedLoader357_magnumFMJ
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumPlasteelAP
+  result: SpeedLoader357_magnumPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumRubber
+  result: SpeedLoader357_magnumRubber
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumIncendiary
+  result: SpeedLoader357_magnumIncendiary
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumPractice
+  result: SpeedLoader357_magnumPractice
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumEmpty
+  result: SpeedLoader357_magnumEmpty
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumUranium
+  result: SpeedLoader357_magnumUranium
+
+- type: latheRecipe
+  parent: BaseAmmoHPIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumHP
+  result: SpeedLoader357_magnumHP
+
+- type: latheRecipe
+  parent: BaseAmmoRIPIntermediateSpeedloaderRecipe
+  id: SpeedLoader357_magnumRIP
+  result: SpeedLoader357_magnumRIP
+
+#Boxes
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: AmmoBox357_magnumFMJ
+  result: AmmoBox357_magnumFMJ
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateMagazineRecipe
+  id: AmmoBox357_magnumPlasteelAP
+  result: AmmoBox357_magnumPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateMagazineRecipe
+  id: AmmoBox357_magnumRubber
+  result: AmmoBox357_magnumRubber
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateMagazineRecipe
+  id: AmmoBox357_magnumIncendiary
+  result: AmmoBox357_magnumIncendiary
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateMagazineRecipe
+  id: AmmoBox357_magnumPractice
+  result: AmmoBox357_magnumPractice
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateMagazineRecipe
+  id: AmmoBox357_magnumUranium
+  result: AmmoBox357_magnumUranium
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: AmmoBox357_magnumAP
+  result: AmmoBox357_magnumAP
+
+- type: latheRecipe
+  parent: BaseAmmoHPIntermediateMagazineRecipe
+  id: AmmoBox357_magnumHP
+  result: AmmoBox357_magnumHP
+
+- type: latheRecipe
+  parent: BaseAmmoRIPIntermediateMagazineRecipe
+  id: AmmoBox357_magnumRIP
+  result: AmmoBox357_magnumRIP
+
+#big box
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateBigAmmoBoxRecipe
+  id: AmmoBox357_magnumBigFMJ
+  result: AmmoBox357_magnumBigFMJ

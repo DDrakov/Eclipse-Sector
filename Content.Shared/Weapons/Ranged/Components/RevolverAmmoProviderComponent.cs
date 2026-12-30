@@ -37,7 +37,7 @@ public sealed partial class RevolverAmmoProviderComponent : AmmoProviderComponen
     public bool?[] Chambers = Array.Empty<bool?>();
 
     [DataField("proto")]
-    public EntProtoId? FillPrototype = "Cartridge45_magnumFMJ";
+    public EntProtoId? FillPrototype = "Cartridge357_magnumFMJ";
 
     [DataField("soundEject")]
     public SoundSpecifier? SoundEject = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/revolver_magout.ogg");

@@ -388,9 +388,9 @@
     - type: RevolverAmmoProvider
       whitelist:
         tags:
-        - Cartridge45_magnumFMJ # Triad: this tree's .45 magnum lives in _Mono; Frontier's NF ids do not exist here
-        - SpeedLoader45_magnumFMJ # Triad
-      proto: Cartridge45_magnumFMJ # Triad
+        - Cartridge357_magnumFMJ  # Eclipse, 357 magnum < 45 magnum # Triad: this tree's .45 magnum lives in _Mono; Frontier's NF ids do not exist here
+        - SpeedLoader357_magnumFMJ  # Eclipse, 357 magnum < 45 magnum
+      proto: Cartridge357_magnumFMJ  # Eclipse, 357 magnum < 45 magnum
       capacity: 7
       chambers: [ True, True, True, True, True, True, True ]
       ammoSlots: [ null, null, null, null, null, null, null ]

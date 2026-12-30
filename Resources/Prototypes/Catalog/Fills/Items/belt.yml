@@ -197,7 +197,7 @@
   - type: StorageFill
     contents:
         - id: WeaponRevolverInspector
-        - id: SpeedLoader45_magnumFMJ
+        - id: SpeedLoader357_magnumFMJ # Eclipse, 357 magnum < 45 magnum
 
 - type: entity
   id: ClothingBeltChefFilled

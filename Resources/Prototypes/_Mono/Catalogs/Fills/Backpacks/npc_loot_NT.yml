@@ -22,7 +22,7 @@
       amount: 2
     - id: WeaponSubMachineGunVectorNtsfHclm
       prob: 0.2
-    - id: Magazine45_magnumPistolHighCapacityFMJ
+    - id: Magazine357_magnumPistolHighCapacityFMJ # Eclipse, 357 magnum < 45 magnum
       prob: 0.2
       amount: 2
     - id: WeaponRifleNtsfLtr
@@ -86,10 +86,10 @@
     #Weapons/ammo/gears
     - id: WeaponPistolN1984
       prob: 0.4
-    - id: Magazine45_magnumPistolPlasteelAP
+    - id: Magazine357_magnumPistolPlasteelAP # Eclipse, 357 magnum < 45 magnum
       prob: 0.2
       amount: 2
-    - id: Magazine45_magnumPistolFMJ
+    - id: Magazine357_magnumPistolFMJ # Eclipse, 357 magnum < 45 magnum
       prob: 0.4
       amount: 2
     - id: WeaponPulsePistol
@@ -149,7 +149,7 @@
       prob: 0.1
     - id: WeaponRevolverMateba
       prob: 0.2
-    - id: AmmoBox45_magnumAP
+    - id: AmmoBox357_magnumAP # Eclipse, 357 magnum < 45 magnum
       amount: 2
       prob: 0.2
     - id: WeaponLRC21PPL

@@ -9,7 +9,7 @@ If you want to host or create content for Eclipse Sector, this is the repo you n
 
 ## Links
 
-[Triad Sector (upstream)](https://github.com/Triad-Sector/Triad_Sector) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/)
+[Triad Sector (upstream)](https://github.com/Triad-Sector/Triad_Sector) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/) | [Discord](https://discord.gg/auGPtUuwXR)
 
 ## Contributing
 

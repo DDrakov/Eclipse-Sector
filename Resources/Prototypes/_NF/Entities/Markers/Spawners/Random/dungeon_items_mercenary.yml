@@ -442,14 +442,14 @@
     # - CrateAmmoBoxLethal25
     # - CrateAmmoBoxLethal30
     # - CrateAmmoBoxLethal35
-    # - CrateAmmoBoxLethal45
+    # - CrateAmmoBoxLethal357 # Eclipse
     # - CrateAmmoAmmoBox12_gaugeBuckshotgun
     # - CrateAmmoBoxSlugShotgun
     # - CrateAmmoBoxRubber20
     # - CrateAmmoBoxRubber25
     # - CrateAmmoBoxRubber30
     # - CrateAmmoBoxRubber35
-    # - CrateAmmoBoxRubber45
+    # - CrateAmmoBoxRubber357 # Eclipse
     # - CrateAmmoBoxRubberShotgun
     # Ammo
     # - CrateAmmoBoxBigLethal20
@@ -462,18 +462,18 @@
     # - CrateAmmoBoxPractice25
     # - CrateAmmoBoxPractice30
     # - CrateAmmoBoxPractice35
-    # - CrateAmmoBoxPractice45
+    # - CrateAmmoBoxPractice357 # Eclipse
     # - CrateAmmoBoxPracticeShotgun
     # New chances
     - CrateAmmoBoxIncendiary20
     - CrateAmmoBoxIncendiary30
     - CrateAmmoBoxIncendiary35
-    - CrateAmmoBoxIncendiary45
+    - CrateAmmoBoxIncendiary357 # Eclipse
     - CrateAmmoBoxIncendiaryShotgun
     - CrateAmmoBoxUranium20
     - CrateAmmoBoxUranium30
     - CrateAmmoBoxUranium35
-    - CrateAmmoBoxUranium45
+    - CrateAmmoBoxUranium357 # Eclipse
     - CrateAmmoBoxUraniumShotgun
     rarePrototypes:
     - CrateArmorySMGExpedition

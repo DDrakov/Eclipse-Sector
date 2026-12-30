@@ -132,21 +132,6 @@
       - SecurityUplink
 
 - type: listing
-  id: UplinkSecurityBox46x30mm
-  name:  uplink-security-4-6x30mm-box-name
-  description: uplink-security-4-6x30mm-box-desc
-  productEntity: AmmoBox46x30mmBigFMJ
-  cost:
-    TriadCommerceCredit: 2
-  categories:
-  - UplinkSecurityAmmo
-  conditions:
-  - !type:StoreWhitelistCondition
-    whitelist:
-      tags:
-      - SecurityUplink
-
-- type: listing
   id: UplinkSecurityBox68x52mm
   name:  uplink-security-6-8x52mm-box-name
   description: uplink-security-6-8x52mm-box-desc
@@ -166,6 +151,21 @@
   name:  uplink-security-8x65mm-skr-box-name
   description: uplink-security-8x65mm-skr-box-desc
   productEntity: AmmoBox8x65mmSKR
+  cost:
+    TriadCommerceCredit: 2
+  categories:
+  - UplinkSecurityAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - SecurityUplink
+
+- type: listing
+  id: UplinkSecurityBox45ACP
+  name:  uplink-security-45ACP-box-name
+  description: uplink-security-45ACP-box-desc
+  productEntity: AmmoBox45_ACPBigFMJ
   cost:
     TriadCommerceCredit: 2
   categories:

@@ -1,4 +1,23 @@
-# 2026-12-25
+#2026-12-11 - Convert .45 Magnum to .357 Magnum
+Cartridge45_magnumFMJ: Cartridge357_magnumFMJ
+Magazine45_magnumPistolHighCapacityFMJ: Magazine357_magnumPistolHighCapacityFMJ
+SpeedLoader45_magnumFMJ: SpeedLoader357_magnumFMJ
+SpeedLoader45_magnumAP: SpeedLoader357_magnumAP
+SpeedLoader45_magnumPractice: SpeedLoader357_magnumPractice
+SpeedLoader45_magnumRubber: SpeedLoader357_magnumRubber
+Magazine45_magnumPistolFMJ: Magazine357_magnumPistolFMJ
+Magazine45_magnumSubMachineGunFMJ: Magazine357_magnumSubMachineGunFMJ
+AmmoBox45_magnumFMJ: AmmoBox357_magnumFMJ
+AmmoBox45_magnumPractice: AmmoBox357_magnumPractice
+AmmoBox45_magnumBigFMJ: AmmoBox357_magnumBigFMJ
+
+#2026-12-24 - Convert 4.6x30mm to 45 ACP
+Magazine46x30mmSubMachineGunTopMountedFMJ: Magazine45_ACPSubMachineGunTopMountedFMJ
+Magazine46x30mmSubMachineGunTopMountedEmpty: Magazine45_ACPSubMachineGunTopMountedEmpty
+BoxMagazine46x30mmSubMachineGunTopMountedFMJ: BoxMagazine45_ACPSubMachineGunTopMountedFMJ
+AmmoBox46x30mmPractice: AmmoBox45_ACPPractice
+
+# 2026-12-30
 AirlockAtmosphericsEngineeringLocked: null
 AntiMatterFabricator: null
 CSComputerCargoOrdersEddison: null

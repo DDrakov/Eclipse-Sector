@@ -486,12 +486,12 @@
   - UplinkAmmo
 
 # For the Python
-- type: listing
-  id: UplinkSpeedLoader45_magnumAP
-  name: uplink-speedloader-45_magnum-name
+- type: listing # Eclipse, 357 magnum < 45 magnum
+  id: UplinkSpeedLoader357_magnumAP
+  name: uplink-speedloader-357_magnum-name
   description: uplink-speedloader-magnum-desc # Triad fix typo
-  icon: { sprite: /Textures/_Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/45_magnum/45_magnum_speed_loader.rsi, state: icon }
-  productEntity: SpeedLoader45_magnumAP
+  icon: { sprite: /Textures/_Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi, state: icon }
+  productEntity: SpeedLoader357_magnumAP
   cost:
     Telecrystal: 15 # Mono
   categories:
@@ -554,7 +554,7 @@
   id: UplinkMagnumExtremeAPBox
   name: uplink-magnum-extremeapbox-ammo-name
   description: uplink-magnum-extremeapbox-ammo-desc
-  productEntity: AmmoBox45_magnumAP
+  productEntity: AmmoBox357_magnumAP # Eclipse, 357 magnum < 45 magnum
   cost:
     Telecrystal: 25
   categories:

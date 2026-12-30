@@ -323,53 +323,53 @@
     - id: AmmoBox12_gaugeFlare
       amount: 2
 
-# .45 magnum ammo
+# .357 magnum ammo # Eclipse, convert 45 magnum to 357 magnum
 - type: entity # Lethal
   abstract: true
-  id: StorageFillAmmoBoxLethal45
-  suffix: .45, Lethal, x4 boxes
+  id: StorageFillAmmoBoxLethal357
+  suffix: .357, Lethal, x4 boxes
   components:
   - type: StorageFill
     contents:
-    - id: AmmoBox45_magnumFMJ
+    - id: AmmoBox357_magnumFMJ
       amount: 4
 
 - type: entity # Rubber
   abstract: true
-  id: StorageFillAmmoBoxRubber45
-  suffix: .45, Rubber, x4 boxes
+  id: StorageFillAmmoBoxRubber357
+  suffix: .357, Rubber, x4 boxes
   components:
   - type: StorageFill
     contents:
-    - id: AmmoBox45_magnumRubber
+    - id: AmmoBox357_magnumRubber
       amount: 4
 
 - type: entity # Practice
   abstract: true
-  id: StorageFillAmmoBoxPractice45
-  suffix: .45, Practice, x4 boxes
+  id: StorageFillAmmoBoxPractice357
+  suffix: .357, Practice, x4 boxes
   components:
   - type: StorageFill
     contents:
-    - id: AmmoBox45_magnumPractice
+    - id: AmmoBox357_magnumPractice
       amount: 4
 
 - type: entity # Incendiary
   abstract: true
-  id: StorageFillAmmoBoxIncendiary45
-  suffix: .45, Incendiary, x4 boxes
+  id: StorageFillAmmoBoxIncendiary357
+  suffix: .357, Incendiary, x4 boxes
   components:
   - type: StorageFill
     contents:
-    - id: AmmoBox45_magnumIncendiary
+    - id: AmmoBox357_magnumIncendiary
       amount: 4
 
 - type: entity # Uranium
   abstract: true
-  id: StorageFillAmmoBoxUranium45
-  suffix: .45, Uranium, x4 boxes
+  id: StorageFillAmmoBoxUranium357
+  suffix: .357, Uranium, x4 boxes
   components:
   - type: StorageFill
     contents:
-    - id: AmmoBox45_magnumUranium
+    - id: AmmoBox357_magnumUranium
       amount: 4
